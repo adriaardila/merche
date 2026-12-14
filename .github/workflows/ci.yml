@@ -15,7 +15,8 @@ concurrency:
 jobs:
   macos:
     name: macOS app (build and test)
-    runs-on: macos-26
+    # macos-26 jobs stayed queued with no runner; macos-15 also ships Xcode 26.
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -23,7 +24,8 @@ jobs:
       - name: Select Xcode 26
         run: |
           ls -d /Applications/Xcode*.app
-          xcode="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "::error::No Xcode 26 on this runner image"; exit 1; fi
           sudo xcode-select -s "$xcode/Contents/Developer"
           xcodebuild -version
 
