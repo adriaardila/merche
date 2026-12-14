@@ -17,6 +17,8 @@ final class OverviewPage {
         UI.margins(content, 22)
         UI.append(padded, content)
         UI.append(page, header.widget, padded)
+        // On tall windows, keep the content at its natural height instead of stretching the cards.
+        gtk_widget_set_valign(page, GTK_ALIGN_START)
         let scroll = gtk_scrolled_window_new()!
         // Reserve the scrollbar so the photo's height, which follows the width, stays put.
         gtk_scrolled_window_set_policy(cast(scroll), GTK_POLICY_NEVER, GTK_POLICY_ALWAYS)

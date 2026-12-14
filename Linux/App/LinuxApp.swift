@@ -10,6 +10,7 @@ import Foundation
 /// `MERCHE_VEHICLE` selects a vehicle by plate or VIN and `MERCHE_PAGE` a page
 /// (`resumen`, `mandos` or `telemetria`). `MERCHE_OPEN` opens `settings`, `settings:<tab>`,
 /// `history` or `network` after launch, and the screenshot then shows the newest window.
+/// `MERCHE_WINDOW_SIZE=1140x1400` sets the window size for screenshots.
 /// `MERCHE_DEMO=1` connects to a simulated Mercedes me service instead of a real account.
 /// `MERCHE_SIGNIN_URL` opens the sign-in window at a test page and prints the callback URL it catches.
 public enum LinuxApp {
@@ -28,6 +29,9 @@ public enum LinuxApp {
             main = window
             addActions(app, window)
             let environment = ProcessInfo.processInfo.environment
+            if let size = environment["MERCHE_WINDOW_SIZE"]?.split(separator: "x").compactMap({ Int32($0) }), size.count == 2 {
+                gtk_window_set_default_size(cast(window.window), size[0], size[1])
+            }
             if environment["MERCHE_DEMO"] != nil {
                 gtk_window_present(cast(window.window))
                 DemoService.start(main: window)

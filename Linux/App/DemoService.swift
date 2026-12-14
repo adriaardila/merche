@@ -318,8 +318,23 @@ private enum DemoData {
             return (200, capabilities(parts[2]))
         }
         if parts.count == 4, parts[3] == "softwareupdate", vehicles[parts[2]] != nil { return (200, updates) }
-        // The demo has no vehicle photos: Merche shows its placeholders.
+        // Photos from the app's own artwork: the G-Class cut-out as the G's exterior and the
+        // overhead car as every top view. The C has no photos, so its placeholders show too.
+        if parts.count == 4, parts[0] == "v1", parts[3] == "images", parts[2] == "DEMO-G" {
+            return (200, #"[{"imageKey":"BE040-A27","url":"https://imagenes.demo.invalid/GClass.png"}]"#)
+        }
+        if parts.count == 4, parts[0] == "v2", parts[3] == "topviewimage", ["DEMO-G", "DEMO-EQE"].contains(parts[2]) {
+            return (200, #"{"url":"https://imagenes.demo.invalid/MapCar.png","eTag":"demo"}"#)
+        }
         return (404, "{}")
+    }
+
+    /// Image bytes from Merche/Assets.xcassets for the demo photo links.
+    static func image(_ path: String) -> Data? {
+        let name = path.split(separator: "/").last.map { String($0.dropLast(".png".count)) } ?? ""
+        guard ["GClass", "MapCar"].contains(name),
+              let catalog = Bundle.resources.url(forResource: "Assets", withExtension: "xcassets") else { return nil }
+        return try? Data(contentsOf: catalog.appending(path: name + ".imageset/imagen.png"))
     }
 }
 
@@ -330,11 +345,20 @@ private final class DemoTransport: URLProtocol {
 
     override func startLoading() {
         guard let url = request.url else { return }
-        let (status, body) = DemoData.respond(host: url.host ?? "", path: url.path)
-        let headers = ["Content-Type": "application/json"]
+        let (code, body) = DemoData.respond(host: url.host ?? "", path: url.path)
+        var status = code
+        var data = Data(body.utf8)
+        var headers = ["Content-Type": "application/json"]
+        if url.host == "imagenes.demo.invalid" {
+            if let image = DemoData.image(url.path) {
+                (status, data, headers) = (200, image, ["Content-Type": "image/png", "ETag": "\"demo\""])
+            } else {
+                (status, data) = (404, Data())
+            }
+        }
         let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: Data(body.utf8))
+        client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)
     }
 
