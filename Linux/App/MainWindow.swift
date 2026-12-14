@@ -352,6 +352,7 @@ final class MainWindow {
                 rowVehicles[UnsafeMutableRawPointer(row)] = vehicle.id
             }
         }
+        gtk_label_set_text(cast(vehiclesHeading), tr("Vehículos"))
         gtk_widget_set_visible(vehiclesHeading, vehicles.isEmpty ? 0 : 1)
         let selectedRow = rowVehicles.first { $0.value == store.selected }?.key
         gtk_list_box_select_row(cast(vehicleList), selectedRow.flatMap(cast))
