@@ -8,8 +8,10 @@ import Foundation
 /// Set `MERCHE_SCREENSHOT=/path/file.png` to save the window as PNG after
 /// `MERCHE_SCREENSHOT_DELAY` milliseconds (default 2000) and quit. For screenshots,
 /// `MERCHE_VEHICLE` selects a vehicle by plate or VIN and `MERCHE_PAGE` a page
-/// (`resumen` or `telemetria`). `MERCHE_SIGNIN_URL` opens the sign-in window at a
-/// test page and prints the callback URL it catches.
+/// (`resumen`, `mandos` or `telemetria`). `MERCHE_OPEN` opens `settings`, `settings:<tab>`,
+/// `history` or `network` after launch, and the screenshot then shows the newest window.
+/// `MERCHE_DEMO=1` connects to a simulated Mercedes me service instead of a real account.
+/// `MERCHE_SIGNIN_URL` opens the sign-in window at a test page and prints the callback URL it catches.
 public enum LinuxApp {
     @MainActor public static func run(arguments: [String] = CommandLine.arguments) -> Int32 {
         MainQueue.attachToGLib()
@@ -25,9 +27,23 @@ public enum LinuxApp {
             let window = MainWindow(application: app)
             main = window
             addActions(app, window)
-            window.start(importing: file)
             let environment = ProcessInfo.processInfo.environment
+            if environment["MERCHE_DEMO"] != nil {
+                gtk_window_present(cast(window.window))
+                DemoService.start(main: window)
+            } else {
+                window.start(importing: file)
+            }
             window.show(vehicle: environment["MERCHE_VEHICLE"], page: environment["MERCHE_PAGE"])
+            if let target = environment["MERCHE_OPEN"] {
+                let parts = target.split(separator: ":").map(String.init)
+                switch parts.first {
+                case "settings": window.showSettings(tab: parts.count > 1 ? parts[1] : "general")
+                case "history": window.showTelemetryArchive()
+                case "network": NetworkLog.present(main: window)
+                default: break
+                }
+            }
             // Developer check: open the sign-in window at any page and print the callback it catches.
             if let page = environment["MERCHE_SIGNIN_URL"].flatMap(URL.init(string:)) {
                 Task { @MainActor in
@@ -38,7 +54,7 @@ public enum LinuxApp {
             }
             if let path = environment["MERCHE_SCREENSHOT"] {
                 let delay = environment["MERCHE_SCREENSHOT_DELAY"].flatMap(UInt32.init) ?? 2000
-                saveScreenshot(of: window.window, to: path, after: delay) { g_application_quit(cast(app)) }
+                saveScreenshot(to: path, after: delay, main: window.window) { g_application_quit(cast(app)) }
             }
         }
         on(app, "shutdown") { main?.shutdown() }
@@ -78,10 +94,20 @@ public enum LinuxApp {
         }
     }
 
-    @MainActor private static func saveScreenshot(of window: Widget, to path: String, after milliseconds: UInt32,
+    /// Saves the newest visible window, so dialogs and settings windows can be checked too.
+    @MainActor private static func saveScreenshot(to path: String, after milliseconds: UInt32, main: Widget,
                                                   then done: @escaping @MainActor () -> Void) {
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(milliseconds)))
+            var window = main
+            let toplevels = gtk_window_get_toplevels()
+            for index in 0..<g_list_model_get_n_items(toplevels) {
+                if let item = g_list_model_get_item(toplevels, index) {
+                    let candidate: Widget = cast(item)!
+                    if gtk_widget_get_visible(candidate) != 0, gtk_widget_get_width(candidate) > 0 { window = candidate }
+                    g_object_unref(item)
+                }
+            }
             let width = Double(gtk_widget_get_width(window)), height = Double(gtk_widget_get_height(window))
             if let paintable = gtk_widget_paintable_new(window), let snapshot = gtk_snapshot_new() {
                 gdk_paintable_snapshot(paintable, cast(snapshot), width, height)
