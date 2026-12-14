@@ -37,3 +37,37 @@ jobs:
             -destination 'platform=macOS' -derivedDataPath DerivedData \
             -parallel-testing-enabled NO test 2>&1 | tee xcodebuild.log | grep -E '^(Test Suite|Test Case .*(failed|error)|.*error:|\*\* )' || true
           grep -q '\*\* TEST SUCCEEDED \*\*' xcodebuild.log
+
+  linux:
+    name: Linux shared code (build and test)
+    runs-on: ubuntu-24.04
+    container: swift:6.3-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install system libraries
+        run: |
+          apt-get update -q
+          apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
+            libsecret-1-dev libgdk-pixbuf-2.0-dev dbus gnome-keyring
+
+      - name: Check generated image resources
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          Linux/Scripts/generate-image-resources.sh
+          git diff --exit-code Linux/Shims/ImageResource.swift
+
+      - name: Build
+        run: swift build --build-tests
+
+      - name: Test
+        # The tests expect Spanish, like the Xcode scheme. The keychain tests need a
+        # Secret Service, so run them in a private D-Bus session with an unlocked keyring.
+        env:
+          LANGUAGE: es
+          LANG: es_ES.UTF-8
+        run: |
+          dbus-run-session -- sh -c '
+            printf "" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+            swift test'
