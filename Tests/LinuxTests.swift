@@ -1,0 +1,69 @@
+#if os(Linux)
+import XCTest
+@testable import Merche
+
+/// Tests for the Linux replacements in Linux/Shims.
+final class LinuxTests: XCTestCase {
+    // The same package as VehicleImageTests: a car and an open front-left door.
+    private static let topViewPackage = Data(base64Encoded: "UEsDBBQAAAAIALROjF0MjIyuYAAAAGMAAAAjAAAAdmlld3MvbW9kZWxfZG9vcl9mcm9udGxlZnRfb3Blbi5wbmfrDPBz5+WS4mJgYOD19HAJAtIiQKzBwQYk/xneug2ktDxdHEMq5iQnSLAuThAR4GRJb/t3vM2dV8Z0wjy2vqZAAy63gxoSrMpMDAzz38YvvG3ufheoi8HT1c9lnVNCEwBQSwMEFAAAAAgAtE6MXV1ISKVaAAAAZwAAABMAAAB2aWV3cy9tb2RlbF9jYXIucG5n6wzwc+flkuJiYGDg9fRwCQLSIkCswcEGJP8Z3roNpPQ8XRxDKuYkJ0iwmjA2GTv/F25255UxLbhyIJAZmSHJ1sc0iYFhsnnt/DcaV3YDdTJ4uvq5rHNKaAIAUEsBAhQDFAAAAAgAtE6MXQyMjK5gAAAAYwAAACMAAAAAAAAAAAAAAIABAAAAAHZpZXdzL21vZGVsX2Rvb3JfZnJvbnRsZWZ0X29wZW4ucG5nUEsBAhQDFAAAAAgAtE6MXV1ISKVaAAAAZwAAABMAAAAAAAAAAAAAAIABoQAAAHZpZXdzL21vZGVsX2Nhci5wbmdQSwUGAAAAAAIAAgCSAAAALAEAAAAA")!
+
+    func testTopViewPackageMatchesMacOSLayout() throws {
+        let photo = try VehiclePhoto(id: URL(string: "https://imagenes.invalid/cenital.zip")!, view: .topView,
+                                     download: Self.topViewPackage)
+        XCTAssertNotNil(photo.mapSilhouette)
+        let layer = try XCTUnwrap(photo.topViewLayers["door_frontleft_open"])
+        XCTAssertEqual(layer.frameRect.minX, -0.4, accuracy: 0.001)
+        XCTAssertEqual(layer.frameRect.minY, 6.0 / 32.0, accuracy: 0.001)
+        XCTAssertEqual(layer.frameRect.width, 0.6, accuracy: 0.001)
+        XCTAssertNotNil(PixelBuffer(layer.image))
+    }
+
+    func testInvalidImagesAreRejected() {
+        let url = URL(string: "https://imagenes.invalid/x")!
+        XCTAssertThrowsError(try VehiclePhoto(id: url, view: .exterior, download: Data("No disponible".utf8)))
+        XCTAssertThrowsError(try VehiclePhoto(id: url, view: .topView, download: Data([0x50, 0x4b, 0x03, 0x04, 0])))
+    }
+
+    func testTransparencyNeedsATranslucentPixel() throws {
+        let url = URL(string: "https://imagenes.invalid/x")!
+        // 1×1 RGBA with alpha 0, and 2×1 RGB without an alpha channel.
+        let clear = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=")!
+        let opaque = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAIAAAB7QOjdAAAADUlEQVR4nGP4z8AARAAI/gH/xp559wAAAABJRU5ErkJggg==")!
+        XCTAssertTrue(try VehiclePhoto(id: url, view: .exterior, download: clear).hasTransparency)
+        XCTAssertFalse(try VehiclePhoto(id: url, view: .exterior, download: opaque).hasTransparency)
+    }
+
+    func testLanguagesFollowGettextPrecedence() {
+        XCTAssertEqual(Locale.environmentLanguages(["LANGUAGE": "ca:es", "LANG": "en_US.UTF-8"]), ["ca", "es", "en-US"])
+        XCTAssertEqual(Locale.environmentLanguages(["LC_ALL": "de_DE.UTF-8@euro", "LANG": "fr_FR.UTF-8"]), ["de-DE"])
+        XCTAssertEqual(Locale.environmentLanguages(["LC_ALL": "C", "LANGUAGE": "es"]), [])
+        XCTAssertEqual(Locale.environmentLanguages([:]), [])
+        XCTAssertEqual(Language.preferred(Locale.environmentLanguages(["LANGUAGE": "pt_PT:en"])), .pt)
+    }
+
+    func testRegionComesFromTheLocale() {
+        XCTAssertEqual(Locale.environmentRegion(["LANG": "es_ES.UTF-8"]), "ES")
+        XCTAssertEqual(Locale.environmentRegion(["LC_ALL": "de_AT", "LANG": "es_ES.UTF-8"]), "AT")
+        XCTAssertNil(Locale.environmentRegion(["LANG": "C.UTF-8"]))
+        XCTAssertNil(Locale.environmentRegion(["LANG": "es"]))
+    }
+
+    func testSHA256MatchesKnownDigest() {
+        let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
+        XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    func testPublishedNotifiesObservers() {
+        final class Model: ObservableObject { @Published var value = 0 }
+        let model = Model()
+        var notified = 0
+        let token = model.objectWillChange.observe { notified += 1 }
+        model.value = 1
+        model.value = 2
+        XCTAssertEqual(notified, 2)
+        token.cancel()
+        model.value = 3
+        XCTAssertEqual(notified, 2)
+    }
+}
+#endif

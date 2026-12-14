@@ -25,6 +25,8 @@ let package = Package(
         .systemLibrary(name: "COpenSSL", path: "Linux/COpenSSL"),
         .systemLibrary(name: "CSecret", path: "Linux/CSecret", pkgConfig: "libsecret-1",
                        providers: [.yum(["libsecret-devel"]), .apt(["libsecret-1-dev"])]),
+        .systemLibrary(name: "CArchive", path: "Linux/CArchive", pkgConfig: "libarchive",
+                       providers: [.yum(["libarchive-devel"]), .apt(["libarchive-dev"])]),
         .systemLibrary(name: "CGdkPixbuf", path: "Linux/CGdkPixbuf", pkgConfig: "gdk-pixbuf-2.0",
                        providers: [.yum(["gdk-pixbuf2-devel"]), .apt(["libgdk-pixbuf-2.0-dev"])]),
         .target(
@@ -34,6 +36,7 @@ let package = Package(
                 .target(name: "COpenSSL", condition: .when(platforms: [.linux])),
                 .target(name: "CSecret", condition: .when(platforms: [.linux])),
                 .target(name: "CGdkPixbuf", condition: .when(platforms: [.linux])),
+                .target(name: "CArchive", condition: .when(platforms: [.linux])),
             ],
             path: ".",
             sources: sharedSources + ["Linux/Shims"],
@@ -49,7 +52,7 @@ let package = Package(
             name: "MercheTests",
             dependencies: ["Merche"],
             path: "Tests",
-            sources: ["AccountTests.swift", "GarageTests.swift", "HistoryTests.swift", "IdentityTests.swift", "ProfileTests.swift",
+            sources: ["AccountTests.swift", "GarageTests.swift", "LinuxTests.swift", "HistoryTests.swift", "IdentityTests.swift", "ProfileTests.swift",
                       "SnapshotTests.swift", "StorageCompatibilityTests.swift"],
             resources: [.copy("Sample Garage.json"), .copy("telemetry.pb")]
         ),

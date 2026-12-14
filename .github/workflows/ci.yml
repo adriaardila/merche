@@ -50,7 +50,7 @@ jobs:
         run: |
           apt-get update -q
           apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
-            libsecret-1-dev libgdk-pixbuf-2.0-dev dbus gnome-keyring
+            libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev dbus gnome-keyring
 
       - name: Check generated image resources
         run: |
