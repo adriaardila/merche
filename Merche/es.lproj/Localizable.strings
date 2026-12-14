@@ -517,6 +517,7 @@
 "No se pudo conectar con Mercedes me." = "No se pudo conectar con Mercedes me.";
 "No se pudo consultar el estado. " = "No se pudo consultar el estado. ";
 "No se pudo consultar la base de este Mac." = "No se pudo consultar la base de este Mac.";
+"No se pudo consultar la base de este equipo." = "No se pudo consultar la base de este equipo.";
 "No se pudo consultar la base local." = "No se pudo consultar la base local.";
 "No se pudo consultar la lista. %@ Introduce el identificador de Mercedes me." = "No se pudo consultar la lista. %@ Introduce el identificador de Mercedes me.";
 "No se pudo eliminar la copia local de la cuenta." = "No se pudo eliminar la copia local de la cuenta.";
@@ -530,6 +531,7 @@
 "No se pudo validar la respuesta." = "No se pudo validar la respuesta.";
 "Nombre" = "Nombre";
 "Nombre de la cuenta en este Mac" = "Nombre de la cuenta en este Mac";
+"Nombre de la cuenta en este equipo" = "Nombre de la cuenta en este equipo";
 "Normal" = "Normal";
 "Número" = "Número";
 "Número de aplicación" = "Número de aplicación";
@@ -644,6 +646,8 @@
 "Servicio inactivo" = "Servicio inactivo";
 "Sesión en el llavero" = "Sesión en el llavero";
 "Sesión en este Mac" = "Sesión en este Mac";
+"Sesión en este equipo" = "Sesión en este equipo";
+"Sesión guardada" = "Sesión guardada";
 "Sesión renovada" = "Sesión renovada";
 "Señal" = "Señal";
 "Señal adicional" = "Señal adicional";
@@ -676,6 +680,7 @@
 "Sin lecturas disponibles" = "Sin lecturas disponibles";
 "Sin lecturas en este periodo." = "Sin lecturas en este periodo.";
 "Sin lecturas guardadas en este Mac." = "Sin lecturas guardadas en este Mac.";
+"Sin lecturas guardadas en este equipo." = "Sin lecturas guardadas en este equipo.";
 "Sin mandos disponibles" = "Sin mandos disponibles";
 "Sin permiso para consultar este dato." = "Sin permiso para consultar este dato.";
 "Sin recibir" = "Sin recibir";

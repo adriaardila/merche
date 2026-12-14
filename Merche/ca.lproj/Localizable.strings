@@ -517,6 +517,7 @@
 "No se pudo conectar con Mercedes me." = "No s’ha pogut connectar a Mercedes me.";
 "No se pudo consultar el estado. " = "No s’ha pogut consultar l’estat. ";
 "No se pudo consultar la base de este Mac." = "No s’ha pogut consultar la base de dades d’aquest Mac.";
+"No se pudo consultar la base de este equipo." = "No s’ha pogut consultar la base de dades d’aquest ordinador.";
 "No se pudo consultar la base local." = "No s’ha pogut consultar la base de dades local.";
 "No se pudo consultar la lista. %@ Introduce el identificador de Mercedes me." = "No s’ha pogut consultar la llista. %@ Introdueix l’identificador de Mercedes me.";
 "No se pudo eliminar la copia local de la cuenta." = "No s’ha pogut eliminar la còpia local del compte.";
@@ -530,6 +531,7 @@
 "No se pudo validar la respuesta." = "No s’ha pogut validar la resposta.";
 "Nombre" = "Nom";
 "Nombre de la cuenta en este Mac" = "Nom del compte en aquest Mac";
+"Nombre de la cuenta en este equipo" = "Nom del compte en aquest ordinador";
 "Normal" = "Normal";
 "Número" = "Número";
 "Número de aplicación" = "Número d’aplicació";
@@ -644,6 +646,8 @@
 "Servicio inactivo" = "Servei inactiu";
 "Sesión en el llavero" = "Sessió al clauer";
 "Sesión en este Mac" = "Sessió en aquest Mac";
+"Sesión en este equipo" = "Sessió en aquest ordinador";
+"Sesión guardada" = "Sessió desada";
 "Sesión renovada" = "Sessió renovada";
 "Señal" = "Senyal";
 "Señal adicional" = "Senyal addicional";
@@ -676,6 +680,7 @@
 "Sin lecturas disponibles" = "No hi ha lectures disponibles";
 "Sin lecturas en este periodo." = "Sense lectures en aquest període.";
 "Sin lecturas guardadas en este Mac." = "No hi ha lectures desades en aquest Mac.";
+"Sin lecturas guardadas en este equipo." = "No hi ha lectures desades en aquest ordinador.";
 "Sin mandos disponibles" = "Cap comandament disponible";
 "Sin permiso para consultar este dato." = "No tens permís per consultar aquesta dada.";
 "Sin recibir" = "Sense rebre";
