@@ -7,7 +7,7 @@ My phone isn’t always within reach when I’m at my Mac, and I got tired of lo
 
 Check your vehicle’s range, compare fuel or electricity consumption with the reference average and explore telemetry over time. You can also open a read-only snapshot without an account.
 
-[Screenshots](#screenshots) · [Build the app](#build-the-app) · [Try the sample garage](#try-the-sample-garage) · [Connect an account](#connect-an-account) · [Privacy and local data](#privacy-and-local-data)
+[Screenshots](#screenshots) · [Build the app](#build-the-app) · [Try the sample garage](#try-the-sample-garage) · [Connect an account](#connect-an-account) · [Privacy and local data](#privacy-and-local-data) · [Licence](#licence)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.png">
@@ -198,6 +198,8 @@ The shared test scheme runs UI assertions in Spanish. To regenerate the Xcode pr
 
 The [telemetry schema](Merche/Schema.json) covers 273 typed vehicle attributes and 83 properties of a VEP attribute value. The [decoder](Merche/Telemetry.swift) preserves unknown fields in known messages as `campo_N`, where `N` is the Protobuf field number.
 
-## Acknowledgements
+## Licence
 
-Merche uses Mercedes-Benz artwork and icons.
+Merche’s original source code, tests and documentation are licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`).
+
+**The licence excludes Mercedes-Benz logos, icons and artwork**, including those shown in the screenshots. See [NOTICE](NOTICE) for details and contact information.
