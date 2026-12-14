@@ -11,8 +11,6 @@ final class ControlsPage {
     private let content = UI.vbox(spacing: 16)
     private var renderedKey = ""
     private(set) var form: ControlsForm?
-    private var observedControls: ObjectIdentifier?
-    private var controlsObserver: ObservationToken?
 
     init() {
         widget = UI.page(content)
@@ -32,7 +30,6 @@ final class ControlsPage {
     /// Renders the page for the selected vehicle. Called on every store or controls change while visible.
     func render(_ vehicle: Vehicle) {
         guard let main else { return }
-        followControls()
         validateForm()
         let key = Self.key(main, vehicle, compact: false)
         guard key != renderedKey else { return }
@@ -125,7 +122,6 @@ final class ControlsPage {
     /// The compact row of quick actions that the Summary page shows, like
     /// `ControlsPanel(compact: true)` on macOS, or nil when there are none.
     static func compactBar(main: MainWindow, vehicle: Vehicle) -> Widget? {
-        main.controls.followControls()
         main.controls.validateForm()
         guard main.store.selectedAccount?.isConnected == true else { return nil }
         let center = main.store.controls
@@ -217,17 +213,6 @@ final class ControlsPage {
 
     /// Each account session has its own VehicleControls, and store.controls changes with the
     /// selected vehicle, so follow the current one and redraw when its state changes.
-    private func followControls() {
-        guard let main else { return }
-        let center = main.store.controls
-        let id = ObjectIdentifier(center)
-        guard id != observedControls else { return }
-        observedControls = id
-        controlsObserver = center.objectWillChange.observe { [weak main] in
-            MainActor.assumeIsolated { main?.scheduleRender() }
-        }
-    }
-
     /// Closes the form when its command, the connection or the vehicle changes.
     func validateForm() {
         guard let form, let center = main?.store.controls else { return }

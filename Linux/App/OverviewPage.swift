@@ -46,7 +46,7 @@ final class OverviewPage {
         let measurements = cards.overviewMeasurements
 
         if let status = store.telemetryStatus {
-            UI.append(content, UI.iconLabel("utilities-system-monitor-symbolic", status, ["caption", "dim-label"]))
+            UI.append(content, UI.iconLabel("emblem-synchronizing-symbolic", status, ["caption", "dim-label"]))
         }
         if store.selectedAccount?.isConnected == true, let bar = ControlsPage.compactBar(main: main, vehicle: v) {
             UI.append(content, bar)

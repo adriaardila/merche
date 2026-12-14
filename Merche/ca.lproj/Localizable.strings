@@ -54,6 +54,7 @@
 "Aceptado" = "Acceptat";
 "Aceptar" = "D’acord";
 "Acerca de Merche" = "Quant a Merche";
+"Acercar" = "Apropa";
 "Acondicionar batería" = "Condiciona la bateria";
 "Acondicionar batería de alta tensión" = "Condiciona la bateria d’alta tensió";
 "Activa" = "Activa";
@@ -76,6 +77,7 @@
 "Ajustar techo solar" = "Ajusta el sostre solar";
 "Ajustar temperatura por zona" = "Ajusta la temperatura per zona";
 "Ajustar ventanillas" = "Ajusta les finestres";
+"Alejar" = "Allunya";
 "Alguna abierta" = "Alguna d’oberta";
 "Alias del conductor" = "Àlies del conductor";
 "Alta" = "Alta";
@@ -428,6 +430,7 @@
 "La consulta no devolvió datos de consumo." = "La consulta no ha retornat dades de consum.";
 "La cuenta no tiene acceso a este recurso." = "El compte no té accés a aquest recurs.";
 "La foto no se descarga en este Mac." = "La foto no es descarrega en aquest Mac.";
+"La foto no se descarga en este equipo." = "La foto no es descarrega en aquest ordinador.";
 "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra." = "L’ordre anterior continua sense confirmació. Comprova l’estat del vehicle abans d’enviar-ne una altra.";
 "La orden se aplicará a todas las puertas." = "L’ordre s’aplicarà a totes les portes.";
 "La sesión ha caducado." = "La sessió ha caducat.";

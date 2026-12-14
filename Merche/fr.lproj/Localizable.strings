@@ -54,6 +54,7 @@
 "Aceptado" = "Accepté";
 "Aceptar" = "OK";
 "Acerca de Merche" = "À propos de Merche";
+"Acercar" = "Zoom avant";
 "Acondicionar batería" = "Conditionner la batterie";
 "Acondicionar batería de alta tensión" = "Conditionner la batterie haute tension";
 "Activa" = "Active";
@@ -76,6 +77,7 @@
 "Ajustar techo solar" = "Régler le toit ouvrant";
 "Ajustar temperatura por zona" = "Régler la température par zone";
 "Ajustar ventanillas" = "Régler les vitres";
+"Alejar" = "Zoom arrière";
 "Alguna abierta" = "Au moins une ouverte";
 "Alias del conductor" = "Alias du conducteur";
 "Alta" = "Création";
@@ -428,6 +430,7 @@
 "La consulta no devolvió datos de consumo." = "La requête n’a renvoyé aucune donnée de consommation.";
 "La cuenta no tiene acceso a este recurso." = "Ce compte n’a pas accès à cette ressource.";
 "La foto no se descarga en este Mac." = "La photo ne sera pas téléchargée sur ce Mac.";
+"La foto no se descarga en este equipo." = "La photo ne sera pas téléchargée sur cet ordinateur.";
 "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra." = "La commande précédente reste sans confirmation. Vérifiez l’état du véhicule avant d’en envoyer une autre.";
 "La orden se aplicará a todas las puertas." = "La commande s’appliquera à toutes les portes.";
 "La sesión ha caducado." = "Votre session a expiré.";

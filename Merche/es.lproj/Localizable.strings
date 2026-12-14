@@ -54,6 +54,7 @@
 "Aceptado" = "Aceptado";
 "Aceptar" = "Aceptar";
 "Acerca de Merche" = "Acerca de Merche";
+"Acercar" = "Acercar";
 "Acondicionar batería" = "Acondicionar batería";
 "Acondicionar batería de alta tensión" = "Acondicionar batería de alta tensión";
 "Activa" = "Activa";
@@ -76,6 +77,7 @@
 "Ajustar techo solar" = "Ajustar techo solar";
 "Ajustar temperatura por zona" = "Ajustar temperatura por zona";
 "Ajustar ventanillas" = "Ajustar ventanillas";
+"Alejar" = "Alejar";
 "Alguna abierta" = "Alguna abierta";
 "Alias del conductor" = "Alias del conductor";
 "Alta" = "Alta";
@@ -428,6 +430,7 @@
 "La consulta no devolvió datos de consumo." = "La consulta no devolvió datos de consumo.";
 "La cuenta no tiene acceso a este recurso." = "La cuenta no tiene acceso a este recurso.";
 "La foto no se descarga en este Mac." = "La foto no se descarga en este Mac.";
+"La foto no se descarga en este equipo." = "La foto no se descarga en este equipo.";
 "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra." = "La orden anterior sigue sin confirmación. Comprueba el estado del vehículo antes de enviar otra.";
 "La orden se aplicará a todas las puertas." = "La orden se aplicará a todas las puertas.";
 "La sesión ha caducado." = "La sesión ha caducado.";

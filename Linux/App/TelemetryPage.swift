@@ -90,7 +90,7 @@ final class TelemetryPage {
         }
 
         // The history panel keeps its own state, so it's created once per vehicle.
-        if historyVehicle != v.id {
+        if historyVehicle != v.id || history == nil {
             history = HistoryPanel.widget(main: main, vehicle: v).map { panel in
                 g_object_ref_sink(UnsafeMutableRawPointer(panel))
                 return panel

@@ -176,7 +176,7 @@ final class ControlsForm {
         case "CHILDPRESENCEDETECTION_DEACTIVATEALARM":
             texts.append(tr("Comprueba el habitáculo antes de desactivar el aviso de presencia infantil."))
         case "INTERIOR_MONITORING_TAKE_PICTURE", "EXTERIOR_MONITORING_TAKE_PICTURE", "CHILDPRESENCEDETECTION_TAKEPICTURE":
-            texts.append(tr("La foto no se descarga en este Mac."))
+            texts.append(tr("La foto no se descarga en este equipo."))
         default: break
         }
         return texts

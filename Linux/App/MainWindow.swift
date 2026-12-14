@@ -34,6 +34,7 @@ final class MainWindow {
     let telemetry: TelemetryPage
 
     private var observers: [ObservationToken] = []
+    private var controlsObserver: (id: ObjectIdentifier, token: ObservationToken)?
     private var renderPending = false
     private var listedVehicles: [String] = []
     private var bandKey = ""
@@ -117,8 +118,10 @@ final class MainWindow {
         telemetry.main = self
         connectSignals()
         observers = [store.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } },
-                     access.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } },
-                     store.controls.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } }]
+                     access.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } }]
+        // The band picks its layout from the width, so check it again when the window resizes.
+        on(window, "notify::default-width") { [weak self] _ in self?.scheduleRender() }
+        on(window, "notify::maximized") { [weak self] _ in self?.scheduleRender() }
         updateThemeClass()
         on(adw_style_manager_get_default(), "notify::dark") { [weak self] _ in
             self?.updateThemeClass()
@@ -301,6 +304,7 @@ final class MainWindow {
             toast(warning)
             store.warning = nil
         }
+        followControls()
         renderSidebar()
         startVehicleTasks()
         let connecting = store.isConnecting || (access.phase != nil && store.source != .empty)
@@ -326,6 +330,15 @@ final class MainWindow {
         case "telemetria": telemetry.render(vehicle)
         default: overview.render(vehicle)
         }
+    }
+
+    /// Each account session has its own VehicleControls, so observe the current one.
+    private func followControls() {
+        let center = store.controls
+        guard controlsObserver?.id != ObjectIdentifier(center) else { return }
+        controlsObserver = (ObjectIdentifier(center), center.objectWillChange.observe { [weak self] in
+            MainActor.assumeIsolated { self?.scheduleRender() }
+        })
     }
 
     private func renderSidebar() {
@@ -391,13 +404,13 @@ final class MainWindow {
     private func renderBand(_ vehicle: Vehicle) {
         let options = store.accounts(for: vehicle.id)
         let key = [vehicle.id, section, store.account(for: vehicle.id)?.id ?? "", options.map(\.name).joined(separator: ","),
-                   String(Assets.isDark)].joined(separator: "|")
+                   String(Assets.isDark), String(gtk_widget_get_width(band) / 40)].joined(separator: "|")
         // Rebuilding the band would reset the account picker and switcher while they're in use.
         guard key != bandKey else { return }
         bandKey = key
         UI.clear(band)
         let model = vehicle.model
-        let content = UI.hbox(spacing: 18)
+        let content = UI.vbox(spacing: 6)
         gtk_widget_set_margin_start(content, 24)
         gtk_widget_set_margin_end(content, 24)
         gtk_widget_set_margin_top(content, 10)
@@ -406,8 +419,6 @@ final class MainWindow {
         if let background = Assets.backgroundClass(VehicleFamily(vehicle).background) { UI.style(frame, [background]) }
         UI.append(frame, content)
 
-        let text = UI.vbox(spacing: 6)
-        gtk_widget_set_hexpand(text, 1)
         let titleRow = UI.hbox(spacing: 8)
         let title = UI.label(model.description, ["merche-vehicle-title"], wrap: false, selectable: true)
         gtk_label_set_ellipsize(cast(title), PANGO_ELLIPSIZE_END)
@@ -420,11 +431,12 @@ final class MainWindow {
             UI.append(titleRow, label)
         }
 
-        let details = UI.hbox(spacing: 18)
-        UI.append(details, UI.label(vehicle.licensePlate ?? tr("Matrícula no disponible"), ["merche-plate"], wrap: false, selectable: true))
+        let plate = UI.hbox(spacing: 18)
+        UI.append(plate, UI.label(vehicle.licensePlate ?? tr("Matrícula no disponible"), ["merche-plate"], wrap: false, selectable: true))
         if options.count > 1, let account = store.account(for: vehicle.id) {
-            UI.append(details, accountPicker(options: options.map { ($0.id, $0.name) }, selected: account.id, vehicle: vehicle.id))
+            UI.append(plate, accountPicker(options: options.map { ($0.id, $0.name) }, selected: account.id, vehicle: vehicle.id))
         }
+        let details = UI.hbox(spacing: 18)
         for (name, value) in [(tr("Acabado"), model.trimLevel), (tr("Color"), model.color), (tr("Tapicería"), model.upholstery)] {
             guard let value else { continue }
             let label = UI.label("", [], wrap: false, selectable: true)
@@ -433,8 +445,6 @@ final class MainWindow {
             gtk_widget_set_tooltip_text(label, value)
             UI.append(details, label)
         }
-        UI.append(text, titleRow, details)
-
         let switcher = UI.hbox(spacing: 0, ["linked"])
         gtk_widget_set_valign(switcher, GTK_ALIGN_CENTER)
         var group: Widget?
@@ -449,7 +459,24 @@ final class MainWindow {
             }
             UI.append(switcher, button)
         }
-        UI.append(content, text, switcher)
+        // Like ViewThatFits on macOS: the title with the switcher, then the plate with the details;
+        // or when that doesn't fit, the title, the plate with the switcher, then the details.
+        var titleWidth: Int32 = 0, switcherWidth: Int32 = 0, natural: Int32 = 0
+        gtk_widget_measure(titleRow, GTK_ORIENTATION_HORIZONTAL, -1, nil, &natural, nil, nil)
+        titleWidth = natural
+        gtk_widget_measure(switcher, GTK_ORIENTATION_HORIZONTAL, -1, nil, &natural, nil, nil)
+        switcherWidth = natural
+        let available = gtk_widget_get_width(band) - 48
+        let spacer = UI.hbox()
+        gtk_widget_set_hexpand(spacer, 1)
+        if available <= 0 || titleWidth + switcherWidth + 24 <= available {
+            UI.append(titleRow, spacer, switcher)
+            UI.append(plate, details)
+            UI.append(content, titleRow, plate)
+        } else {
+            UI.append(plate, spacer, switcher)
+            UI.append(content, titleRow, plate, details)
+        }
         UI.append(band, frame)
     }
 

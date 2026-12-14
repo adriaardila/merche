@@ -135,6 +135,19 @@ public enum LinuxApp {
         }
     }
 
+    @MainActor private static func save(_ window: Widget, width: Double, height: Double, to path: String) -> Bool {
+        guard let paintable = gtk_widget_paintable_new(window) else { return false }
+        defer { g_object_unref(paintable) }
+        guard let snapshot = gtk_snapshot_new() else { return false }
+        gdk_paintable_snapshot(paintable, cast(snapshot), width, height)
+        guard let node = gtk_snapshot_free_to_node(snapshot) else { return false }
+        defer { gsk_render_node_unref(node) }
+        guard let renderer = gtk_native_get_renderer(cast(window)),
+              let texture = gsk_renderer_render_texture(renderer, node, nil) else { return false }
+        defer { g_object_unref(texture) }
+        return gdk_texture_save_to_png(texture, path) != 0
+    }
+
     /// Saves the newest visible window, so dialogs and settings windows can be checked too.
     @MainActor private static func saveScreenshot(to path: String, after milliseconds: UInt32, main: Widget,
                                                   then done: @escaping @MainActor () -> Void) {
@@ -157,16 +170,10 @@ public enum LinuxApp {
                 gtk_widget_size_allocate(current, &area, -1)
                 child = gtk_widget_get_next_sibling(current)
             }
-            if let paintable = gtk_widget_paintable_new(window), let snapshot = gtk_snapshot_new() {
-                gdk_paintable_snapshot(paintable, cast(snapshot), width, height)
-                if let node = gtk_snapshot_free_to_node(snapshot),
-                   let renderer = gtk_native_get_renderer(cast(window)),
-                   let texture = gsk_renderer_render_texture(renderer, node, nil) {
-                    gdk_texture_save_to_png(texture, path)
-                    g_object_unref(texture)
-                    gsk_render_node_unref(node)
-                }
-                g_object_unref(paintable)
+            // The widget paintable can be empty until GTK has drawn a frame, so retry briefly.
+            for _ in 0..<60 {
+                if save(window, width: width, height: height, to: path) { break }
+                try? await Task.sleep(for: .milliseconds(50))
             }
             done()
         }
