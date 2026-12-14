@@ -51,6 +51,30 @@ final class LinuxTests: XCTestCase {
         XCTAssertEqual(Locale.environmentRegion(["LANG": "en_US.utf8", "LC_ADDRESS": "C.UTF-8", "LC_MONETARY": "pt_PT.utf8"]), "PT")
     }
 
+    func testServiceLocaleIsAValidLanguageTag() {
+        func tag(_ environment: [String: String]) -> String {
+            let locale = Locale.environmentLocale(environment)
+            return [locale.language.languageCode?.identifier, locale.language.region?.identifier].compactMap { $0 }.joined(separator: "-")
+        }
+        // KDE: English interface with Spanish regional settings, as on the developer's machine.
+        XCTAssertEqual(tag(["LANG": "en_US.utf8", "LC_ADDRESS": "es_ES.utf8"]), "en-US")
+        XCTAssertEqual(tag(["LC_ALL": "de_AT.UTF-8", "LANG": "en_US.utf8"]), "de-AT")
+        XCTAssertEqual(tag(["LANGUAGE": "pt"]), "pt")
+        XCTAssertEqual(tag(["LANG": "C.UTF-8", "LANGUAGE": "pt"]), "es") // gettext ignores LANGUAGE in the C locale
+        XCTAssertEqual(tag([:]), "es")
+        // Linux Foundation's own current locale has region 001, which the service rejects.
+        XCTAssertNotEqual(Locale.environmentLocale(["LANG": "en_US.utf8"]).language.region?.identifier, "001")
+    }
+
+    func testServiceRequestsSendAValidLocale() async throws {
+        let connection = try Connection(base: "https://garaje.invalid", consumption: "", events: nil, token: "prueba", country: "ES")
+        let service = MercedesService(connection)
+        defer { service.close() }
+        let request = try await service.serviceRequest(URL(string: "https://garaje.invalid/v2/vehicles")!)
+        let locale = try XCTUnwrap(request.value(forHTTPHeaderField: "X-Locale"))
+        XCTAssertNotNil(locale.range(of: "^[a-z]{2,3}-[A-Z]{2}$", options: .regularExpression), locale)
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

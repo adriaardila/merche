@@ -108,7 +108,7 @@ final class MercedesService {
     let imageCache: ImageCache
 
     init(_ config: Connection, session: URLSession? = nil, log: RequestLog = RequestLog(),
-         imageDirectory: URL = ImageCache.standard.directory, locale: Locale = .autoupdatingCurrent) {
+         imageDirectory: URL = ImageCache.standard.directory, locale: Locale = Language.systemLocale) {
         imageCache = ImageCache(directory: imageDirectory)
         self.locale = locale
         self.log = log

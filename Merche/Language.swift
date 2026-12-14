@@ -49,6 +49,16 @@ enum Language: String, CaseIterable {
 
     static var current: Self { LanguagePreferences.shared.active }
 
+    /// The locale that service requests report in X-Locale.
+    static var systemLocale: Locale {
+        #if os(Linux)
+        // Linux Foundation reports en_001, which the service rejects with HTTP 400.
+        Locale.environmentLocale
+        #else
+        .autoupdatingCurrent
+        #endif
+    }
+
     /// The user's region, such as `ES`.
     static var systemRegion: String? {
         #if os(Linux)

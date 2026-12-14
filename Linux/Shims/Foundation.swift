@@ -54,6 +54,18 @@ extension Locale {
         }.first
     }
 
+    /// The locale of the interface messages, from `LC_ALL`, `LC_MESSAGES` or `LANG`, such as
+    /// `en_US` for `en_US.utf8`. Like the language tag on macOS, its region can differ from
+    /// the regional settings in `environmentRegion`.
+    static var environmentLocale: Locale { environmentLocale(ProcessInfo.processInfo.environment) }
+
+    static func environmentLocale(_ environment: [String: String]) -> Locale {
+        let tag = ["LC_ALL", "LC_MESSAGES", "LANG"].lazy.compactMap { environment[$0] }.map(identifier)
+            .first { !$0.isEmpty && $0 != "C" && $0 != "POSIX" }
+        // Without a locale, fall back to the first LANGUAGE entry, then Spanish as on macOS.
+        return Locale(identifier: tag ?? environmentLanguages(environment).first ?? "es")
+    }
+
     /// Converts `es_ES.UTF-8@euro` to `es-ES`.
     private static func identifier(_ value: String) -> String {
         String(value.prefix { $0 != "." && $0 != "@" }).replacingOccurrences(of: "_", with: "-")
