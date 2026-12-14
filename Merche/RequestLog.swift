@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 struct ServiceCall: Identifiable {
     enum Operation: String {
@@ -153,6 +155,7 @@ final class RequestMetrics: RedirectBlocker, @unchecked Sendable {
     }
 }
 
+#if canImport(SwiftUI)
 struct RequestHistory: View {
     @ObservedObject var log: RequestLog
     @Environment(\.dismiss) private var close
@@ -193,3 +196,4 @@ struct RequestHistory: View {
         }.frame(minWidth: 660, minHeight: 360)
     }
 }
+#endif

@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 extension Vehicle {
     static let enumerations = [
@@ -10,6 +12,7 @@ extension Vehicle {
     ]
 }
 
+#if canImport(SwiftUI)
 struct VehicleDetailsButton: View {
     let vehicle: Vehicle
     @State private var isPresented = false
@@ -127,3 +130,4 @@ private struct VehicleDetails: View {
         .privacySensitive()
     }
 }
+#endif

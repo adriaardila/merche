@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
 
 enum ECERegion {
     static let bff = "https://bff.emea-prod.mobilesdk.mercedes-benz.com"
@@ -481,7 +483,16 @@ final class MercedesService {
                         pendingItems: @escaping @MainActor () -> Data,
                         result: @escaping @MainActor (CommandResult) -> Void,
                         receive: @escaping @MainActor (StatusEvent) -> Void) async throws {
+        #if os(Linux)
+        // Linux Foundation reports channel events only to the session's delegate,
+        // so each channel gets its own session. See Linux/Shims/WebSocket.swift.
+        let relay = ChannelRelay()
+        let channelSession = URLSession(configuration: session.configuration, delegate: relay, delegateQueue: nil)
+        defer { channelSession.finishTasksAndInvalidate() }
+        let socket = channelSession.webSocketTask(with: req)
+        #else
         let socket = session.webSocketTask(with: req)
+        #endif
         socket.maximumMessageSize = 4 * 1024 * 1024
         let id = await log.start(.channel, req)
         let delegate = ChannelHandshake(log: log, id: id) { [weak socket] in
@@ -489,6 +500,9 @@ final class MercedesService {
             channel { data in try await socket.send(.data(data)) }
         }
         socket.delegate = delegate
+        #if os(Linux)
+        relay.target = delegate
+        #endif
         socket.resume()
         // Assign the delegate before resume(). URLSession releases it when the task finishes.
         defer { socket.cancel(with: .goingAway, reason: nil) }

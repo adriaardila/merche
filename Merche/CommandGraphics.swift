@@ -1,4 +1,6 @@
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 
 extension CommandDefinition {
     var icon: ImageResource? {
@@ -37,6 +39,7 @@ extension CommandDefinition {
         }
     }
 
+    #if canImport(SwiftUI)
     @ViewBuilder func pictogram(side: CGFloat) -> some View {
         if let icon {
             Image(icon).resizable().scaledToFit().frame(width: side, height: side)
@@ -44,6 +47,7 @@ extension CommandDefinition {
             MercedesStar(side: side)
         }
     }
+    #endif
 
     func animations(signaling: String?) -> [CommandAnimation] {
         switch id {
@@ -93,6 +97,7 @@ enum CommandAnimation: CaseIterable {
     }
 }
 
+#if canImport(SwiftUI)
 // Each sprite sheet holds 48 frames in rows of eight.
 struct CommandFrame: View {
     let animation: CommandAnimation
@@ -152,3 +157,4 @@ struct CommandActivity: View {
         }.accessibilityElement(children: .combine)
     }
 }
+#endif

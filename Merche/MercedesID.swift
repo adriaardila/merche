@@ -1,7 +1,15 @@
+#if canImport(AppKit)
 import AppKit
+#endif
+#if canImport(AuthenticationServices)
 import AuthenticationServices
+#endif
+#if canImport(CryptoKit)
 import CryptoKit
+#endif
+#if canImport(Security)
 import Security
+#endif
 import Foundation
 
 enum IdentityError: LocalizedError {
@@ -208,6 +216,7 @@ actor MercedesCredential {
     deinit { session.finishTasksAndInvalidate() }
 }
 
+#if canImport(AuthenticationServices)
 @MainActor
 final class MercedesBrowser: NSObject, ASWebAuthenticationPresentationContextProviding {
     private var browser: ASWebAuthenticationSession?
@@ -246,3 +255,4 @@ final class MercedesBrowser: NSObject, ASWebAuthenticationPresentationContextPro
         pending?.resume(with: result)
     }
 }
+#endif
