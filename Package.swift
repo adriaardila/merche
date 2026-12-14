@@ -58,6 +58,8 @@ let package = Package(
                 .copy("Merche/Schema.json"), .copy("Merche/TelemetryNames.json"), .copy("Merche/TelemetryValues.json"),
                 .copy("Merche/ca.lproj"), .copy("Merche/de.lproj"), .copy("Merche/en.lproj"),
                 .copy("Merche/es.lproj"), .copy("Merche/fr.lproj"), .copy("Merche/pt.lproj"),
+                // Artwork for the Linux interface. See NOTICE: it isn't covered by the GPL.
+                .copy("Merche/Assets.xcassets"),
             ]
         ),
         .executableTarget(name: "MercheLinux", dependencies: ["Merche"], path: "Linux/Main"),

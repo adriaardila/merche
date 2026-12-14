@@ -204,6 +204,42 @@ enum UI {
         gtk_widget_set_margin_end(widget, value)
     }
 
+    /// A scrolling page whose content stays readable on wide windows.
+    static func page(_ content: Widget, maxWidth: Int32 = 1040, margin: Int32 = 22) -> Widget {
+        let clamp = adw_clamp_new()!
+        adw_clamp_set_maximum_size(cast(clamp), maxWidth)
+        adw_clamp_set_tightening_threshold(cast(clamp), maxWidth)
+        margins(content, margin)
+        adw_clamp_set_child(cast(clamp), content)
+        let scroll = gtk_scrolled_window_new()!
+        gtk_scrolled_window_set_policy(cast(scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC)
+        gtk_scrolled_window_set_child(cast(scroll), clamp)
+        gtk_widget_set_vexpand(scroll, 1)
+        return scroll
+    }
+
+    /// A rounded panel like the macOS Card and panelSurface.
+    static func card(spacing: Int32 = 6, _ classes: [String] = []) -> Widget {
+        vbox(spacing: spacing, ["card", "merche-card"] + classes)
+    }
+
+    /// A list row with plain-text title and subtitle.
+    static func row(_ title: String, _ subtitle: String?) -> Widget {
+        let row = adw_action_row_new()!
+        adw_preferences_row_set_use_markup(cast(row), 0)
+        adw_preferences_row_set_title(cast(row), title)
+        if let subtitle { adw_action_row_set_subtitle(cast(row), subtitle) }
+        adw_action_row_set_subtitle_selectable(cast(row), 1)
+        return row
+    }
+
+    /// A label with an icon in front, like a SwiftUI Label.
+    static func iconLabel(_ icon: String, _ text: String, _ classes: [String] = []) -> Widget {
+        let box = hbox(spacing: 6, classes)
+        append(box, gtk_image_new_from_icon_name(icon), label(text, [], wrap: false))
+        return box
+    }
+
     static func loadStyles(_ css: String) {
         let provider = gtk_css_provider_new()!
         gtk_css_provider_load_from_string(provider, css)

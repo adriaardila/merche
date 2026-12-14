@@ -20,6 +20,8 @@ public enum LinuxApp {
         on(app, "activate") {
             if let main { return gtk_window_present(cast(main.window)) }
             UI.loadStyles(styles)
+            Assets.installIcons()
+            SettingsWindow.applyAppearance()
             let window = MainWindow(application: app)
             main = window
             addActions(app, window)
@@ -46,12 +48,18 @@ public enum LinuxApp {
     private static let styles = """
         .merche-card { padding: 16px 18px; }
         .merche-value { font-size: 20pt; font-weight: 600; font-feature-settings: "tnum"; }
+        .merche-vehicle-title { font-size: 27px; font-weight: 600; }
+        .merche-plate { font-weight: 500; }
+        .merche-sidebar-footer { padding: 14px; }
+        .merche-star { color: alpha(gray, 0.45); }
         """
 
     @MainActor private static func addActions(_ app: UnsafeMutablePointer<AdwApplication>, _ window: MainWindow) {
         let actions: [(String, [String], @MainActor () -> Void)] = [
             ("import", ["<Control>o"], { window.chooseSnapshot() }),
             ("close-file", ["<Control>w"], { window.closeFile() }),
+            ("history", [], { window.showTelemetryArchive() }),
+            ("preferences", ["<Control>comma"], { window.showSettings() }),
             ("refresh", ["<Control>r"], { window.refresh() }),
             ("sign-in", [], { window.signIn() }),
             ("sign-out", [], { window.signOut() }),
