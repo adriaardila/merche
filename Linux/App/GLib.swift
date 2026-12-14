@@ -240,11 +240,49 @@ enum UI {
         return box
     }
 
+    /// A widget drawn with cairo. `draw` receives the cairo context, width and height.
+    static func drawing(width: Int32, height: Int32, draw: @escaping @MainActor (OpaquePointer, Double, Double) -> Void) -> Widget {
+        let area = gtk_drawing_area_new()!
+        gtk_drawing_area_set_content_width(cast(area), width)
+        gtk_drawing_area_set_content_height(cast(area), height)
+        let data = Unmanaged.passRetained(DrawHandler(draw)).toOpaque()
+        gtk_drawing_area_set_draw_func(cast(area), { _, cairo, width, height, data in
+            let handler = Unmanaged<DrawHandler>.fromOpaque(data!).takeUnretainedValue()
+            MainActor.assumeIsolated { handler.draw(cairo!, Double(width), Double(height)) }
+        }, data, { data in Unmanaged<DrawHandler>.fromOpaque(data!).release() })
+        return area
+    }
+
+    /// Paints `pixbuf` scaled into `rect`, with optional opacity.
+    static func paint(_ pixbuf: OpaquePointer, in cairo: OpaquePointer, x: Double, y: Double, width: Double, height: Double,
+                      alpha: Double = 1) {
+        let w = Double(gdk_pixbuf_get_width(pixbuf)), h = Double(gdk_pixbuf_get_height(pixbuf))
+        guard w > 0, h > 0, width > 0, height > 0 else { return }
+        cairo_save(cairo)
+        cairo_translate(cairo, x, y)
+        cairo_scale(cairo, width / w, height / h)
+        gdk_cairo_set_source_pixbuf(cairo, pixbuf, 0, 0)
+        cairo_pattern_set_filter(cairo_get_source(cairo), CAIRO_FILTER_GOOD)
+        if alpha < 1 { cairo_paint_with_alpha(cairo, alpha) } else { cairo_paint(cairo) }
+        cairo_restore(cairo)
+    }
+
+    /// The widget's current text colour, for drawing that should follow the theme.
+    static func foreground(_ widget: Widget) -> GdkRGBA {
+        var color = GdkRGBA()
+        gtk_widget_get_color(widget, &color)
+        return color
+    }
+
     static func loadStyles(_ css: String) {
         let provider = gtk_css_provider_new()!
         gtk_css_provider_load_from_string(provider, css)
         gtk_style_context_add_provider_for_display(gdk_display_get_default(), cast(provider),
                                                    guint(GTK_STYLE_PROVIDER_PRIORITY_APPLICATION))
     }
+}
+final class DrawHandler {
+    let draw: @MainActor (OpaquePointer, Double, Double) -> Void
+    init(_ draw: @escaping @MainActor (OpaquePointer, Double, Double) -> Void) { self.draw = draw }
 }
 #endif

@@ -22,9 +22,21 @@ enum Assets {
             let svg = set.appending(path: "imagen.svg")
             guard let contents = try? Data(contentsOf: set.appending(path: "Contents.json")),
                   String(decoding: contents, as: UTF8.self).contains("\"template\""),
-                  let data = try? Data(contentsOf: svg) else { continue }
+                  let original = try? Data(contentsOf: svg) else { continue }
             let name = set.deletingPathExtension().lastPathComponent
             let target = folder.appending(path: iconName(ImageResource(name: name)) + ".svg")
+            var data = original
+            // GTK fills every path of a symbolic icon, which turns the star's stroked outer
+            // circle into a disc. Draw that circle as a filled ring with the same geometry.
+            if name == "MercedesStar" {
+                let ring = "<path fill=\"#ffffff\" fill-rule=\"evenodd\" d=\"M31,54a23,23 0 1 1 46,0a23,23 0 1 1 -46,0Z"
+                    + "M32,54a22,22 0 1 1 44,0a22,22 0 1 1 -44,0Z\"/>"
+                var text = String(decoding: data, as: UTF8.self)
+                if let start = text.range(of: "<path fill=\"none\""), let end = text.range(of: "/>", range: start.upperBound..<text.endIndex) {
+                    text.replaceSubrange(start.lowerBound..<end.upperBound, with: ring)
+                }
+                data = Data(text.utf8)
+            }
             if (try? Data(contentsOf: target)) != data { try? data.write(to: target, options: .atomic) }
         }
         gtk_icon_theme_add_search_path(gtk_icon_theme_get_for_display(display), folder.path)
@@ -58,6 +70,21 @@ enum Assets {
             if let error { g_error_free(error) }
         }
         return nil
+    }
+
+    private static var pixbufs: [String: OpaquePointer] = [:]
+
+    /// A full-colour image decoded for cairo drawing, in its dark variant when needed.
+    static func pixbuf(_ resource: ImageResource) -> OpaquePointer? {
+        guard let file = file(resource) else { return nil }
+        if let cached = pixbufs[file.path] { return cached }
+        var error: UnsafeMutablePointer<GError>?
+        guard let pixbuf = gdk_pixbuf_new_from_file(file.path, &error) else {
+            if let error { g_error_free(error) }
+            return nil
+        }
+        pixbufs[file.path] = pixbuf
+        return pixbuf
     }
 
     /// The image file for `resource`, in its dark variant when the interface is dark.

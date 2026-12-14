@@ -68,6 +68,33 @@ public enum LinuxApp {
         .merche-plate { font-weight: 500; }
         .merche-sidebar-footer { padding: 14px; }
         .merche-star { color: alpha(gray, 0.45); }
+        .merche-overview { background-color: @view_bg_color; }
+        .merche-measure-value { font-size: 20px; font-weight: 600; }
+        .merche-consumption-value { font-size: 30px; font-weight: 500; }
+        .merche-consumption-unit { font-size: 17px; }
+        .merche-card-title { font-size: 15px; font-weight: 600; }
+        .merche-status-card { border-radius: 15px; background-color: @card_bg_color; border: 1px solid alpha(currentColor, 0.09); }
+        .merche-dark .merche-status-card { background-color: rgb(19, 26, 32); }
+        .merche-status-tabs { border-bottom: 1px solid alpha(currentColor, 0.12); }
+        .merche-tab { border-radius: 0; padding: 12px 6px; min-height: 23px; color: alpha(currentColor, 0.6); }
+        .merche-tab-label { font-size: 13px; font-weight: 600; }
+        .merche-tab-active { color: rgb(5, 105, 166); background-color: rgba(5, 105, 166, 0.065); box-shadow: inset 0 -2px rgb(5, 105, 166); }
+        .merche-dark .merche-tab-active { color: rgb(105, 204, 255); background-color: rgba(105, 204, 255, 0.065); box-shadow: inset 0 -2px rgb(105, 204, 255); }
+        .merche-blue { color: rgb(5, 105, 166); }
+        .merche-dark .merche-blue { color: rgb(105, 204, 255); }
+        .merche-warning-dot { color: rgb(255, 149, 0); font-size: 9px; }
+        .merche-status-footer { background-color: rgba(5, 105, 166, 0.045); border-top: 1px solid alpha(currentColor, 0.12); }
+        .merche-dark .merche-status-footer { background-color: rgba(105, 204, 255, 0.07); }
+        .merche-tire-value { font-size: 25px; font-weight: 600; }
+        .merche-unit { font-weight: 500; }
+        .merche-reading { font-size: 12px; font-weight: 500; }
+        .merche-reading-primary { font-size: 15px; font-weight: 600; }
+        .merche-reading-medium { font-weight: 500; }
+        .merche-warning-text { color: rgb(173, 82, 3); }
+        .merche-dark .merche-warning-text { color: rgb(255, 149, 0); }
+        .merche-caption2 { font-size: 11px; }
+        .merche-segment { border-radius: 3px; background-color: alpha(currentColor, 0.25); min-height: 5px; }
+        .merche-reading-button { padding: 3px; min-height: 0; font-weight: normal; }
         """
 
     @MainActor private static func addActions(_ app: UnsafeMutablePointer<AdwApplication>, _ window: MainWindow) {

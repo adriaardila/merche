@@ -112,8 +112,17 @@ final class MainWindow {
         observers = [store.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } },
                      access.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } },
                      store.controls.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } }]
-        on(adw_style_manager_get_default(), "notify::dark") { [weak self] _ in self?.scheduleRender(force: true) }
+        updateThemeClass()
+        on(adw_style_manager_get_default(), "notify::dark") { [weak self] _ in
+            self?.updateThemeClass()
+            self?.scheduleRender(force: true)
+        }
         render()
+    }
+
+    /// Some colours differ between light and dark, as the macOS views switch on colorScheme.
+    private func updateThemeClass() {
+        if Assets.isDark { gtk_widget_add_css_class(window, "merche-dark") } else { gtk_widget_remove_css_class(window, "merche-dark") }
     }
 
     func start(importing file: URL?) {
