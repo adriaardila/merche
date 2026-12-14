@@ -2,6 +2,8 @@
 # Regenerates Linux/Shims/ImageResource.swift from Merche/Assets.xcassets.
 # Xcode generates these ImageResource symbols on macOS; SwiftPM on Linux does not.
 set -eu
+# Sort image sets the same way on every machine.
+export LC_ALL=C
 cd "$(dirname "$0")/../.."
 out=Linux/Shims/ImageResource.swift
 {
