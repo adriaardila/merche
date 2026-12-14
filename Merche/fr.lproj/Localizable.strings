@@ -11,6 +11,7 @@
 "%@ cuentas" = "%@ comptes";
 "%@ de %@" = "%@ sur %@";
 "%@ elementos" = "%@ éléments";
+"%@ lecturas" = "%@ mesures";
 "%@ muestras" = "%@ échantillons";
 "%@ · Nivel %@ de %@" = "%@ · Niveau %@ sur %@";
 ", hora" = ", heure";
@@ -33,6 +34,7 @@
 "Abierto" = "Ouvert";
 "Abierto del todo" = "Entièrement ouvert";
 "Abre el documento en el navegador" = "Ouvre le document dans le navigateur";
+"Abrir en el mapa" = "Ouvrir sur la carte";
 "Abrir en el navegador · " = "Ouvrir dans le navigateur · ";
 "Abrir techo solar" = "Ouvrir le toit ouvrant";
 "Abrir ventanillas" = "Ouvrir les vitres";
@@ -173,6 +175,7 @@
 "Claro" = "Clair";
 "Clase S" = "Classe S";
 "Claxon" = "Klaxon";
+"Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz." = "Client non officiel pour Mercedes me. Non affilié à Mercedes-Benz.";
 "Clima" = "Climatisation";
 "Climatización" = "Climatisation";
 "Climatización del habitáculo" = "Climatisation de l’habitacle";
@@ -395,6 +398,7 @@
 "Identificadores de las solicitudes" = "Identifiants des requêtes";
 "Idioma" = "Langue";
 "Imagen del vehículo" = "Image du véhicule";
+"Importar instantánea" = "Importer un instantané";
 "Importar instantánea…" = "Importer un instantané…";
 "Inactiva" = "Inactive";
 "Inclinación parcial" = "Inclinaison partielle";
@@ -644,6 +648,7 @@
 "Señal adicional" = "Signal supplémentaire";
 "Señales" = "Signaux";
 "Señales distintas" = "Signaux distincts";
+"Señales recibidas" = "Signaux reçus";
 "Señalizar la posición del vehículo" = "Signaler la position du véhicule";
 "Sin aceptar" = "Non accepté";
 "Sin actualizaciones pendientes para esta acción." = "Aucune mise à jour en attente pour cette action.";
@@ -730,6 +735,7 @@
 "Tratamiento" = "Civilité";
 "Turquesa" = "Turquoise";
 "Título" = "Titre";
+"Ubicación" = "Position";
 "Una vez" = "Une fois";
 "Una vez y eliminar" = "Une fois puis supprimer";
 "Unidad %@" = "Unité %@";

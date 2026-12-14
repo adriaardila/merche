@@ -11,14 +11,17 @@ let sharedSources = [
     "LevelColor", "MeasurementUnit", "MercedesID", "MercedesKeychain", "MercedesService", "MercedesSignIn", "Models",
     "Openings", "RequestLog", "Response418", "ServiceSnapshot", "SignalExplorer", "SignalPresentation",
     "TelemetryCards", "TelemetryDuration", "TelemetryHistory", "Telemetry", "TelemetryTime",
-    "VehicleCards", "VehicleCommand", "VehicleControls", "VehicleDetails", "VehicleFamily", "VehicleImage",
+    "VehicleBattery", "VehicleCards", "VehicleCommand", "VehicleControls", "VehicleDetails", "VehicleFamily", "VehicleImage",
     "ZoneTemperatures",
 ].map { "Merche/\($0).swift" }
 
 let package = Package(
     name: "Merche",
     platforms: [.macOS(.v14)],
-    products: [.library(name: "Merche", targets: ["Merche"])],
+    products: [
+        .library(name: "Merche", targets: ["Merche"]),
+        .executable(name: "merche", targets: ["MercheLinux"]),
+    ],
     targets: [
         // Linux system libraries that replace SQLite3, CryptoKit, the Keychain and ImageIO.
         .systemLibrary(name: "CSQLite", path: "Linux/CSQLite"),
@@ -27,6 +30,11 @@ let package = Package(
                        providers: [.yum(["libsecret-devel"]), .apt(["libsecret-1-dev"])]),
         .systemLibrary(name: "CArchive", path: "Linux/CArchive", pkgConfig: "libarchive",
                        providers: [.yum(["libarchive-devel"]), .apt(["libarchive-dev"])]),
+        // The Linux interface: GTK 4, libadwaita and WebKitGTK for sign-in.
+        .systemLibrary(name: "CAdwaita", path: "Linux/CAdwaita", pkgConfig: "libadwaita-1",
+                       providers: [.yum(["libadwaita-devel"]), .apt(["libadwaita-1-dev"])]),
+        .systemLibrary(name: "CWebKit", path: "Linux/CWebKit", pkgConfig: "webkitgtk-6.0",
+                       providers: [.yum(["webkitgtk6.0-devel"]), .apt(["libwebkitgtk-6.0-dev"])]),
         .systemLibrary(name: "CGdkPixbuf", path: "Linux/CGdkPixbuf", pkgConfig: "gdk-pixbuf-2.0",
                        providers: [.yum(["gdk-pixbuf2-devel"]), .apt(["libgdk-pixbuf-2.0-dev"])]),
         .target(
@@ -37,15 +45,20 @@ let package = Package(
                 .target(name: "CSecret", condition: .when(platforms: [.linux])),
                 .target(name: "CGdkPixbuf", condition: .when(platforms: [.linux])),
                 .target(name: "CArchive", condition: .when(platforms: [.linux])),
+                .target(name: "CAdwaita", condition: .when(platforms: [.linux])),
+                .target(name: "CWebKit", condition: .when(platforms: [.linux])),
             ],
             path: ".",
-            sources: sharedSources + ["Linux/Shims"],
+            // Linux/App holds the GTK interface. It shares this module so it can use
+            // the app's internal types without making them public.
+            sources: sharedSources + ["Linux/Shims", "Linux/App"],
             resources: [
                 .copy("Merche/Schema.json"), .copy("Merche/TelemetryNames.json"), .copy("Merche/TelemetryValues.json"),
                 .copy("Merche/ca.lproj"), .copy("Merche/de.lproj"), .copy("Merche/en.lproj"),
                 .copy("Merche/es.lproj"), .copy("Merche/fr.lproj"), .copy("Merche/pt.lproj"),
             ]
         ),
+        .executableTarget(name: "MercheLinux", dependencies: ["Merche"], path: "Linux/Main"),
         // Tests that only use the shared code, so they also run on Linux.
         // Tests for SwiftUI views run in Xcode.
         .testTarget(

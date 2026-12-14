@@ -1,0 +1,84 @@
+#if os(Linux)
+import CAdwaita
+import Foundation
+
+/// Starts the Linux app. Linux/Main/main.swift calls this.
+///
+/// Arguments: an optional snapshot JSON file to open, as with File → Import snapshot.
+/// Set `MERCHE_SCREENSHOT=/path/file.png` to save the window as PNG after
+/// `MERCHE_SCREENSHOT_DELAY` milliseconds (default 2000) and quit. For screenshots,
+/// `MERCHE_VEHICLE` selects a vehicle by plate or VIN and `MERCHE_PAGE` a page
+/// (`resumen` or `telemetria`).
+public enum LinuxApp {
+    @MainActor public static func run(arguments: [String] = CommandLine.arguments) -> Int32 {
+        MainQueue.attachToGLib()
+        let app = adw_application_new("com.merche.Merche", GApplicationFlags(rawValue: 1 << 5))! // G_APPLICATION_NON_UNIQUE
+        let file = arguments.dropFirst().first.map { URL(filePath: $0) }
+        var main: MainWindow?
+
+        on(app, "activate") {
+            if let main { return gtk_window_present(cast(main.window)) }
+            UI.loadStyles(styles)
+            let window = MainWindow(application: app)
+            main = window
+            addActions(app, window)
+            window.start(importing: file)
+            let environment = ProcessInfo.processInfo.environment
+            window.show(vehicle: environment["MERCHE_VEHICLE"], page: environment["MERCHE_PAGE"])
+            if let path = environment["MERCHE_SCREENSHOT"] {
+                let delay = environment["MERCHE_SCREENSHOT_DELAY"].flatMap(UInt32.init) ?? 2000
+                saveScreenshot(of: window.window, to: path, after: delay) { g_application_quit(cast(app)) }
+            }
+        }
+        on(app, "shutdown") { main?.shutdown() }
+        return g_application_run(cast(app), 0, nil)
+    }
+
+    private static let styles = """
+        .merche-card { padding: 16px 18px; }
+        .merche-value { font-size: 20pt; font-weight: 600; font-feature-settings: "tnum"; }
+        """
+
+    @MainActor private static func addActions(_ app: UnsafeMutablePointer<AdwApplication>, _ window: MainWindow) {
+        let actions: [(String, [String], @MainActor () -> Void)] = [
+            ("import", ["<Control>o"], { window.chooseSnapshot() }),
+            ("close-file", ["<Control>w"], { window.closeFile() }),
+            ("refresh", ["<Control>r"], { window.refresh() }),
+            ("sign-in", [], { window.signIn() }),
+            ("sign-out", [], { window.signOut() }),
+            ("about", [], { window.showAbout() }),
+            ("quit", ["<Control>q"], { g_application_quit(cast(app)) }),
+        ]
+        for (name, accelerators, perform) in actions {
+            let action = g_simple_action_new(name, nil)!
+            on(action, "activate") { _ in perform() }
+            g_action_map_add_action(cast(app), cast(action))
+            g_object_unref(action)
+            guard !accelerators.isEmpty else { continue }
+            var list = accelerators.map { UnsafePointer(strdup($0)) } + [nil]
+            gtk_application_set_accels_for_action(cast(app), "app." + name, &list)
+            list.forEach { free(UnsafeMutableRawPointer(mutating: $0)) }
+        }
+    }
+
+    @MainActor private static func saveScreenshot(of window: Widget, to path: String, after milliseconds: UInt32,
+                                                  then done: @escaping @MainActor () -> Void) {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(Int(milliseconds)))
+            let width = Double(gtk_widget_get_width(window)), height = Double(gtk_widget_get_height(window))
+            if let paintable = gtk_widget_paintable_new(window), let snapshot = gtk_snapshot_new() {
+                gdk_paintable_snapshot(paintable, cast(snapshot), width, height)
+                if let node = gtk_snapshot_free_to_node(snapshot),
+                   let renderer = gtk_native_get_renderer(cast(window)),
+                   let texture = gsk_renderer_render_texture(renderer, node, nil) {
+                    gdk_texture_save_to_png(texture, path)
+                    g_object_unref(texture)
+                    gsk_render_node_unref(node)
+                }
+                g_object_unref(paintable)
+            }
+            done()
+        }
+    }
+}
+#endif

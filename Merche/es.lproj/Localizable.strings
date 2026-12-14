@@ -11,6 +11,7 @@
 "%@ cuentas" = "%@ cuentas";
 "%@ de %@" = "%@ de %@";
 "%@ elementos" = "%@ elementos";
+"%@ lecturas" = "%@ lecturas";
 "%@ muestras" = "%@ muestras";
 "%@ · Nivel %@ de %@" = "%@ · Nivel %@ de %@";
 ", hora" = ", hora";
@@ -33,6 +34,7 @@
 "Abierto" = "Abierto";
 "Abierto del todo" = "Abierto del todo";
 "Abre el documento en el navegador" = "Abre el documento en el navegador";
+"Abrir en el mapa" = "Abrir en el mapa";
 "Abrir en el navegador · " = "Abrir en el navegador · ";
 "Abrir techo solar" = "Abrir techo solar";
 "Abrir ventanillas" = "Abrir ventanillas";
@@ -173,6 +175,7 @@
 "Claro" = "Claro";
 "Clase S" = "Clase S";
 "Claxon" = "Claxon";
+"Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz." = "Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz.";
 "Clima" = "Clima";
 "Climatización" = "Climatización";
 "Climatización del habitáculo" = "Climatización del habitáculo";
@@ -395,6 +398,7 @@
 "Identificadores de las solicitudes" = "Identificadores de las solicitudes";
 "Idioma" = "Idioma";
 "Imagen del vehículo" = "Imagen del vehículo";
+"Importar instantánea" = "Importar instantánea";
 "Importar instantánea…" = "Importar instantánea…";
 "Inactiva" = "Inactiva";
 "Inclinación parcial" = "Inclinación parcial";
@@ -644,6 +648,7 @@
 "Señal adicional" = "Señal adicional";
 "Señales" = "Señales";
 "Señales distintas" = "Señales distintas";
+"Señales recibidas" = "Señales recibidas";
 "Señalizar la posición del vehículo" = "Señalizar la posición del vehículo";
 "Sin aceptar" = "Sin aceptar";
 "Sin actualizaciones pendientes para esta acción." = "Sin actualizaciones pendientes para esta acción.";
@@ -730,6 +735,7 @@
 "Tratamiento" = "Tratamiento";
 "Turquesa" = "Turquesa";
 "Título" = "Título";
+"Ubicación" = "Ubicación";
 "Una vez" = "Una vez";
 "Una vez y eliminar" = "Una vez y eliminar";
 "Unidad %@" = "Unidad %@";

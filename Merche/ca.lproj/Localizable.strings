@@ -11,6 +11,7 @@
 "%@ cuentas" = "%@ comptes";
 "%@ de %@" = "%@ de %@";
 "%@ elementos" = "%@ elements";
+"%@ lecturas" = "%@ lectures";
 "%@ muestras" = "%@ mostres";
 "%@ · Nivel %@ de %@" = "%@ · Nivell %@ de %@";
 ", hora" = ", hora";
@@ -33,6 +34,7 @@
 "Abierto" = "Obert";
 "Abierto del todo" = "Obert del tot";
 "Abre el documento en el navegador" = "Obre el document al navegador";
+"Abrir en el mapa" = "Obre al mapa";
 "Abrir en el navegador · " = "Obre al navegador · ";
 "Abrir techo solar" = "Obre el sostre solar";
 "Abrir ventanillas" = "Obre les finestres";
@@ -173,6 +175,7 @@
 "Claro" = "Clar";
 "Clase S" = "Classe S";
 "Claxon" = "Clàxon";
+"Cliente no oficial de Mercedes me. No está afiliado a Mercedes-Benz." = "Client no oficial de Mercedes me. No està afiliat a Mercedes-Benz.";
 "Clima" = "Clima";
 "Climatización" = "Climatització";
 "Climatización del habitáculo" = "Climatització de l’habitacle";
@@ -395,6 +398,7 @@
 "Identificadores de las solicitudes" = "Identificadors de les sol·licituds";
 "Idioma" = "Idioma";
 "Imagen del vehículo" = "Imatge del vehicle";
+"Importar instantánea" = "Importa una instantània";
 "Importar instantánea…" = "Importa una instantània…";
 "Inactiva" = "Inactiva";
 "Inclinación parcial" = "Inclinació parcial";
@@ -644,6 +648,7 @@
 "Señal adicional" = "Senyal addicional";
 "Señales" = "Senyals";
 "Señales distintas" = "Senyals diferents";
+"Señales recibidas" = "Senyals rebuts";
 "Señalizar la posición del vehículo" = "Senyalitza la posició del vehicle";
 "Sin aceptar" = "Sense acceptar";
 "Sin actualizaciones pendientes para esta acción." = "Cap actualització pendent per a aquesta acció.";
@@ -730,6 +735,7 @@
 "Tratamiento" = "Tractament";
 "Turquesa" = "Turquesa";
 "Título" = "Títol";
+"Ubicación" = "Ubicació";
 "Una vez" = "Un cop";
 "Una vez y eliminar" = "Un cop i elimina";
 "Unidad %@" = "Unitat %@";

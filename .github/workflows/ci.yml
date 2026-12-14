@@ -39,7 +39,7 @@ jobs:
           grep -q '\*\* TEST SUCCEEDED \*\*' xcodebuild.log
 
   linux:
-    name: Linux shared code (build and test)
+    name: Linux app and shared code (build and test)
     runs-on: ubuntu-24.04
     container: swift:6.3-noble
     timeout-minutes: 30
@@ -50,7 +50,8 @@ jobs:
         run: |
           apt-get update -q
           apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
-            libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev dbus gnome-keyring libsecret-tools
+            libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libadwaita-1-dev libwebkitgtk-6.0-dev \
+            dbus gnome-keyring libsecret-tools
 
       - name: Check generated image resources
         run: |
