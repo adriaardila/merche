@@ -253,9 +253,13 @@ enum VehicleStatusCard {
         switch icon {
         case .asset(let resource): return Assets.icon(resource, size: size)
         case .system(let name):
+            // The SF Symbols in Merche/SignalPresentation.swift and Merche/Openings.swift.
             let names = ["questionmark.circle": "dialog-question-symbolic", "exclamationmark.triangle": "dialog-warning-symbolic",
-                         "minus.circle": "list-remove-symbolic", "arrow.up.arrow.down": "view-sort-descending-symbolic",
-                         "car.window.right": "window-maximize-symbolic"]
+                         "exclamationmark.triangle.fill": "dialog-warning-symbolic", "minus.circle": "list-remove-symbolic",
+                         "arrow.up.arrow.down": "view-sort-descending-symbolic", "checkmark.circle": "object-select-symbolic",
+                         "checkmark.circle.fill": "emblem-ok-symbolic", "circle": "radio-symbolic",
+                         "lock.open": "changes-allow-symbolic", "lock.fill": "changes-prevent-symbolic",
+                         "car.window.right": "window-maximize-symbolic", "car.side": "window-maximize-symbolic"]
             guard let gnome = names[name] else { return nil }
             let image = gtk_image_new_from_icon_name(gnome)!
             gtk_image_set_pixel_size(cast(image), size)

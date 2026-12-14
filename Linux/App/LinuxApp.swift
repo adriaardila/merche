@@ -66,6 +66,7 @@ public enum LinuxApp {
         .merche-value { font-size: 20pt; font-weight: 600; font-feature-settings: "tnum"; }
         .merche-vehicle-title { font-size: 27px; font-weight: 600; }
         .merche-plate { font-weight: 500; }
+        .merche-top-row { min-height: 46px; }
         .merche-sidebar-footer { padding: 14px; }
         .merche-star { color: alpha(gray, 0.45); }
         .merche-overview { background-color: @view_bg_color; }
@@ -95,6 +96,19 @@ public enum LinuxApp {
         .merche-caption2 { font-size: 11px; }
         .merche-segment { border-radius: 3px; background-color: alpha(currentColor, 0.25); min-height: 5px; }
         .merche-reading-button { padding: 3px; min-height: 0; font-weight: normal; }
+        .merche-telemetry { background-color: @window_bg_color; }
+        .merche-dark .merche-telemetry { background-color: rgb(11, 17, 21); }
+        .merche-panel { padding: 16px; border-radius: 10px; background-color: @view_bg_color; border: 1px solid alpha(currentColor, 0.10); }
+        .merche-dark .merche-panel { background-color: rgb(20, 28, 33); }
+        .merche-panel-flush { padding: 0; }
+        .merche-status-tile, .merche-signal-card { padding: 9px 10px; border-radius: 7px; background-color: @window_bg_color;
+                                                   border: 1px solid alpha(currentColor, 0.08); }
+        .merche-status-tile { border-radius: 6px; border: none; }
+        .merche-dark .merche-status-tile, .merche-dark .merche-signal-card { background-color: rgb(11, 17, 21); }
+        .merche-mint { color: rgb(0, 117, 87); }
+        .merche-dark .merche-mint { color: rgb(102, 230, 191); }
+        .merche-subheadline { font-size: 12px; }
+        .merche-compare-value { font-size: 17px; font-weight: 600; }
         """
 
     @MainActor private static func addActions(_ app: UnsafeMutablePointer<AdwApplication>, _ window: MainWindow) {
@@ -136,6 +150,13 @@ public enum LinuxApp {
                 }
             }
             let width = Double(gtk_widget_get_width(window)), height = Double(gtk_widget_get_height(window))
+            // A window that isn't on screen may get no new frames, so lay out its contents now.
+            var child = gtk_widget_get_first_child(window)
+            while let current = child {
+                var area = GtkAllocation(x: 0, y: 0, width: Int32(width), height: Int32(height))
+                gtk_widget_size_allocate(current, &area, -1)
+                child = gtk_widget_get_next_sibling(current)
+            }
             if let paintable = gtk_widget_paintable_new(window), let snapshot = gtk_snapshot_new() {
                 gdk_paintable_snapshot(paintable, cast(snapshot), width, height)
                 if let node = gtk_snapshot_free_to_node(snapshot),

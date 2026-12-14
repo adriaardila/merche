@@ -71,13 +71,21 @@ final class MainWindow {
         spinner = gtk_spinner_new()!
         refreshButton = UI.iconButton("view-refresh-symbolic", tooltip: tr("Actualizar")) {}
         networkButton = UI.iconButton("network-transmit-receive-symbolic", tooltip: tr("Llamadas de red")) {}
-        let contentHeader = adw_header_bar_new()!
-        adw_header_bar_set_show_title(cast(contentHeader), 0)
-        adw_header_bar_pack_end(cast(contentHeader), Self.menuButton())
-        adw_header_bar_pack_end(cast(contentHeader), refreshButton)
-        adw_header_bar_pack_end(cast(contentHeader), networkButton)
-        adw_header_bar_pack_end(cast(contentHeader), spinner)
+        // The vehicle band and the toolbar buttons share one draggable row, like the unified
+        // toolbar on macOS, instead of a separate header bar above the band.
         band = UI.vbox()
+        gtk_widget_set_hexpand(band, 1)
+        let buttons = UI.hbox(spacing: 6)
+        gtk_widget_set_valign(buttons, GTK_ALIGN_START)
+        gtk_widget_set_margin_top(buttons, 6)
+        gtk_widget_set_margin_end(buttons, 6)
+        let menu = Self.menuButton()
+        for button in [networkButton, refreshButton, menu] { UI.style(button, ["flat"]) }
+        UI.append(buttons, spinner, networkButton, refreshButton, menu, gtk_window_controls_new(GTK_PACK_END))
+        let topRow = UI.hbox(spacing: 0, ["merche-top-row"])
+        UI.append(topRow, band, buttons)
+        let contentHeader = gtk_window_handle_new()!
+        gtk_window_handle_set_child(cast(contentHeader), topRow)
 
         overview = OverviewPage()
         controls = ControlsPage()
@@ -92,7 +100,6 @@ final class MainWindow {
 
         let contentView = adw_toolbar_view_new()!
         adw_toolbar_view_add_top_bar(cast(contentView), contentHeader)
-        adw_toolbar_view_add_top_bar(cast(contentView), band)
         adw_toolbar_view_set_top_bar_style(cast(contentView), ADW_TOOLBAR_RAISED_BORDER)
         adw_toolbar_view_set_content(cast(contentView), pages)
 
