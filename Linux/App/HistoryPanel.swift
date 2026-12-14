@@ -32,7 +32,9 @@ enum HistoryPanel {
 
     /// Opens the local telemetry history window, which works offline.
     static func presentArchive(main: MainWindow) {
-        TelemetryArchiveWindow(main: main).present()
+        // The window keeps the archive alive once it's presented.
+        let archive = TelemetryArchiveWindow(main: main)
+        archive.present()
     }
 }
 
