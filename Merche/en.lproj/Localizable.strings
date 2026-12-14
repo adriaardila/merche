@@ -628,6 +628,7 @@
 "Salida única" = "Single departure";
 "Salidas semanales" = "Weekly departures";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "The keychain entry and snapshot for this account will be deleted. Your history will stay on this Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "The saved sign-in and snapshot for this account will be deleted. Your history will stay on this computer.";
 "Secuencia incompleta · actualiza la conexión" = "Incomplete sequence · Refresh the connection";
 "Segmento" = "Segment";
 "Segundo apellido" = "Second surname";

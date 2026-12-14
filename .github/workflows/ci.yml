@@ -8,9 +8,11 @@ on:
 permissions:
   contents: read
 
+# Queue runs instead of cancelling them: macOS runners can take a while to start,
+# and a cancelled macOS job leaves a commit without a macOS build.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   macos:

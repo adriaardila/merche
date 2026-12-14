@@ -40,14 +40,18 @@ extension Locale {
             .reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
     }
 
-    /// The two-letter region of the locale in `LC_ALL`, `LC_MESSAGES` or `LANG`, such as `ES` for `es_ES.UTF-8`.
+    /// The user's two-letter region, such as `ES` for `es_ES.UTF-8`. Desktops such as KDE
+    /// set the regional categories separately from the language, for example `LANG=en_US`
+    /// with `LC_ADDRESS=es_ES`, so prefer those categories and fall back to `LANG`.
     static var environmentRegion: String? { environmentRegion(ProcessInfo.processInfo.environment) }
 
     static func environmentRegion(_ environment: [String: String]) -> String? {
-        guard let locale = ["LC_ALL", "LC_MESSAGES", "LANG"].lazy.compactMap({ environment[$0] }).first(where: { !$0.isEmpty }),
-              let region = identifier(locale).split(separator: "-").dropFirst().first,
-              region.count == 2, region.allSatisfy({ $0.isASCII && $0.isUppercase }) else { return nil }
-        return String(region)
+        let categories = ["LC_ALL", "LC_ADDRESS", "LC_TELEPHONE", "LC_MONETARY", "LC_MEASUREMENT", "LC_PAPER", "LC_TIME", "LANG"]
+        return categories.lazy.compactMap { environment[$0] }.compactMap { locale -> String? in
+            guard let region = identifier(locale).split(separator: "-").dropFirst().first,
+                  region.count == 2, region.allSatisfy({ $0.isASCII && $0.isUppercase }) else { return nil }
+            return String(region)
+        }.first
     }
 
     /// Converts `es_ES.UTF-8@euro` to `es-ES`.

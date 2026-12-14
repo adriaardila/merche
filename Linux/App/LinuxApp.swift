@@ -8,7 +8,8 @@ import Foundation
 /// Set `MERCHE_SCREENSHOT=/path/file.png` to save the window as PNG after
 /// `MERCHE_SCREENSHOT_DELAY` milliseconds (default 2000) and quit. For screenshots,
 /// `MERCHE_VEHICLE` selects a vehicle by plate or VIN and `MERCHE_PAGE` a page
-/// (`resumen` or `telemetria`).
+/// (`resumen` or `telemetria`). `MERCHE_SIGNIN_URL` opens the sign-in window at a
+/// test page and prints the callback URL it catches.
 public enum LinuxApp {
     @MainActor public static func run(arguments: [String] = CommandLine.arguments) -> Int32 {
         MainQueue.attachToGLib()
@@ -25,6 +26,14 @@ public enum LinuxApp {
             window.start(importing: file)
             let environment = ProcessInfo.processInfo.environment
             window.show(vehicle: environment["MERCHE_VEHICLE"], page: environment["MERCHE_PAGE"])
+            // Developer check: open the sign-in window at any page and print the callback it catches.
+            if let page = environment["MERCHE_SIGNIN_URL"].flatMap(URL.init(string:)) {
+                Task { @MainActor in
+                    do { print("callback:", try await SignInWindow.present(page, parent: window.window).absoluteString) }
+                    catch { print("sign-in failed:", error) }
+                    g_application_quit(cast(app))
+                }
+            }
             if let path = environment["MERCHE_SCREENSHOT"] {
                 let delay = environment["MERCHE_SCREENSHOT_DELAY"].flatMap(UInt32.init) ?? 2000
                 saveScreenshot(of: window.window, to: path, after: delay) { g_application_quit(cast(app)) }

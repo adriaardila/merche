@@ -628,6 +628,7 @@
 "Salida única" = "Départ unique";
 "Salidas semanales" = "Départs hebdomadaires";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "L’entrée du trousseau et l’instantané de ce compte seront supprimés. L’historique restera sur ce Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "La connexion enregistrée et l’instantané de ce compte seront supprimés. L’historique restera sur cet ordinateur.";
 "Secuencia incompleta · actualiza la conexión" = "Séquence incomplète · Actualisez la connexion";
 "Segmento" = "Segment";
 "Segundo apellido" = "Second nom de famille";

@@ -1,6 +1,8 @@
 // swift-tools-version:5.9
-// Builds Merche's shared logic with SwiftPM so it can also run on Linux.
-// The macOS app is still built from Merche.xcodeproj, which is generated from project.yml.
+// Builds Merche for Linux: the shared models, networking and app state from Merche/,
+// the GTK interface in Linux/App and the tests that don't need SwiftUI.
+// The macOS app is built from Merche.xcodeproj, which is generated from project.yml;
+// this package doesn't build on macOS.
 import PackageDescription
 
 // Files from Merche/ that hold the models, networking and app state.

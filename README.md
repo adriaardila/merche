@@ -7,7 +7,7 @@ My phone isn’t always within reach when I’m at my Mac, and I got tired of lo
 
 Check your vehicle’s range, compare fuel or electricity consumption with the reference average and explore telemetry over time. You can also open a read-only snapshot without an account.
 
-[Screenshots](#screenshots) · [Build the app](#build-the-app) · [Try the sample garage](#try-the-sample-garage) · [Connect an account](#connect-an-account) · [Privacy and local data](#privacy-and-local-data) · [Licence](#licence)
+[Screenshots](#screenshots) · [Build the app](#build-the-app) · [Linux](#linux-preview) · [Try the sample garage](#try-the-sample-garage) · [Connect an account](#connect-an-account) · [Privacy and local data](#privacy-and-local-data) · [Licence](#licence)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.png">
@@ -36,6 +36,28 @@ xcodebuild -project Merche.xcodeproj -scheme Merche \
 
 open DerivedData/Build/Products/Release/Merche.app
 ```
+
+## Linux (preview)
+
+A GTK 4 and libadwaita version for Linux shares the app's models, networking and translations. It shows your vehicles, the summary and received telemetry. Remote controls, maps and history charts are only on macOS for now.
+
+Install Swift 6.3 or later from [swift.org](https://www.swift.org/install/linux/) and the development packages. On Fedora:
+
+```sh
+sudo dnf install libadwaita-devel webkitgtk6.0-devel libsecret-devel gdk-pixbuf2-devel \
+  libarchive-devel sqlite-devel openssl-devel libcurl-devel libuuid-devel libstdc++-static
+```
+
+On Ubuntu 24.04 or Debian, install `libadwaita-1-dev libwebkitgtk-6.0-dev libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libsqlite3-dev libssl-dev`.
+
+Build and open the app from the repository root. Pass a snapshot to open it directly.
+
+```sh
+swift build -c release
+.build/release/merche "Tests/Sample Garage.json"
+```
+
+Merche signs in through a private WebKitGTK window and stores each account's tokens with the Secret Service (GNOME Keyring or KWallet). It keeps snapshots and history in `~/.local/share/Merche/` and cached images in `~/.cache/Merche/`. The interface language and the account's country follow your locale settings.
 
 ## Try the sample garage
 
@@ -193,6 +215,8 @@ xcodebuild -project Merche.xcodeproj -scheme Merche \
   -destination 'platform=macOS' -derivedDataPath DerivedData \
   -parallel-testing-enabled NO test
 ```
+
+On Linux, `LANGUAGE=es swift test` runs the tests that don't depend on SwiftUI. The keychain tests need an unlocked Secret Service.
 
 The shared test scheme runs UI assertions in Spanish. To regenerate the Xcode project and `Info.plist` after changing [project.yml](project.yml), run `xcodegen generate` with XcodeGen installed.
 

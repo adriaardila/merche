@@ -628,6 +628,7 @@
 "Salida única" = "Sortida única";
 "Salidas semanales" = "Sortides setmanals";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "S’eliminaran l’accés del clauer i la instantània d’aquest compte. L’historial es conservarà en aquest Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "S’eliminaran l’accés desat i la instantània d’aquest compte. L’historial es conservarà en aquest ordinador.";
 "Secuencia incompleta · actualiza la conexión" = "Seqüència incompleta · Actualitza la connexió";
 "Segmento" = "Segment";
 "Segundo apellido" = "Segon cognom";

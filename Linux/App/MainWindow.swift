@@ -155,8 +155,23 @@ final class MainWindow {
 
     func closeFile() { access.closeFile(in: store) }
 
+    /// Asks before signing out of the selected vehicle's account, as macOS does.
     func signOut() {
-        for account in store.accounts { access.signOut(in: store, account: account.id) }
+        guard let account = store.selectedAccount ?? store.accounts.first else {
+            return toast(tr("Gestionar cuentas"))
+        }
+        let dialog = adw_alert_dialog_new(tr("¿Cerrar sesión en «%@»?", account.name),
+                                          tr("Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo."))!
+        adw_alert_dialog_add_response(cast(dialog), "cancel", tr("Cancelar"))
+        adw_alert_dialog_add_response(cast(dialog), "sign-out", tr("Cerrar sesión"))
+        adw_alert_dialog_set_response_appearance(cast(dialog), "sign-out", ADW_RESPONSE_DESTRUCTIVE)
+        adw_alert_dialog_set_close_response(cast(dialog), "cancel")
+        let id = account.id
+        on(dialog, "response") { [weak self] response in
+            guard let self, let response, String(cString: response.assumingMemoryBound(to: CChar.self)) == "sign-out" else { return }
+            self.access.signOut(in: self.store, account: id)
+        }
+        adw_dialog_present(cast(dialog), window)
     }
 
     func signIn() {
@@ -194,6 +209,7 @@ final class MainWindow {
             self.store.selected = id
         }
         on(search, "search-changed") { [weak self] in self?.renderTelemetry() }
+        on(stack, "notify::visible-child-name") { [weak self] _ in self?.render() }
     }
 
     private static func menuButton() -> Widget {
@@ -262,8 +278,12 @@ final class MainWindow {
         adw_window_title_set_subtitle(cast(title), vehicle.licensePlate ?? tr("Matrícula no disponible"))
         gtk_widget_set_visible(switcher, 1)
         gtk_stack_set_visible_child_name(cast(pages), "vehiculo")
-        renderSummary(vehicle)
-        renderTelemetry()
+        // Live telemetry changes the store often, so rebuild only the page on screen.
+        if visiblePage == "telemetria" { renderTelemetry() } else { renderSummary(vehicle) }
+    }
+
+    private var visiblePage: String? {
+        adw_view_stack_get_visible_child_name(cast(stack)).map { String(cString: $0) }
     }
 
     private func renderSidebar() {
@@ -415,7 +435,9 @@ final class MainWindow {
         if let location = store.data.location(for: v.id) {
             let group = adw_preferences_group_new()!
             adw_preferences_group_set_title(cast(group), tr("Ubicación"))
-            let row = Self.row(String(format: "%.5f, %.5f", location.latitude, location.longitude),
+            // GTK sets the C locale from the environment, so format coordinates with a fixed decimal point.
+            let posix = Locale(identifier: "en_US_POSIX")
+            let row = Self.row(String(format: "%.5f, %.5f", locale: posix, location.latitude, location.longitude),
                                location.observedAt.map(formattedDate))
             let open = UI.iconButton("mark-location-symbolic", tooltip: tr("Abrir en el mapa")) {
                 let url = "https://www.openstreetmap.org/?mlat=\(location.latitude)&mlon=\(location.longitude)#map=17/\(location.latitude)/\(location.longitude)"

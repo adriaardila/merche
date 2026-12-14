@@ -12,11 +12,15 @@ final class SignInWindow {
     private var continuation: CheckedContinuation<URL, Error>?
 
     static func present(_ request: MercedesAuthRequest, parent: Widget?) async throws -> URL {
+        try await present(request.authorization, parent: parent)
+    }
+
+    static func present(_ page: URL, parent: Widget?) async throws -> URL {
         let sheet = SignInWindow(parent: parent)
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 sheet.continuation = continuation
-                sheet.open(request.authorization)
+                sheet.open(page)
             }
         } onCancel: {
             Task { @MainActor in sheet.finish(.failure(CancellationError())) }
@@ -38,7 +42,7 @@ final class SignInWindow {
 
         // Catch the app's callback scheme before WebKit tries to load it.
         onBool2(view, "decide-policy") { [weak self] decision, kind in
-            guard let self, UInt32(UInt(bitPattern: kind)) == WEBKIT_POLICY_DECISION_TYPE_NAVIGATION_ACTION.rawValue,
+            guard let self, UInt32(truncatingIfNeeded: UInt(bitPattern: kind)) == WEBKIT_POLICY_DECISION_TYPE_NAVIGATION_ACTION.rawValue,
                   let action = webkit_navigation_policy_decision_get_navigation_action(cast(decision)),
                   let target = Self.callback(webkit_uri_request_get_uri(webkit_navigation_action_get_request(action)))
             else { return false }

@@ -628,6 +628,7 @@
 "Salida única" = "Einmalige Abfahrt";
 "Salidas semanales" = "Wöchentliche Abfahrten";
 "Se eliminarán el acceso del llavero y la instantánea de esta cuenta. El histórico seguirá en este Mac." = "Der Schlüsselbundeintrag und die Momentaufnahme dieses Accounts werden gelöscht. Der Verlauf bleibt auf diesem Mac.";
+"Se eliminarán el acceso guardado y la instantánea de esta cuenta. El histórico seguirá en este equipo." = "Die gespeicherte Anmeldung und die Momentaufnahme dieses Accounts werden gelöscht. Der Verlauf bleibt auf diesem Computer.";
 "Secuencia incompleta · actualiza la conexión" = "Unvollständige Sequenz · Verbindung aktualisieren";
 "Segmento" = "Segment";
 "Segundo apellido" = "Zweiter Nachname";

@@ -46,6 +46,9 @@ final class LinuxTests: XCTestCase {
         XCTAssertEqual(Locale.environmentRegion(["LC_ALL": "de_AT", "LANG": "es_ES.UTF-8"]), "AT")
         XCTAssertNil(Locale.environmentRegion(["LANG": "C.UTF-8"]))
         XCTAssertNil(Locale.environmentRegion(["LANG": "es"]))
+        // KDE: English interface with Spanish regional settings.
+        XCTAssertEqual(Locale.environmentRegion(["LANG": "en_US.utf8", "LC_ADDRESS": "es_ES.utf8", "LC_TIME": "es_ES.utf8"]), "ES")
+        XCTAssertEqual(Locale.environmentRegion(["LANG": "en_US.utf8", "LC_ADDRESS": "C.UTF-8", "LC_MONETARY": "pt_PT.utf8"]), "PT")
     }
 
     func testSHA256MatchesKnownDigest() {
