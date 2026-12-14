@@ -8,6 +8,11 @@ import Foundation
 /// TODO: serve the garage, status, consumption, images and command capabilities from local data.
 @MainActor
 enum DemoService {
+    /// With MERCHE_DEMO, a GarageStore whose services use the simulated transport
+    /// (for example through GarageStore(directory:defaults:makeService:)); otherwise nil.
+    static func makeStore() -> GarageStore? { nil }
+
+    /// Connects the simulated account after the window appears.
     static func start(main: MainWindow) {
         main.toast("MERCHE_DEMO")
     }

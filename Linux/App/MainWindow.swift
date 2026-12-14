@@ -8,7 +8,8 @@ import Foundation
 @MainActor
 final class MainWindow {
     let window: Widget
-    let store = GarageStore()
+    /// The simulated store with MERCHE_DEMO, otherwise the real one.
+    let store = DemoService.makeStore() ?? GarageStore()
     let access = MercedesSignIn()
 
     /// Mirrors macOS's debug mode: the Advanced setting, or MERCHE_DEBUG.
