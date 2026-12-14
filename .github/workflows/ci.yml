@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS app (build and test)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 26
+        run: |
+          ls -d /Applications/Xcode*.app
+          xcode="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          xcodebuild -version
+
+      - name: Build and test
+        # Same command as the README's Development section.
+        run: |
+          set -o pipefail
+          xcodebuild -project Merche.xcodeproj -scheme Merche \
+            -destination 'platform=macOS' -derivedDataPath DerivedData \
+            -parallel-testing-enabled NO test 2>&1 | tee xcodebuild.log | grep -E '^(Test Suite|Test Case .*(failed|error)|.*error:|\*\* )' || true
+          grep -q '\*\* TEST SUCCEEDED \*\*' xcodebuild.log
