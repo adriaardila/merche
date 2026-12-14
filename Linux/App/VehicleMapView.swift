@@ -40,8 +40,10 @@ enum VehicleMapView {
             UI.append(header, date)
         }
         let center = gtk_button_new()!
-        if let marker = Assets.picture(ImageResource.carMarker) {
-            gtk_widget_set_size_request(marker, 20, 20)
+        if let texture = Assets.texture(ImageResource.carMarker) {
+            // A GtkImage keeps the 256-pixel marker at icon size; a GtkPicture would grow to it.
+            let marker = gtk_image_new_from_paintable(cast(texture))!
+            gtk_image_set_pixel_size(cast(marker), 20)
             gtk_button_set_child(cast(center), marker)
         } else {
             gtk_button_set_icon_name(cast(center), "find-location-symbolic")
@@ -147,7 +149,10 @@ private final class MapCanvas {
         gtk_widget_add_controller(area, cast(drag))
         let scroll = gtk_event_controller_scroll_new(GtkEventControllerScrollFlags(rawValue: GTK_EVENT_CONTROLLER_SCROLL_VERTICAL.rawValue
                                                                                    | GTK_EVENT_CONTROLLER_SCROLL_DISCRETE.rawValue))!
+        // Plain scrolling keeps scrolling the page; Ctrl+scroll zooms, as embedded maps usually do.
         connectScroll(scroll) { [weak self] dy in
+            let state = gtk_event_controller_get_current_event_state(scroll)
+            guard state.rawValue & GDK_CONTROL_MASK.rawValue != 0 else { return false }
             self?.zoom(by: dy < 0 ? 1 : -1)
             return true
         }

@@ -24,6 +24,7 @@ final class OverviewPage {
         // Lay the page out at its natural height, so the photo keeps its height for the width.
         if let viewport = gtk_scrolled_window_get_child(cast(scroll)) {
             gtk_scrollable_set_vscroll_policy(cast(viewport), GTK_SCROLL_NATURAL)
+            gtk_viewport_set_scroll_to_focus(cast(viewport), 0)
         }
         gtk_widget_set_vexpand(scroll, 1)
         UI.style(scroll, ["merche-overview"])

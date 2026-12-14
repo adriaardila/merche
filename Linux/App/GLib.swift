@@ -214,6 +214,8 @@ enum UI {
         let scroll = gtk_scrolled_window_new()!
         gtk_scrolled_window_set_policy(cast(scroll), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC)
         gtk_scrolled_window_set_child(cast(scroll), clamp)
+        // Rebuilt content shouldn't make the page jump to whichever widget gets focus.
+        if let viewport = gtk_scrolled_window_get_child(cast(scroll)) { gtk_viewport_set_scroll_to_focus(cast(viewport), 0) }
         gtk_widget_set_vexpand(scroll, 1)
         return scroll
     }

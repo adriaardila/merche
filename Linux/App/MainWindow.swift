@@ -28,6 +28,11 @@ final class MainWindow {
     private let pages: Widget
     private let empty: Widget
     private(set) var section = "resumen"
+    /// The Summary/Controls/Telemetry switcher. It outlives band rebuilds, so a click
+    /// never destroys the button being clicked.
+    private let switcher: Widget
+    private var sectionButtons: [(name: String, button: Widget)] = []
+    private var updatingSwitcher = false
 
     let overview: OverviewPage
     let controls: ControlsPage
@@ -88,6 +93,9 @@ final class MainWindow {
         let contentHeader = gtk_window_handle_new()!
         gtk_window_handle_set_child(cast(contentHeader), topRow)
 
+        switcher = UI.hbox(spacing: 0, ["linked"])
+        g_object_ref_sink(UnsafeMutableRawPointer(switcher))
+        gtk_widget_set_valign(switcher, GTK_ALIGN_CENTER)
         overview = OverviewPage()
         controls = ControlsPage()
         telemetry = TelemetryPage()
@@ -117,6 +125,7 @@ final class MainWindow {
         controls.main = self
         telemetry.main = self
         connectSignals()
+        buildSwitcher()
         observers = [store.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } },
                      access.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleRender() } }]
         // The band picks its layout from the width, so check it again when the window resizes.
@@ -155,8 +164,34 @@ final class MainWindow {
     func select(section name: String) {
         guard section != name else { return }
         section = name
-        bandKey = ""
+        syncSwitcher()
         scheduleRender()
+    }
+
+    private func buildSwitcher() {
+        var group: Widget?
+        for (name, title) in [("resumen", tr("Resumen")), ("mandos", tr("Mandos")), ("telemetria", tr("Telemetría"))] {
+            let button = gtk_toggle_button_new_with_label(title)!
+            if let group { gtk_toggle_button_set_group(cast(button), cast(group)) }
+            group = group ?? button
+            on(button, "toggled") { [weak self] in
+                guard let self, !self.updatingSwitcher, gtk_toggle_button_get_active(cast(button)) != 0 else { return }
+                self.select(section: name)
+            }
+            sectionButtons.append((name, button))
+            UI.append(switcher, button)
+        }
+        syncSwitcher()
+    }
+
+    private func syncSwitcher() {
+        updatingSwitcher = true
+        defer { updatingSwitcher = false }
+        for (name, button) in sectionButtons {
+            gtk_toggle_button_set_active(cast(button), name == section ? 1 : 0)
+        }
+        let titles = ["resumen": tr("Resumen"), "mandos": tr("Mandos"), "telemetria": tr("Telemetría")]
+        for (name, button) in sectionButtons { gtk_button_set_label(cast(button), titles[name] ?? name) }
     }
 
     // MARK: - Actions
@@ -403,7 +438,7 @@ final class MainWindow {
     /// over a faded family background, as VehicleSidebar draws it on macOS.
     private func renderBand(_ vehicle: Vehicle) {
         let options = store.accounts(for: vehicle.id)
-        let key = [vehicle.id, section, store.account(for: vehicle.id)?.id ?? "", options.map(\.name).joined(separator: ","),
+        let key = [vehicle.id, store.account(for: vehicle.id)?.id ?? "", options.map(\.name).joined(separator: ","),
                    String(Assets.isDark), String(gtk_widget_get_width(band) / 40)].joined(separator: "|")
         // Rebuilding the band would reset the account picker and switcher while they're in use.
         guard key != bandKey else { return }
@@ -445,22 +480,16 @@ final class MainWindow {
             gtk_widget_set_tooltip_text(label, value)
             UI.append(details, label)
         }
-        let switcher = UI.hbox(spacing: 0, ["linked"])
-        gtk_widget_set_valign(switcher, GTK_ALIGN_CENTER)
-        var group: Widget?
-        for (name, title) in [("resumen", tr("Resumen")), ("mandos", tr("Mandos")), ("telemetria", tr("Telemetría"))] {
-            let button = gtk_toggle_button_new_with_label(title)!
-            if let group { gtk_toggle_button_set_group(cast(button), cast(group)) }
-            group = group ?? button
-            gtk_toggle_button_set_active(cast(button), section == name ? 1 : 0)
-            on(button, "toggled") { [weak self] in
-                guard gtk_toggle_button_get_active(cast(button)) != 0 else { return }
-                self?.select(section: name)
-            }
-            UI.append(switcher, button)
-        }
+        // Detach the persistent switcher from the previous band before placing it again.
+        if let parent = gtk_widget_get_parent(switcher) { gtk_box_remove(cast(parent), switcher) }
+        syncSwitcher()
+        // Measure inside the window: detached widgets don't have their real fonts yet.
+        UI.append(band, frame)
+        UI.append(content, titleRow, plate, details)
+        UI.append(titleRow, switcher)
         // Like ViewThatFits on macOS: the title with the switcher, then the plate with the details;
         // or when that doesn't fit, the title, the plate with the switcher, then the details.
+        gtk_box_remove(cast(titleRow), switcher)
         var titleWidth: Int32 = 0, switcherWidth: Int32 = 0, natural: Int32 = 0
         gtk_widget_measure(titleRow, GTK_ORIENTATION_HORIZONTAL, -1, nil, &natural, nil, nil)
         titleWidth = natural
@@ -469,15 +498,20 @@ final class MainWindow {
         let available = gtk_widget_get_width(band) - 48
         let spacer = UI.hbox()
         gtk_widget_set_hexpand(spacer, 1)
-        if available <= 0 || titleWidth + switcherWidth + 24 <= available {
+        var plateWidth: Int32 = 0, detailsWidth: Int32 = 0
+        gtk_widget_measure(plate, GTK_ORIENTATION_HORIZONTAL, -1, nil, &plateWidth, nil, nil)
+        gtk_widget_measure(details, GTK_ORIENTATION_HORIZONTAL, -1, nil, &detailsWidth, nil, nil)
+        let wide = titleWidth + switcherWidth + 24 <= available && plateWidth + detailsWidth + 18 <= available
+        if available <= 0 || wide {
             UI.append(titleRow, spacer, switcher)
+            // Keep a reference while moving the row: removing it drops the box's reference.
+            g_object_ref(UnsafeMutableRawPointer(details))
+            gtk_box_remove(cast(content), details)
             UI.append(plate, details)
-            UI.append(content, titleRow, plate)
+            g_object_unref(UnsafeMutableRawPointer(details))
         } else {
             UI.append(plate, spacer, switcher)
-            UI.append(content, titleRow, plate, details)
         }
-        UI.append(band, frame)
     }
 
     private func accountPicker(options: [(id: String, name: String)], selected: String, vehicle: String) -> Widget {
