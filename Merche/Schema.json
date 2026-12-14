@@ -1,0 +1,6857 @@
+{
+ "AmgStageModeError": {
+  "fields": {
+   "1": {
+    "key": "rear_spoiler",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "bow_wave",
+    "type": "Boolean"
+   },
+   "3": {
+    "key": "diffuser",
+    "type": "Boolean"
+   },
+   "4": {
+    "key": "light",
+    "type": "Boolean"
+   },
+   "5": {
+    "key": "mirror",
+    "type": "Boolean"
+   },
+   "6": {
+    "key": "sound",
+    "type": "Boolean"
+   },
+   "7": {
+    "key": "air_control_system",
+    "type": "Boolean"
+   },
+   "8": {
+    "key": "venturi",
+    "type": "Boolean"
+   }
+  }
+ },
+ "AmgStageModeErrorObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "AmgStageModeErrorObjectAttribute$AmgStageModeError"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AmgStageModeErrorObjectAttribute$AmgStageModeError": {
+  "fields": {
+   "1": {
+    "key": "rear_spoiler",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "bow_wave",
+    "type": "Boolean"
+   },
+   "3": {
+    "key": "diffuser",
+    "type": "Boolean"
+   },
+   "4": {
+    "key": "light",
+    "type": "Boolean"
+   },
+   "5": {
+    "key": "mirror",
+    "type": "Boolean"
+   },
+   "6": {
+    "key": "sound",
+    "type": "Boolean"
+   },
+   "7": {
+    "key": "air_control_system",
+    "type": "Boolean"
+   },
+   "8": {
+    "key": "venturi",
+    "type": "Boolean"
+   }
+  }
+ },
+ "AmgStageModeState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "AMG_STAGE_MODE_STATE_STAGING_NOT_ACTIVE",
+   "1": "AMG_STAGE_MODE_STATE_REVERTING_IN_PROGRESS",
+   "2": "AMG_STAGE_MODE_STATE_TRANSFORMING_FINISHED_TRANSFORMED_POS",
+   "3": "AMG_STAGE_MODE_STATE_TRANSFORMING_FINISHED_DEFAULT_POS",
+   "4": "AMG_STAGE_MODE_STATE_TRANSFORMATION_ABORTED"
+  }
+ },
+ "AmgStageModeStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "AmgStageModeStateEnumAttribute$AmgStageModeState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AmgStageModeStateEnumAttribute$AmgStageModeState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "STAGING_NOT_ACTIVE",
+   "1": "REVERTING_IN_PROGRESS",
+   "2": "TRANSFORMING_FINISHED_TRANSFORMED_POS",
+   "3": "TRANSFORMING_FINISHED_DEFAULT_POS",
+   "4": "TRANSFORMATION_ABORTED"
+  }
+ },
+ "AssystOilQuantityEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "AssystOilQuantityEnumAttribute$AssystOilQuantity"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AssystOilQuantityEnumAttribute$AssystOilQuantity": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_MEASUREMENT",
+   "1": "NO_MEASUREMENT_ENGINE_RUNNING",
+   "2": "MEASUREMENT_IGNITION_ON",
+   "3": "WAIT",
+   "4": "MEASUREMENT_ACTIVE",
+   "5": "OIL_OK",
+   "6": "OIL_REDUCED",
+   "7": "REFILL_1LTR",
+   "8": "REFILL_1_5LTR",
+   "9": "REFILL_2LTR",
+   "10": "REFILL_0_5LTR",
+   "11": "ENGINE_START_REQUIRED",
+   "12": "ENGINE_WARMUP_REQUIRED",
+   "13": "VEHICLE_NOT_HORIZONTAL",
+   "14": "NO_MEASUREMENT_RESULT"
+  }
+ },
+ "AssystOilWarningEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "AssystOilWarningEnumAttribute$AssystOilWarning"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AssystOilWarningEnumAttribute$AssystOilWarning": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "OIL_REFILL_LTR",
+   "2": "NOT_DEFINED",
+   "3": "OIL_OVERFILL_1",
+   "4": "OIL_SENSOR_FAULT",
+   "5": "OIL_SWTCH_MIN",
+   "6": "OIL_ENG_STOP"
+  }
+ },
+ "AuxheatstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "AuxheatstatusEnumAttribute$Auxheatstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AuxheatstatusEnumAttribute$Auxheatstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "HEATING_NORMAL_MODE",
+   "2": "VENTILATING_NORMAL_MODE",
+   "3": "HEATING_MANUAL",
+   "4": "POST_RUNNING_HEATING",
+   "5": "POST_RUNNING_VENTILATING",
+   "6": "HEATING_AUTO"
+  }
+ },
+ "AuxheattimeselectionEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "AuxheattimeselectionEnumAttribute$Auxheattimeselection"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AuxheattimeselectionEnumAttribute$Auxheattimeselection": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "ACTVATE_NO_TIMER",
+   "1": "ACTVATE_TIMER_1",
+   "2": "ACTVATE_TIMER_2",
+   "3": "ACTVATE_TIMER_3"
+  }
+ },
+ "AuxheatwarningsArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<AuxheatwarningsArrayAttribute$Auxheatwarning>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "AuxheatwarningsArrayAttribute$Auxheatwarning": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_BUDGET",
+   "1": "BUDGET_EMPTY",
+   "2": "SYSTEM_ERROR",
+   "3": "RUNNING_ERROR",
+   "4": "FUEL_ON_RESERVE",
+   "5": "RESERVE_REACHED",
+   "6": "LOW_VOLTAGE",
+   "7": "LOW_VOLTAGE_OPERATION",
+   "8": "COMMUNICATION_ERROR",
+   "9": "OUTSIDE_TEMPERATURE_ERROR"
+  }
+ },
+ "BatteryHealth": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "BATTERY_GREEN_STATE",
+   "1": "BATTERY_YELLOW_STATE",
+   "2": "BATTERY_RED_STATE",
+   "3": "ISSUE_WITH_DATA_EVALUATION",
+   "4": "NO_EVALUATION_POSSIBLE",
+   "5": "BATTERY_CHANGED",
+   "6": "BATTERY_HEALTH_CANNOT_BE_CALCULATED",
+   "7": "NO_MB_ORIGINAL_BATTERY",
+   "8": "TECHNICAL_LIMITATION_FROM_VEHICLE",
+   "9": "GENERAL_TECHNICAL_ERROR",
+   "10": "GENERAL_PROCESS_ERROR"
+  }
+ },
+ "BatteryHealthEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "BatteryHealthEnumAttribute$BatteryHealth"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "BatteryHealthEnumAttribute$BatteryHealth": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "GREEN",
+   "1": "YELLOW",
+   "2": "RED",
+   "3": "ISSUE_WITH_DATA_EVALUATION",
+   "4": "NO_EVALUATION_POSSIBLE",
+   "5": "BATTERY_CHANGED",
+   "6": "CANNOT_BE_CALCULATED",
+   "7": "NO_MB_ORIGINAL_BATTERY",
+   "8": "TECHNICAL_LIMITATION",
+   "9": "GENERAL_ERROR_TECHNICAL",
+   "10": "GENERAL_ERROR_PROCESS"
+  }
+ },
+ "BoolAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "BoolValue": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Boolean"
+   }
+  }
+ },
+ "CalibrationRequestEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "CalibrationRequestEnumAttribute$CalibrationRequest"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "CalibrationRequestEnumAttribute$CalibrationRequest": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_REQUEST",
+   "1": "LOW_REQUEST",
+   "2": "HIGH_REQUEST"
+  }
+ },
+ "ChargeCouplerLockStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargeCouplerLockStatusEnumAttribute$ChargeCouplerLockStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargeCouplerLockStatusEnumAttribute$ChargeCouplerLockStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CONNECTOR_LOCKED",
+   "1": "CONNECTOR_UNLOCKED",
+   "2": "LOCKING_STATE_NOT_CLEAR"
+  }
+ },
+ "ChargeCouplerStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargeCouplerStatusEnumAttribute$ChargeCouplerStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargeCouplerStatusEnumAttribute$ChargeCouplerStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_WIRE_PLUGGED_BOTH_SIDES",
+   "1": "CHARGING_WIRE_PLUGGED_VEHICLE_SIDE",
+   "2": "CHARGING_WIRE_NOT_PLUGGED_VEHICLE_SIDE",
+   "3": "PLUGGED_STATE_UNKNOWN",
+   "4": "PLUGGED_STATE_UNKNOWN_DUE_DEFECT"
+  }
+ },
+ "ChargeFlapStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargeFlapStatusEnumAttribute$ChargeFlapStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargeFlapStatusEnumAttribute$ChargeFlapStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OPEN",
+   "1": "CLOSED",
+   "2": "FLAP_PRESSED"
+  }
+ },
+ "ChargeFlaps": {
+  "fields": {
+   "1": {
+    "key": "entries",
+    "type": "List<ChargeFlaps$ChargeFlapsEntry>"
+   }
+  }
+ },
+ "ChargeFlaps$ChargeFlapsEntry": {
+  "fields": {
+   "1": {
+    "key": "id",
+    "type": "Long"
+   },
+   "2": {
+    "key": "position_state",
+    "type": "ChargeFlaps$ChargeFlapsEntry$ChargeFlapsPositionState"
+   }
+  }
+ },
+ "ChargeFlaps$ChargeFlapsEntry$ChargeFlapsPositionState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGE_FLAPS_POSITION_STATE_DEFAULT",
+   "1": "CHARGE_FLAPS_POSITION_STATE_OPEN",
+   "2": "CHARGE_FLAPS_POSITION_STATE_CLOSED",
+   "3": "CHARGE_FLAPS_POSITION_STATE_FLAP_PRESSED",
+   "4": "CHARGE_FLAPS_POSITION_STATE_UNKNOWN"
+  }
+ },
+ "ChargeFlapsArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<ChargeFlapsArrayAttribute$ChargeFlap>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargeFlapsArrayAttribute$ChargeFlap": {
+  "fields": {
+   "1": {
+    "key": "id",
+    "type": "Long"
+   },
+   "2": {
+    "key": "position_state",
+    "type": "ChargeFlapsArrayAttribute$ChargeFlap$PositionState"
+   }
+  }
+ },
+ "ChargeFlapsArrayAttribute$ChargeFlap$PositionState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DEFAULT",
+   "1": "OPEN",
+   "2": "CLOSED",
+   "3": "FLAP_PRESSED",
+   "4": "UNKNOWN"
+  }
+ },
+ "ChargeInlets": {
+  "fields": {
+   "1": {
+    "key": "entries",
+    "type": "List<ChargeInlets$ChargeInletsEntry>"
+   }
+  }
+ },
+ "ChargeInlets$ChargeInletsEntry": {
+  "fields": {
+   "1": {
+    "key": "id",
+    "type": "Long"
+   },
+   "2": {
+    "key": "coupler_state",
+    "type": "ChargeInlets$ChargeInletsEntry$ChargeInletsCouplerState"
+   },
+   "3": {
+    "key": "lock_state",
+    "type": "ChargeInlets$ChargeInletsEntry$ChargeInletsLockState"
+   }
+  }
+ },
+ "ChargeInlets$ChargeInletsEntry$ChargeInletsCouplerState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGE_INLETS_COUPLER_STATE_UNKNOWN",
+   "1": "CHARGE_INLETS_COUPLER_STATE_PLUGGED",
+   "2": "CHARGE_INLETS_COUPLER_STATE_VEHICLE_PLUGGED",
+   "3": "CHARGE_INLETS_COUPLER_STATE_VEHICLE_NOT_PLUGGED",
+   "5": "CHARGE_INLETS_COUPLER_STATE_DEFECT"
+  }
+ },
+ "ChargeInlets$ChargeInletsEntry$ChargeInletsLockState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGE_INLETS_LOCK_STATE_UNKNOWN",
+   "1": "CHARGE_INLETS_LOCK_STATE_UNLOCKED",
+   "2": "CHARGE_INLETS_LOCK_STATE_LOCKED",
+   "3": "CHARGE_INLETS_LOCK_STATE_LOCK_STATE_NOT_CLEAR",
+   "4": "CHARGE_INLETS_LOCK_STATE_NOT_AVAILABLE"
+  }
+ },
+ "ChargeInletsArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<ChargeInletsArrayAttribute$ChargeInlet>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargeInletsArrayAttribute$ChargeInlet": {
+  "fields": {
+   "1": {
+    "key": "id",
+    "type": "Long"
+   },
+   "2": {
+    "key": "coupler_state",
+    "type": "ChargeInletsArrayAttribute$ChargeInlet$CouplerState"
+   },
+   "3": {
+    "key": "lock_state",
+    "type": "ChargeInletsArrayAttribute$ChargeInlet$LockState"
+   }
+  }
+ },
+ "ChargeInletsArrayAttribute$ChargeInlet$CouplerState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "COUPLER_STATE_UNKNOWN",
+   "1": "COUPLER_STATE_PLUGGED",
+   "2": "COUPLER_STATE_VEHICLE_PLUGGED",
+   "3": "COUPLER_STATE_VEHICLE_NOT_PLUGGED",
+   "5": "COUPLER_STATE_DEFECT"
+  }
+ },
+ "ChargeInletsArrayAttribute$ChargeInlet$LockState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "LOCK_STATE_UNKNOWN",
+   "1": "LOCK_STATE_UNLOCKED",
+   "2": "LOCK_STATE_LOCKED",
+   "3": "LOCK_STATE_LOCK_STATE_NOT_CLEAR",
+   "4": "LOCK_STATE_NOT_AVAILABLE"
+  }
+ },
+ "ChargeProgram": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DEFAULT_CHARGE_PROGRAM",
+   "1": "INSTANT_CHARGE_PROGRAM",
+   "2": "HOME_CHARGE_PROGRAM",
+   "3": "WORK_CHARGE_PROGRAM"
+  }
+ },
+ "ChargeProgramParameters": {
+  "fields": {
+   "1": {
+    "key": "charge_program",
+    "type": "ChargeProgram"
+   },
+   "2": {
+    "key": "max_soc",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "auto_unlock",
+    "type": "Boolean"
+   },
+   "4": {
+    "key": "location_based_charging",
+    "type": "Boolean"
+   },
+   "5": {
+    "key": "weekly_profile",
+    "type": "Boolean"
+   },
+   "6": {
+    "key": "clockTimer",
+    "type": "Boolean"
+   },
+   "7": {
+    "key": "max_charging_current",
+    "type": "Integer"
+   },
+   "9": {
+    "key": "eco_charging",
+    "type": "BoolValue"
+   }
+  }
+ },
+ "ChargeProgramsArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<ChargeProgramsArrayAttribute$ChargeProgram>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargeProgramsArrayAttribute$ChargeProgram": {
+  "fields": {
+   "1": {
+    "key": "charge_program",
+    "type": "ChargeProgramsArrayAttribute$ChargeProgram$ChargeProgram"
+   },
+   "2": {
+    "key": "max_soc",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "auto_unlock",
+    "type": "Boolean"
+   },
+   "4": {
+    "key": "location_based_charging",
+    "type": "Boolean"
+   },
+   "5": {
+    "key": "weekly_profile",
+    "type": "Boolean"
+   },
+   "6": {
+    "key": "clockTimer",
+    "type": "Boolean"
+   },
+   "7": {
+    "key": "max_charging_current",
+    "type": "Integer"
+   },
+   "8": {
+    "key": "eco_charging",
+    "type": "Boolean"
+   }
+  }
+ },
+ "ChargeProgramsArrayAttribute$ChargeProgram$ChargeProgram": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DEFAULT",
+   "1": "INSTANT",
+   "2": "HOME",
+   "3": "WORK"
+  }
+ },
+ "ChargeProgramsValue": {
+  "fields": {
+   "1": {
+    "key": "charge_program_parameters",
+    "type": "List<ChargeProgramParameters>"
+   }
+  }
+ },
+ "ChargingBreakClockTimerActivationState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DELETE",
+   "1": "DEACTIVATE",
+   "2": "ACTIVATE"
+  }
+ },
+ "ChargingBreakClockTimerEntry": {
+  "fields": {
+   "1": {
+    "key": "activation_state",
+    "type": "ChargingBreakClockTimerActivationState"
+   },
+   "2": {
+    "key": "end_time_hour",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "end_time_min",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "start_time_hour",
+    "type": "Integer"
+   },
+   "5": {
+    "key": "start_time_min",
+    "type": "Integer"
+   },
+   "6": {
+    "key": "timer_id",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingBreakClockTimerObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingBreakClockTimerObjectAttribute$ChargingBreakClockTimer"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingBreakClockTimerObjectAttribute$ChargingBreakClockTimer": {
+  "fields": {
+   "1": {
+    "key": "charging_break_clock_timer",
+    "type": "List<ChargingBreakClockTimerObjectAttribute$ChargingBreakClockTimer$ChargingBreakClockTimerEntry>"
+   }
+  }
+ },
+ "ChargingBreakClockTimerObjectAttribute$ChargingBreakClockTimer$ChargingBreakClockTimerEntry": {
+  "fields": {
+   "1": {
+    "key": "activation_state",
+    "type": "ChargingBreakClockTimerObjectAttribute$ChargingBreakClockTimer$ChargingBreakClockTimerEntry$ActivationState"
+   },
+   "2": {
+    "key": "end_time_hour",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "end_time_min",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "start_time_hour",
+    "type": "Integer"
+   },
+   "5": {
+    "key": "start_time_min",
+    "type": "Integer"
+   },
+   "6": {
+    "key": "timer_id",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingBreakClockTimerObjectAttribute$ChargingBreakClockTimer$ChargingBreakClockTimerEntry$ActivationState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DELETE",
+   "1": "DEACTIVATE",
+   "2": "ACTIVATE"
+  }
+ },
+ "ChargingBreakClockTimerValue": {
+  "fields": {
+   "1": {
+    "key": "clock_timer",
+    "type": "List<ChargingBreakClockTimerEntry>"
+   }
+  }
+ },
+ "ChargingCompatibilityError": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_COMPATIBILITY_ERROR_DEFAULT",
+   "1": "CHARGING_COMPATIBILITY_ERROR_FULL_COMPATIBILITY",
+   "2": "CHARGING_COMPATIBILITY_ERROR_FULL_COMPATIBILITY_WITH_ADDITIONAL_HARDWARE",
+   "3": "CHARGING_COMPATIBILITY_PARTIAL_COMPATIBILITY",
+   "4": "CHARGING_COMPATIBILITY_PARTIAL_COMPATIBILITY_WITH_ADDITIONAL_DEVICE",
+   "5": "CHARGING_COMPATIBILITY_ERROR_NO_COMPATIBILITY"
+  }
+ },
+ "ChargingCompatibilityErrorEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingCompatibilityErrorEnumAttribute$ChargingCompatibilityError"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingCompatibilityErrorEnumAttribute$ChargingCompatibilityError": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DEFAULT",
+   "1": "FULL_COMPATIBILITY",
+   "2": "FULL_COMPATIBILITY_WITH_ADDITIONAL_HARDWARE",
+   "3": "PARTIAL_COMPATIBILITY",
+   "4": "PARTIAL_COMPATIBILITY_WITH_ADDITIONAL_DEVICE",
+   "5": "NO_COMPATIBILITY",
+   "6": "BIDI_DISCHARGING_NOT_COMPATIBLE",
+   "7": "EVSE_MINIMUM_CURRENT"
+  }
+ },
+ "ChargingCouplerErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_COUPLER_ERROR_DETAILS_NO_INFO_OR_ERROR_MESSAGE",
+   "1": "CHARGING_COUPLER_ERROR_DETAILS_RELIEVE_CHARGE_COUPLER_AND_RETRY",
+   "2": "CHARGING_COUPLER_ERROR_DETAILS_CONTACT_SERVICE_HOTLINE_FOR_EMERGENCY_UNLOCK",
+   "3": "CHARGING_COUPLER_ERROR_DETAILS_UNPLUG_AND_REPLUG_CHARGE_COUPLER",
+   "4": "CHARGING_COUPLER_ERROR_DETAILS_CHARGE_COUPLER_LOCK_DEFECT"
+  }
+ },
+ "ChargingCouplerErrorDetailsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingCouplerErrorDetailsEnumAttribute$ChargingCouplerErrorDetails"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingCouplerErrorDetailsEnumAttribute$ChargingCouplerErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_INFO_OR_ERROR_MESSAGE",
+   "1": "RELIEVE_CHARGE_COUPLER_AND_RETRY",
+   "2": "CONTACT_SERVICE_HOTLINE_FOR_EMERGENCY_UNLOCK",
+   "3": "UNPLUG_AND_REPLUG_CHARGE_COUPLER",
+   "4": "CHARGE_COUPLER_LOCK_DEFECT"
+  }
+ },
+ "ChargingErrorDetailsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingErrorDetailsEnumAttribute$ChargingErrorDetails"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingErrorDetailsEnumAttribute$ChargingErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_ERROR",
+   "1": "INLET_UNLOCK_ERROR",
+   "2": "EVSE_DEFECT_CHANGE_CHARGING_STATION",
+   "3": "EVSE_DEFECT_MALFUNCTION_OF_CHARGING_STATION",
+   "4": "CHARGE_TYPE_NOT_AVAILABLE",
+   "5": "CHADEMO_INLET_UNLOCK_ERROR",
+   "6": "DC_INTERNAL_COMPONENT_DEFECT",
+   "7": "AC_INTERNAL_COMPONENT_DEFECT",
+   "8": "AUTHORIZATION_FAILED",
+   "9": "MESSAGE_9_RESERVED",
+   "10": "MESSAGE_10_RESERVED",
+   "11": "MESSAGE_11_RESERVED",
+   "12": "MESSAGE_12_RESERVED",
+   "13": "MESSAGE_13_RESERVED",
+   "14": "NO_INFO_OR_ERROR_MESSAGE",
+   "15": "CHARGING_SYSTEM_DEFECT",
+   "16": "DC_CHARGING_DEFECT",
+   "17": "AC_CHARGING_DEFECT",
+   "18": "REPLUG_CHARGING_CABLE",
+   "19": "EVSE_DOES_NOT_RESPOND_RECONNECT",
+   "20": "EVSE_DOES_NOT_RESPOND_USE_OTHER_AUTHENTIFICATION",
+   "21": "EVSE_DOES_NOT_RESPOND_EVSE_DEFECT",
+   "22": "EVSE_DOES_NOT_RESPOND_TRY_OTHER_EVSE",
+   "23": "EV_INITIATED_SHUTDOWN_LONG_TIME_USAGE_LIMIT_REACHED",
+   "24": "NO_VALID_PLUG_AND_CHARGE_CERTIFICATE_AVAILABLE",
+   "25": "UNKNOWN_CHARGING_ERROR_OCCURRED",
+   "26": "NACS_ERROR_CHARGING_STATION_NOT_COMPATIBLE",
+   "27": "PLAYPROTECTION_ACTIVE"
+  }
+ },
+ "ChargingErrorImpossibleChangeTo400V": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_ERROR_IMPOSSIBLE_CHANGE_TO_400V_NO_INFO",
+   "1": "CHARGING_ERROR_IMPOSSIBLE_CHANGE_TO_400V_400V_IMPOSSIBLE_STUCK_TO_800V"
+  }
+ },
+ "ChargingErrorImpossibleChangeTo400VEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingErrorImpossibleChangeTo400VEnumAttribute$ChargingErrorImpossibleChangeTo400V"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingErrorImpossibleChangeTo400VEnumAttribute$ChargingErrorImpossibleChangeTo400V": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_INFO",
+   "1": "CHANGE_TO_400V_IMPOSSIBLE_STUCK_TO_800V"
+  }
+ },
+ "ChargingErrorImpossibleChangeTo800V": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_ERROR_IMPOSSIBLE_CHANGE_TO_800V_NO_INFO",
+   "1": "CHARGING_ERROR_IMPOSSIBLE_CHANGE_TO_800V_800V_IMPOSSIBLE_STUCK_TO_400V"
+  }
+ },
+ "ChargingErrorImpossibleChangeTo800VEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingErrorImpossibleChangeTo800VEnumAttribute$ChargingErrorImpossibleChangeTo800V"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingErrorImpossibleChangeTo800VEnumAttribute$ChargingErrorImpossibleChangeTo800V": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_INFO",
+   "1": "CHANGE_TO_800V_IMPOSSIBLE_STUCK_TO_400V"
+  }
+ },
+ "ChargingErrorVehicleNoSupport400V": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_ERROR_VEHICLE_NO_SUPPORT_400V_NO_INFO",
+   "1": "CHARGING_ERROR_VEHICLE_NO_SUPPORT_400V_400V_CHARGING_NOT_POSSIBLE"
+  }
+ },
+ "ChargingErrorVehicleNoSupport400VEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingErrorVehicleNoSupport400VEnumAttribute$ChargingErrorVehicleNoSupport400V"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingErrorVehicleNoSupport400VEnumAttribute$ChargingErrorVehicleNoSupport400V": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_INFO",
+   "1": "VEHICLE_400V_CHARGING_NOT_POSSIBLE"
+  }
+ },
+ "ChargingFlapErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_FLAP_ERROR_DETAILS_NO_INFO_OR_ERROR_MESSAGE",
+   "1": "CHARGING_FLAP_ERROR_DETAILS_OPENING_DEFECT_SEARCH_WORKSHOP",
+   "2": "CHARGING_FLAP_ERROR_DETAILS_BLOCKED",
+   "4": "CHARGING_FLAP_ERROR_DETAILS_DRIVING_POSITION_NOT_PARKING",
+   "5": "CHARGING_FLAP_ERROR_DETAILS_STATE_UNKNOWN",
+   "6": "CHARGING_FLAP_ERROR_DETAILS_PRESSED_DETECTION_DEFECT",
+   "7": "CHARGING_FLAP_ERROR_DETAILS_CLOSING_OF_AUTOMATED_FLAP_DEFECT"
+  }
+ },
+ "ChargingFlapErrorDetailsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingFlapErrorDetailsEnumAttribute$ChargingFlapErrorDetails"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingFlapErrorDetailsEnumAttribute$ChargingFlapErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_INFO_OR_ERROR_MESSAGE",
+   "1": "CHARGE_FLAP_OPENING_DEFECT",
+   "2": "CHARGE_FLAP_IS_BLOCKED",
+   "3": "PLAY_PROTECTION_OF_CHARGE_FLAP_IS_ACTIVE",
+   "4": "NO_FLAP_OPENING_DUE_TO_DRIVING_POSITION_IS_NOT_IN_P_PARKING",
+   "5": "FLAP_POSITION_STATE_IS_UNKNOWN",
+   "6": "SENSING_FLAP_PRESSED_DETECTION_DEFECT",
+   "7": "CLOSING_OF_AUTOMATED_FLAP_DEFECT"
+  }
+ },
+ "ChargingModeEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingModeEnumAttribute$ChargingMode"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingModeEnumAttribute$ChargingMode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NONE",
+   "1": "CONDUCTIVE_AC",
+   "2": "INDUCTIVE",
+   "3": "CONDUCTIVE_AC_AND_INDUCTIVE",
+   "4": "CONDUCTIVE_DC",
+   "5": "CONDUCTIVE_DC_AND_INDUCTIVE"
+  }
+ },
+ "ChargingPowerRestrictionArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<ChargingPowerRestrictionArrayAttribute$ChargingPowerRestriction>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingPowerRestrictionArrayAttribute$ChargingPowerRestriction": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_RESTRICTION",
+   "1": "ECO_CHARGING_ACTIVE",
+   "2": "REDUCED_DUE_TO_CUSTOMER_SETTING",
+   "3": "REDUCED_DUE_TO_VEHICLE_CHARGING_SYSTEM",
+   "4": "REDUCED_DUE_TO_REMOTE_CONTROL",
+   "5": "REDUCED_DUE_TO_CHARGING_INFRASTRUCTURE",
+   "6": "REDUCED_DUE_TO_CHARGING_STRATEGY",
+   "7": "STATE_OF_CHARGE_TOO_LOW",
+   "8": "STATE_OF_CHARGE_TOO_HIGH",
+   "9": "BATTERY_TEMPERATURE_TOO_LOW",
+   "10": "BATTERY_TEMPERATURE_TOO_HIGH",
+   "11": "SOH_CALIBRATION_ACTIVE"
+  }
+ },
+ "ChargingPowerRestrictions": {
+  "fields": {
+   "1": {
+    "key": "charging_power_restriction",
+    "type": "List<ChargingPowerRestrictions$ChargingPowerRestriction>"
+   }
+  }
+ },
+ "ChargingPowerRestrictions$ChargingPowerRestriction": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_POWER_RESTRICTION_NO_RESTRICTION",
+   "1": "CHARGING_POWER_RESTRICTION_ECO_CHARGING_ACTIVE",
+   "2": "CHARGING_POWER_RESTRICTION_REDUCED_DUE_TO_CUSTOMER_SETTING",
+   "3": "CHARGING_POWER_RESTRICTION_REDUCED_DUE_TO_VEHICLE_CHARGING_SYSTEM",
+   "4": "CHARGING_POWER_RESTRICTION_REDUCED_DUE_TO_REMOTE_CONTROL",
+   "5": "CHARGING_POWER_RESTRICTION_REDUCED_DUE_TO_CHARGING_INFRASTRUCTURE",
+   "6": "CHARGING_POWER_RESTRICTION_REDUCED_DUE_TO_CHARGING_STRATEGY",
+   "7": "CHARGING_POWER_RESTRICTION_STATE_OF_CHARGE_TOO_LOW",
+   "8": "CHARGING_POWER_RESTRICTION_STATE_OF_CHARGE_TOO_HIGH",
+   "9": "CHARGING_POWER_RESTRICTION_BATTERY_TEMPERATURE_TOO_LOW",
+   "10": "CHARGING_POWER_RESTRICTION_BATTERY_TEMPERATURE_TOO_HIGH",
+   "11": "CHARGING_POWER_RESTRICTION_SOH_CALIBRATION_ACTIVE"
+  }
+ },
+ "ChargingPredictionDepartureTime": {
+  "fields": {
+   "1": {
+    "key": "deprecated_predicted_soc",
+    "type": "Integer"
+   },
+   "2": {
+    "key": "predicted_electrical_energy_range",
+    "type": "Long"
+   },
+   "3": {
+    "key": "predicted_soc",
+    "type": "Int32Value"
+   }
+  }
+ },
+ "ChargingPredictionDepartureTimeObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingPredictionDepartureTimeObjectAttribute$ChargingPredictionDepartureTime"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingPredictionDepartureTimeObjectAttribute$ChargingPredictionDepartureTime": {
+  "fields": {
+   "1": {
+    "key": "predicted_soc",
+    "type": "Integer"
+   },
+   "2": {
+    "key": "predicted_electrical_energy_range",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingPredictionSoc": {
+  "fields": {
+   "1": {
+    "key": "predicted_end_time",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "predicted_electrical_energy_range",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingPredictionSocObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingPredictionSocObjectAttribute$ChargingPredictionSoc"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingPredictionSocObjectAttribute$ChargingPredictionSoc": {
+  "fields": {
+   "1": {
+    "key": "predicted_end_time",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "predicted_electrical_energy_range",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingScheduleActive": {
+  "fields": {
+   "1": {
+    "key": "schedule_id_deprecated",
+    "type": "Long"
+   },
+   "2": {
+    "key": "use_case_id_deprecated",
+    "type": "ChargingScheduleActive$ChargingScheduleActiveUseCaseId"
+   },
+   "3": {
+    "key": "start_time",
+    "type": "Timestamp"
+   },
+   "4": {
+    "key": "offline_mode",
+    "type": "ChargingScheduleActive$ChargingScheduleActiveOfflineMode"
+   },
+   "5": {
+    "key": "schedule",
+    "type": "List<ChargingScheduleActive$ChargingScheduleActiveSchedule>"
+   },
+   "6": {
+    "key": "use_case_id",
+    "type": "ChargingScheduleUseCaseId"
+   },
+   "7": {
+    "key": "schedule_id_status",
+    "type": "ScheduleIdStatus"
+   }
+  }
+ },
+ "ChargingScheduleActive$ChargingScheduleActiveOfflineMode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_SCHEDULE_ACTIVE_OFFLINE_MODE_UNKNOWN",
+   "1": "CHARGING_SCHEDULE_ACTIVE_OFFLINE_MODE_OFF",
+   "2": "CHARGING_SCHEDULE_ACTIVE_OFFLINE_MODE_ON"
+  }
+ },
+ "ChargingScheduleActive$ChargingScheduleActiveSchedule": {
+  "fields": {
+   "1": {
+    "key": "power_values",
+    "type": "Double"
+   },
+   "2": {
+    "key": "duration_values",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingScheduleActive$ChargingScheduleActiveUseCaseId": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_SMART_CHARGING",
+   "1": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_MERCEDES_INTELLIGENT_CHARGING",
+   "2": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_BETA_COMMUNITY_CHARGING",
+   "10": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_SOLAR_CHARGING",
+   "11": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_GREEN_CHARGING",
+   "12": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_EFFICIENT_CHARGING",
+   "13": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_ECO_FRIENDLY_CHARGING",
+   "14": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_SUSTAINABLE_CHARGING",
+   "15": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_INTELLIGENT_CHARGING",
+   "16": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_WORKPLACE_CHARGING_PLAN",
+   "17": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_HOME_CHARGING_PLAN",
+   "18": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_FLEET_MANAGED_CHARGING",
+   "19": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_PRICE_OPTIMIZED_CHARGING",
+   "20": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_BATTERY_FRIENDLY_CHARGING",
+   "21": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_EXTERNAL_NOISE_OPTIMIZED_CHARGING",
+   "22": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_VIDEO_WATCHING_OPTIMIZED_CHARGING",
+   "23": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_TIME_CONTROLLED_CHARGING",
+   "24": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_PEAK_SHAVING_CHARGING",
+   "25": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_DYNAMIC_LOAD_BALANCED_CHARGING",
+   "26": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_BUSINESS_SPECIFIC_CHARGING",
+   "27": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_PREFERRED_CHARGING_TIMES",
+   "100": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_ENPAL",
+   "101": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_TIBBER",
+   "102": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_THE_MOBILITY_HOUSE",
+   "103": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_AWATTAR",
+   "104": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_TRONITY",
+   "200": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_DPD",
+   "201": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_DEUTSCHE_POST",
+   "250": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_HACKATHON",
+   "251": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_SANDBOX_MODE",
+   "252": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_DEVELOPER_MODE",
+   "253": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_TEST_MODE",
+   "254": "CHARGING_SCHEDULE_ACTIVE_USE_CASE_ID_DEBUG_MODE"
+  }
+ },
+ "ChargingScheduleActiveObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingScheduleActiveObjectAttribute$ChargingScheduleActive"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingScheduleActiveObjectAttribute$ChargingScheduleActive": {
+  "fields": {
+   "1": {
+    "key": "schedule_id_status",
+    "type": "ChargingScheduleScheduleIdStatus"
+   },
+   "2": {
+    "key": "use_case_id",
+    "type": "ChargingScheduleUseCaseId"
+   },
+   "3": {
+    "key": "start_time",
+    "type": "Timestamp"
+   },
+   "4": {
+    "key": "offline_mode",
+    "type": "ChargingScheduleActiveObjectAttribute$ChargingScheduleActive$OfflineMode"
+   },
+   "5": {
+    "key": "schedules",
+    "type": "List<ChargingScheduleActiveObjectAttribute$ChargingScheduleActive$Schedule>"
+   }
+  }
+ },
+ "ChargingScheduleActiveObjectAttribute$ChargingScheduleActive$OfflineMode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "OFF",
+   "2": "ON"
+  }
+ },
+ "ChargingScheduleActiveObjectAttribute$ChargingScheduleActive$Schedule": {
+  "fields": {
+   "1": {
+    "key": "power",
+    "type": "Double"
+   },
+   "2": {
+    "key": "duration",
+    "type": "Long"
+   }
+  }
+ },
+ "ChargingScheduleRequested": {
+  "fields": {
+   "1": {
+    "key": "schedule_id_status",
+    "type": "ScheduleIdStatus"
+   },
+   "2": {
+    "key": "use_case_id",
+    "type": "ChargingScheduleUseCaseId"
+   }
+  }
+ },
+ "ChargingScheduleRequestedObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingScheduleRequestedObjectAttribute$ChargingScheduleRequested"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingScheduleRequestedObjectAttribute$ChargingScheduleRequested": {
+  "fields": {
+   "1": {
+    "key": "schedule_id_status",
+    "type": "ChargingScheduleScheduleIdStatus"
+   },
+   "2": {
+    "key": "use_case_id",
+    "type": "ChargingScheduleUseCaseId"
+   }
+  }
+ },
+ "ChargingScheduleScheduleIdStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_SCHEDULE_SCHEDULE_ID_INITIAL",
+   "210": "CHARGING_SCHEDULE_SCHEDULE_ID_DELETED"
+  }
+ },
+ "ChargingScheduleUseCaseId": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_SCHEDULE_USE_CASE_ID_SMART_CHARGING",
+   "1": "CHARGING_SCHEDULE_USE_CASE_ID_MERCEDES_INTELLIGENT_CHARGING",
+   "2": "CHARGING_SCHEDULE_USE_CASE_ID_BETA_COMMUNITY_CHARGING",
+   "10": "CHARGING_SCHEDULE_USE_CASE_ID_SOLAR_CHARGING",
+   "11": "CHARGING_SCHEDULE_USE_CASE_ID_GREEN_CHARGING",
+   "12": "CHARGING_SCHEDULE_USE_CASE_ID_EFFICIENT_CHARGING",
+   "13": "CHARGING_SCHEDULE_USE_CASE_ID_ECO_FRIENDLY_CHARGING",
+   "14": "CHARGING_SCHEDULE_USE_CASE_ID_SUSTAINABLE_CHARGING",
+   "15": "CHARGING_SCHEDULE_USE_CASE_ID_INTELLIGENT_CHARGING",
+   "16": "CHARGING_SCHEDULE_USE_CASE_ID_WORKPLACE_CHARGING_PLAN",
+   "17": "CHARGING_SCHEDULE_USE_CASE_ID_HOME_CHARGING_PLAN",
+   "18": "CHARGING_SCHEDULE_USE_CASE_ID_FLEET_MANAGED_CHARGING",
+   "19": "CHARGING_SCHEDULE_USE_CASE_ID_PRICE_OPTIMIZED_CHARGING",
+   "20": "CHARGING_SCHEDULE_USE_CASE_ID_BATTERY_FRIENDLY_CHARGING",
+   "21": "CHARGING_SCHEDULE_USE_CASE_ID_EXTERNAL_NOISE_OPTIMIZED_CHARGING",
+   "22": "CHARGING_SCHEDULE_USE_CASE_ID_VIDEO_WATCHING_OPTIMIZED_CHARGING",
+   "23": "CHARGING_SCHEDULE_USE_CASE_ID_TIME_CONTROLLED_CHARGING",
+   "24": "CHARGING_SCHEDULE_USE_CASE_ID_PEAK_SHAVING_CHARGING",
+   "25": "CHARGING_SCHEDULE_USE_CASE_ID_DYNAMIC_LOAD_BALANCED_CHARGING",
+   "26": "CHARGING_SCHEDULE_USE_CASE_ID_BUSINESS_SPECIFIC_CHARGING",
+   "27": "CHARGING_SCHEDULE_USE_CASE_ID_PREFERRED_CHARGING_TIMES",
+   "100": "CHARGING_SCHEDULE_USE_CASE_ID_ENPAL",
+   "101": "CHARGING_SCHEDULE_USE_CASE_ID_TIBBER",
+   "102": "CHARGING_SCHEDULE_USE_CASE_ID_THE_MOBILITY_HOUSE",
+   "103": "CHARGING_SCHEDULE_USE_CASE_ID_AWATTAR",
+   "104": "CHARGING_SCHEDULE_USE_CASE_ID_TRONITY",
+   "200": "CHARGING_SCHEDULE_USE_CASE_ID_DPD",
+   "201": "CHARGING_SCHEDULE_USE_CASE_ID_DEUTSCHE_POST",
+   "250": "CHARGING_SCHEDULE_USE_CASE_ID_HACKATHON",
+   "251": "CHARGING_SCHEDULE_USE_CASE_ID_SANDBOX_MODE",
+   "252": "CHARGING_SCHEDULE_USE_CASE_ID_DEVELOPER_MODE",
+   "253": "CHARGING_SCHEDULE_USE_CASE_ID_TEST_MODE",
+   "254": "CHARGING_SCHEDULE_USE_CASE_ID_DEBUG_MODE"
+  }
+ },
+ "ChargingStopErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_STOP_ERROR_DETAILS_NO_INFO_OR_ERROR_MESSAGE",
+   "1": "CHARGING_STOP_ERROR_DETAILS_CHARGE_STOP_BUTTON_DEFECT"
+  }
+ },
+ "ChargingStopErrorDetailsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingStopErrorDetailsEnumAttribute$ChargingStopErrorDetails"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingStopErrorDetailsEnumAttribute$ChargingStopErrorDetails": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_INFO_OR_ERROR_MESSAGE",
+   "1": "CHARGE_STOP_BUTTON_DEFECT"
+  }
+ },
+ "ChargingTimer": {
+  "fields": {
+   "1": {
+    "key": "entries",
+    "type": "List<ChargingTimer$ChargingTimerEntry>"
+   }
+  }
+ },
+ "ChargingTimer$ChargingTimerEntry": {
+  "fields": {
+   "1": {
+    "key": "timer_id",
+    "type": "Long"
+   },
+   "2": {
+    "key": "action",
+    "type": "ChargingTimer$ChargingTimerEntry$ChargingTimerAction"
+   },
+   "3": {
+    "key": "start_time_hour",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "start_time_min",
+    "type": "Integer"
+   },
+   "5": {
+    "key": "end_time_hour",
+    "type": "Integer"
+   },
+   "6": {
+    "key": "end_time_min",
+    "type": "Integer"
+   },
+   "7": {
+    "key": "days",
+    "type": "List<ChargingTimer$ChargingTimerEntry$Day>"
+   }
+  }
+ },
+ "ChargingTimer$ChargingTimerEntry$ChargingTimerAction": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_TIMER_ACTION_UNKNOWN",
+   "1": "CHARGING_TIMER_ACTION_DEACTIVATED",
+   "2": "CHARGING_TIMER_ACTION_ACTIVE",
+   "3": "CHARGING_TIMER_ACTION_DELETED"
+  }
+ },
+ "ChargingTimer$ChargingTimerEntry$Day": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "Mo",
+   "1": "Tu",
+   "2": "We",
+   "3": "Th",
+   "4": "Fr",
+   "5": "Sa",
+   "6": "Su"
+  }
+ },
+ "ChargingTimerArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<ChargingTimerArrayAttribute$ChargingTimer>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingTimerArrayAttribute$ChargingTimer": {
+  "fields": {
+   "1": {
+    "key": "timer_id",
+    "type": "Long"
+   },
+   "2": {
+    "key": "action",
+    "type": "ChargingTimerArrayAttribute$ChargingTimer$Action"
+   },
+   "3": {
+    "key": "start_time_hour",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "start_time_min",
+    "type": "Integer"
+   },
+   "5": {
+    "key": "end_time_hour",
+    "type": "Integer"
+   },
+   "6": {
+    "key": "end_time_min",
+    "type": "Integer"
+   },
+   "7": {
+    "key": "days",
+    "type": "List<ChargingTimerArrayAttribute$ChargingTimer$Day>"
+   }
+  }
+ },
+ "ChargingTimerArrayAttribute$ChargingTimer$Action": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "DEACTIVATED",
+   "2": "ACTIVE",
+   "3": "DELETED"
+  }
+ },
+ "ChargingTimerArrayAttribute$ChargingTimer$Day": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "MONDAY",
+   "1": "TUESDAY",
+   "2": "WEDNESDAY",
+   "3": "THURSDAY",
+   "4": "FRIDAY",
+   "5": "SATURDAY",
+   "6": "SUNDAY"
+  }
+ },
+ "ChargingstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChargingstatusEnumAttribute$Chargingstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChargingstatusEnumAttribute$Chargingstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING",
+   "1": "END_OF_CHARGE",
+   "2": "CHARGE_BREAK",
+   "3": "CHARGE_CABLE_UNPLUGGED",
+   "4": "CHARGING_ERROR",
+   "5": "SLOW_CHARGING",
+   "6": "FAST_CHARGING",
+   "7": "DISCHARGING",
+   "8": "NO_CHARGING",
+   "9": "SLOW_CHARGING_AFTER_REACHING_TRIP_TARGET",
+   "10": "CHARGING_AFTER_REACHING_TRIP_TARGET",
+   "11": "FAST_CHARGING_AFTER_REACHING_TRIP_TARGET",
+   "12": "COMMUNICATION_WITH_EVSE_ACTIVE_NO_ENERGY_FLOW",
+   "13": "AC_CHARGING_ACTIVE",
+   "14": "DC_CHARGING_ACTIVE",
+   "15": "SOH_BATTERY_CALIBRATION_ACTIVE",
+   "16": "UNKNOWN"
+  }
+ },
+ "ChildPresenceDetectionOccupancyStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChildPresenceDetectionOccupancyStatusEnumAttribute$ChildPresenceDetectionOccupancyStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChildPresenceDetectionOccupancyStatusEnumAttribute$ChildPresenceDetectionOccupancyStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "PENDING",
+   "2": "EMPTY",
+   "3": "OCCUPIED_CHILD",
+   "4": "OCCUPIED_ADULT"
+  }
+ },
+ "ChildPresenceDetectionWarningLastEvent": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING_INITIAL",
+   "1": "WARNING_ACTIVE_TEMPERATURE_DECREASE",
+   "2": "WARNING_ACTIVE_TEMPERATURE_INCREASE",
+   "3": "WARNING_ACTIVE_BATTERY_LOW",
+   "4": "WARNING_ACTIVE_ECALL_SOON",
+   "5": "WARNING_ACTIVE_ECALL_TRANSMITTED",
+   "6": "WARNING_DEACTIVATED",
+   "7": "NO_WARNING_NO_EVENT",
+   "8": "WARNING_DELAYED",
+   "9": "WARNING_DEACTIVATED_BATTERY",
+   "10": "WARNING_DEACTIVATED_ERROR",
+   "11": "WARNING_DEACTIVATED_UNLOCK",
+   "12": "WARNING_ACTIVE_ECALL_NOT_AVAILABLE",
+   "13": "WARNING_ACTIVE_ECALL_NOT_AVAILABLE_PUSH_NOTIFICATION",
+   "14": "CAMERA_NOT_AVAILABLE"
+  }
+ },
+ "ChildPresenceDetectionWarningLastEventEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChildPresenceDetectionWarningLastEventEnumAttribute$ChildPresenceDetectionWarningLastEvent"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChildPresenceDetectionWarningLastEventEnumAttribute$ChildPresenceDetectionWarningLastEvent": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING_INITIAL",
+   "1": "WARNING_ACTIVE_INTERIOR_TEMPERATURE_DECREASING",
+   "2": "WARNING_ACTIVE_INTERIOR_TEMPERATURE_INCREASING",
+   "3": "WARNING_ACTIVE_BATTERY_LOW",
+   "4": "WARNING_ACTIVE_AUTOMATIC_ECALL_SOON",
+   "5": "WARNING_ACTIVE_AUTOMATIC_ECALL_TRANSMITTED",
+   "6": "WARNING_DEACTIVATED",
+   "7": "NO_WARNING_EMPTY_CAR",
+   "8": "WARNING_DELAYED",
+   "9": "WARNING_DEACTIVATED_BATTERY_INSUFFICIENT",
+   "10": "WARNING_DEACTIVATED_ERROR",
+   "11": "WARNING_INTERRUPTED_VEHICLE_UNLOCKED_OPENED",
+   "12": "WARNING_ACTIVE_ECALL_NOT_AVAILABLE",
+   "13": "WARNING_ACTIVE_ECALL_NOT_AVAILABLE_PUSH_NOTIFICATION",
+   "14": "CAMERA_NOT_AVAILABLE"
+  }
+ },
+ "ChildPresenceDetectionWarningLevel": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "INITIAL",
+   "2": "ESCALATION",
+   "3": "SILENT_ESCALATION",
+   "4": "WARNING_LEVEL_DEACTIVATED_ERROR",
+   "5": "WARNING_LEVEL_ACTIVE_ECALL_SOON",
+   "6": "WARNING_LEVEL_ACTIVE_ECALL_TRANSMITTED",
+   "7": "WARNING_LEVEL_ACTIVE_ECALL_NOT_AVAILABLE",
+   "8": "WARNING_LEVEL_DELAYED",
+   "9": "WARNING_LEVEL_ACTIVE_NO_ECALL_SIL_ESC",
+   "10": "WARNING_LEVEL_ACTIVE_NO_ECALL_ESC",
+   "11": "WARNING_LEVEL_ACTIVE_ECALL_NOT_AVAILABLE_SECOND_STAGE"
+  }
+ },
+ "ChildPresenceDetectionWarningLevelEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ChildPresenceDetectionWarningLevelEnumAttribute$ChildPresenceDetectionWarningLevel"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ChildPresenceDetectionWarningLevelEnumAttribute$ChildPresenceDetectionWarningLevel": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "INITIAL",
+   "2": "ESCALATION",
+   "3": "SILENT_ESCALATION",
+   "4": "WARNING_DEACTIVATED_ERROR",
+   "5": "WARNING_ACTIVE_AUTOMATIC_ECALL_SOON",
+   "6": "WARNING_ACTIVE_AUTOMATIC_ECALL_TRANSMITTED",
+   "7": "WARNING_ACTIVE_ECALL_NOT_AVAILABLE_FIRST_STAGE",
+   "8": "WARNING_DELAYED",
+   "9": "WARNING_ACTIVE_NO_ECALL_SIL_ESC",
+   "10": "WARNING_ACTIVE_NO_ECALL_ESC",
+   "11": "WARNING_ACTIVE_ECALL_NOT_AVAILABLE_SECOND_STAGE"
+  }
+ },
+ "ClockHourUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_CLOCK_HOUR_UNIT",
+   "1": "T12H",
+   "2": "T24H"
+  }
+ },
+ "CombustionConsumptionUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_COMBUSTION_CONSUMPTION_UNIT",
+   "1": "LITER_PER_100KM",
+   "2": "KM_PER_LITER",
+   "3": "MPG_UK",
+   "4": "MPG_US"
+  }
+ },
+ "DcChargingProfile": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DC_CHARGING_PROFILE_UNKNOWN",
+   "1": "DC_CHARGING_PROFILE_STANDARD",
+   "2": "DC_CHARGING_PROFILE_SILENT_OR_ECO",
+   "3": "DC_CHARGING_PROFILE_ULTRAFAST",
+   "4": "DC_CHARGING_PROFILE_PITSTOP",
+   "5": "DC_CHARGING_PROFILE_FAST_ECO_1",
+   "6": "DC_CHARGING_PROFILE_FAST_ECO_2"
+  }
+ },
+ "DcChargingProfileEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DcChargingProfileEnumAttribute$DcChargingProfile"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DcChargingProfileEnumAttribute$DcChargingProfile": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_DC_CHARGING_PROFILE_SELECTED",
+   "1": "STANDARD_CHARGING_PROFILE",
+   "2": "SILENT_OR_ECO_CHARGING_PROFILE",
+   "3": "ULTRAFAST_CHARGING_PROFILE",
+   "4": "PITSTOP_CHARGING_PROFILE",
+   "5": "FAST_ECO_1_CHARGING_PROFILE",
+   "6": "FAST_ECO_2_CHARGING_PROFILE"
+  }
+ },
+ "DepartureTimeModeEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DepartureTimeModeEnumAttribute$DepartureTimeMode"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DepartureTimeModeEnumAttribute$DepartureTimeMode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "ADHOC_ACTIVE",
+   "2": "WEEKLYSET_ACTIVE",
+   "3": "TIMER_ACTV",
+   "4": "INTELLIGENT_DP_ACTV"
+  }
+ },
+ "DistanceUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_DISTANCE_UNIT",
+   "1": "KILOMETERS",
+   "2": "MILES"
+  }
+ },
+ "DoorStatusOverallEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DoorStatusOverallEnumAttribute$DoorStatusOverall"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DoorStatusOverallEnumAttribute$DoorStatusOverall": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "ANY_DOOR_OPEN",
+   "1": "ALL_DOORS_CLOSED",
+   "3": "UNKNOWN"
+  }
+ },
+ "DoorlockstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DoorlockstatusEnumAttribute$Doorlockstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DoorlockstatusEnumAttribute$Doorlockstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "LOCKED",
+   "1": "UNLOCKED"
+  }
+ },
+ "DoorlockstatusvehicleEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DoorlockstatusvehicleEnumAttribute$Doorlockstatusvehicle"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DoorlockstatusvehicleEnumAttribute$Doorlockstatusvehicle": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "VEHICLE_UNLOCKED",
+   "1": "VEHICLE_INTERNAL_LOCKED",
+   "2": "VEHICLE_EXTERNAL_LOCKED",
+   "3": "VEHICLE_SELECTIVE_UNLOCKED"
+  }
+ },
+ "DoorstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DoorstatusEnumAttribute$Doorstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DoorstatusEnumAttribute$Doorstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CLOSED",
+   "1": "OPEN"
+  }
+ },
+ "DoorstatusgasEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DoorstatusgasEnumAttribute$Doorstatusgas"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DoorstatusgasEnumAttribute$Doorstatusgas": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CLOSED",
+   "1": "OPEN",
+   "2": "ERROR"
+  }
+ },
+ "DoubleAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DoubleCombustionConsumptionAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "CombustionConsumptionUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoubleDistanceAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "DistanceUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoubleElectricityConsumptionAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "ElectricityConsumptionUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoubleGasConsumptionAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "GasConsumptionUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoublePressureAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "PressureUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoubleRatioAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "RatioUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoubleSpeedAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "SpeedUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DoubleTemperatureAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Double"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "TemperatureUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "DrivingModeEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "DrivingModeEnumAttribute$DrivingMode"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "DrivingModeEnumAttribute$DrivingMode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "OFF",
+   "2": "ON",
+   "3": "PENDING_OFF",
+   "4": "PENDING_ON",
+   "5": "ERROR"
+  }
+ },
+ "ElectricityConsumptionUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_ELECTRICITY_CONSUMPTION_UNIT",
+   "1": "KWH_PER_100KM",
+   "2": "KM_PER_KWH",
+   "3": "KWH_PER_100MI",
+   "4": "M_PER_KWH",
+   "5": "MPGE"
+  }
+ },
+ "EmergencyPowerSupply": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "EMERGENCY_POWER_SUPPLY_OFF",
+   "1": "EMERGENCY_POWER_SUPPLY_ON"
+  }
+ },
+ "EmergencyPowerSupplyEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "EmergencyPowerSupplyEnumAttribute$EmergencyPowerSupply"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "EmergencyPowerSupplyEnumAttribute$EmergencyPowerSupply": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "ON"
+  }
+ },
+ "EngineHoodStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "EngineHoodStatusEnumAttribute$EngineHoodStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "EngineHoodStatusEnumAttribute$EngineHoodStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CLOSED",
+   "1": "OPEN"
+  }
+ },
+ "EngineStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "EngineStateEnumAttribute$EngineState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "EngineStateEnumAttribute$EngineState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_RUNNING",
+   "1": "RUNNING"
+  }
+ },
+ "EvsePairingState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "EVSE_PAIRING_STATE_IDLE",
+   "1": "EVSE_PAIRING_STATE_FINISHED",
+   "2": "EVSE_PAIRING_STATE_FAILED_TLS_ERROR",
+   "3": "EVSE_PAIRING_STATE_FAILED_TIMEOUT",
+   "4": "EVSE_PAIRING_STATE_FAILED_NO_INDEX_AVAILABLE",
+   "5": "EVSE_PAIRING_STATE_PROCESS_ONGOING",
+   "6": "EVSE_PAIRING_STATE_PROCESS_STOPPED",
+   "7": "EVSE_PAIRING_STATE_CERTIFICATE_NOT_INSTALLED",
+   "8": "EVSE_PAIRING_STATE_PAIRING_SERVICE_NOT_OFFERED_BY_EVSE",
+   "9": "EVSE_PAIRING_STATE_BIDIRECTIONAL_POWER_TRANSFER_SERVICE_NOT_OFFERED_BY_EVSE"
+  }
+ },
+ "EvsePairingStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "EvsePairingStateEnumAttribute$EvsePairingState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "EvsePairingStateEnumAttribute$EvsePairingState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "FINISHED",
+   "2": "FAILED_TLS_ERROR",
+   "3": "FAILED_TIMEOUT",
+   "4": "FAILED_NO_INDEX_AVAILABLE",
+   "5": "PROCESS_ONGOING",
+   "6": "PROCESS_STOPPED",
+   "7": "CERTIFICATE_NOT_INSTALLED",
+   "8": "PAIRING_SERVICE_NOT_OFFERED_BY_EVSE",
+   "9": "BPT_SERVICE_NOT_OFFERED_BY_EVSE",
+   "10": "PAIRING_SERVICE_NOT_OFFERED_BY_EV"
+  }
+ },
+ "ExteriorMonitoringStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "EXM_IDLE",
+   "1": "EXM_WAKE_UP",
+   "2": "EXM_REQUEST_SUBMITTED",
+   "3": "EXM_RECORDING",
+   "4": "EXM_ANNOUNCE",
+   "5": "EXM_UPLOADING",
+   "6": "EXM_COMPLETED",
+   "101": "EXM_AE_REQUEST_DENIED",
+   "106": "EXM_AE_INCAPABLE",
+   "108": "EXM_AE_OVERRULED",
+   "110": "EXM_AE_PLAY_PROTECTION_ACTIVE",
+   "111": "EXM_AE_PRECONDITION_MISSING"
+  }
+ },
+ "ExteriorMonitoringStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ExteriorMonitoringStatusEnumAttribute$ExteriorMonitoringStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ExteriorMonitoringStatusEnumAttribute$ExteriorMonitoringStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "WAKE_UP",
+   "2": "REQUEST_SUBMITTED",
+   "3": "RECORDING",
+   "4": "ANNOUNCE",
+   "5": "UPLOADING",
+   "6": "COMPLETED",
+   "101": "AE_REQUEST_DENIED",
+   "106": "AE_INCAPABLE",
+   "108": "AE_OVERRULED",
+   "110": "AE_PLAY_PROTECTION_ACTIVE",
+   "111": "AE_PRECONDITION_MISSING"
+  }
+ },
+ "FilterParticleLoadingEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "FilterParticleLoadingEnumAttribute$FilterParticleLoading"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "FilterParticleLoadingEnumAttribute$FilterParticleLoading": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "AIR_QUALITY_HIGH",
+   "1": "AIR_QUALITY_MEDIUM",
+   "2": "AIR_QUALITY_LOW"
+  }
+ },
+ "FlipWindowStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "FlipWindowStatusEnumAttribute$FlipWindowStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "FlipWindowStatusEnumAttribute$FlipWindowStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CLOSED",
+   "1": "OPEN"
+  }
+ },
+ "GasConsumptionUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_GAS_CONSUMPTION_UNIT",
+   "1": "KG_PER_100KM",
+   "2": "KM_PER_KG",
+   "3": "M_PER_KG"
+  }
+ },
+ "HvBatteryPrecondAvailability": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "HV_BATTERY_PRECOND_AVAILABILITY_NOT_AVAILABLE",
+   "1": "HV_BATTERY_PRECOND_AVAILABILITY_FULLY_AVAILABLE",
+   "2": "HV_BATTERY_PRECOND_AVAILABILITY_TEMPORARILY_NOT_AVAILABLE_LOW_SOC",
+   "3": "HV_BATTERY_PRECOND_AVAILABILITY_TEMPORARILY_NOT_AVAILABLE_MECHATRONICS",
+   "4": "HV_BATTERY_PRECOND_AVAILABILITY_TEMPORARILY_NOT_AVAILABLE_BATTERY_TEMPERATURE",
+   "5": "HV_BATTERY_PRECOND_AVAILABILITY_LIMITED_AVAILABLE_LOW_SOC",
+   "6": "HV_BATTERY_PRECOND_AVAILABILITY_LIMITED_AVAILABLE_MECHATRONICS",
+   "7": "HV_BATTERY_PRECOND_AVAILABILITY_LIMITED_AVAILABLE_BATTERY_TEMPERATURE"
+  }
+ },
+ "HvBatteryPrecondAvailabilityEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "HvBatteryPrecondAvailabilityEnumAttribute$HvBatteryPrecondAvailability"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "HvBatteryPrecondAvailabilityEnumAttribute$HvBatteryPrecondAvailability": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_AVAILABLE",
+   "1": "FULLY_AVAILABLE",
+   "2": "TEMPORARILY_NOT_AVAILABLE_LOW_SOC",
+   "3": "TEMPORARILY_NOT_AVAILABLE_MECHATRONICS",
+   "4": "TEMPORARILY_NOT_AVAILABLE_BATTERY_TEMPERATURE",
+   "5": "LIMITED_AVAILABLE_LOW_SOC",
+   "6": "LIMITED_AVAILABLE_MECHATRONICS",
+   "7": "LIMITED_AVAILABLE_BATTERY_TEMPERATURE"
+  }
+ },
+ "HvBatteryPrecondRequestState": {
+  "fields": {
+   "1": {
+    "key": "main_category",
+    "type": "HvBatteryPrecondRequestState$MainCategory"
+   },
+   "2": {
+    "key": "sub_category",
+    "type": "HvBatteryPrecondRequestState$SubCategory"
+   },
+   "3": {
+    "key": "specific_category",
+    "type": "HvBatteryPrecondRequestState$SpecificCategory"
+   },
+   "4": {
+    "key": "method",
+    "type": "HvBatteryPrecondRequestState$Method"
+   },
+   "5": {
+    "key": "status",
+    "type": "HvBatteryPrecondRequestState$Status"
+   }
+  }
+ },
+ "HvBatteryPrecondRequestState$MainCategory": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "MAIN_CATEGORY_SERVER",
+   "1": "MAIN_CATEGORY_HMI",
+   "2": "MAIN_CATEGORY_VEHICLE_SYSTEM",
+   "3": "MAIN_CATEGORY_DIAGNOSTICS",
+   "4": "MAIN_CATEGORY_REMOTE",
+   "5": "MAIN_CATEGORY_CONTAINER_APPLICATION"
+  }
+ },
+ "HvBatteryPrecondRequestState$Method": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "METHOD_COND_REQ_TO_REACH_TARGET_TEMP",
+   "1": "METHOD_COND_REQ_TO_REACH_TARGET_POWER",
+   "2": "METHOD_OMIT_CONDITIONING_REQUEST",
+   "3": "METHOD_SET_CONFIGURATION"
+  }
+ },
+ "HvBatteryPrecondRequestState$SpecificCategory": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SPECIFIC_CATEGORY_UNKNOWN",
+   "265": "SPECIFIC_CATEGORY_PRECONDITIONING_BUTTON"
+  }
+ },
+ "HvBatteryPrecondRequestState$Status": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "STATE_OK",
+   "1": "STATE_UNSPECIFIED_ERROR",
+   "2": "STATE_CONDITIONING_NOT_NECESSARY",
+   "3": "STATE_TIME_NOT_SUFFICIENT",
+   "4": "STATE_BATTERY_LEVEL_LOW"
+  }
+ },
+ "HvBatteryPrecondRequestState$SubCategory": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SUB_CATEGORY_UNKNOWN",
+   "155": "SUB_CATEGORY_BATTERY_CONDITIONING"
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState": {
+  "fields": {
+   "1": {
+    "key": "main_category",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$MainCategory"
+   },
+   "2": {
+    "key": "sub_category",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$SubCategory"
+   },
+   "3": {
+    "key": "specific_category",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$SpecificCategory"
+   },
+   "4": {
+    "key": "method",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$Method"
+   },
+   "5": {
+    "key": "status",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$Status"
+   }
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$MainCategory": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SERVER",
+   "1": "HMI",
+   "2": "VEHICLE_SYSTEM",
+   "3": "DIAGNOSTICS",
+   "4": "REMOTE",
+   "5": "CONTAINER_APPLICATION"
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$Method": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "COND_REQ_TO_REACH_TARGET_TEMP",
+   "1": "COND_REQ_TO_REACH_TARGET_POWER",
+   "2": "OMIT_CONDITIONING_REQUEST",
+   "3": "SET_CONFIGURATION"
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$SpecificCategory": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SPECIFIC_CATEGORY_UNKNOWN",
+   "265": "PRECONDITIONING_BUTTON"
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$Status": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OK",
+   "1": "UNSPECIFIED_ERROR",
+   "2": "CONDITIONING_NOT_NECESSARY",
+   "3": "TIME_NOT_SUFFICIENT",
+   "4": "BATTERY_LEVEL_LOW"
+  }
+ },
+ "HvBatteryPrecondRequestStateObjectAttribute$HvBatteryPrecondRequestState$SubCategory": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SUB_CATEGORY_UNKNOWN",
+   "155": "BATTERY_CONDITIONING"
+  }
+ },
+ "HvBatteryPrecondState": {
+  "fields": {
+   "1": {
+    "key": "charging",
+    "type": "HvBatteryPrecondState$HvBatteryPrecondStatesCharging"
+   },
+   "2": {
+    "key": "discharging",
+    "type": "HvBatteryPrecondState$HvBatteryPrecondStatesDischarging"
+   }
+  }
+ },
+ "HvBatteryPrecondState$HvBatteryPrecondStatesCharging": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "CHARGING_HEATING_ACTIVE",
+   "2": "CHARGING_HEATING_SUCCESSFUL",
+   "3": "CHARGING_HEATING_NOT_SUFFICIENT",
+   "4": "CHARGING_HEATING_RECOMMENDATION",
+   "5": "CHARGING_COOLING_ACTIVE",
+   "6": "CHARGING_COOLING_SUCCESSFUL",
+   "7": "CHARGING_COOLING_NOT_SUFFICIENT",
+   "8": "CHARGING_COOLING_RECOMMENDATION"
+  }
+ },
+ "HvBatteryPrecondState$HvBatteryPrecondStatesDischarging": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DISCHARGING_INACTIVE",
+   "1": "DISCHARGING_HEATING_ACTIVE",
+   "2": "DISCHARGING_HEATING_SUCCESSFUL",
+   "3": "DISCHARGING_HEATING_NOT_SUFFICIENT",
+   "4": "DISCHARGING_HEATING_RECOMMENDATION",
+   "5": "DISCHARGING_COOLING_ACTIVE",
+   "6": "DISCHARGING_COOLING_SUCCESSFUL",
+   "7": "DISCHARGING_COOLING_NOT_SUFFICIENT",
+   "8": "DISCHARGING_COOLING_RECOMMENDATION"
+  }
+ },
+ "HvBatteryPrecondStateObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "HvBatteryPrecondStateObjectAttribute$HvBatteryPrecondState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "HvBatteryPrecondStateObjectAttribute$HvBatteryPrecondState": {
+  "fields": {
+   "1": {
+    "key": "charging",
+    "type": "HvBatteryPrecondStateObjectAttribute$HvBatteryPrecondState$Charging"
+   },
+   "2": {
+    "key": "discharging",
+    "type": "HvBatteryPrecondStateObjectAttribute$HvBatteryPrecondState$Discharging"
+   }
+  }
+ },
+ "HvBatteryPrecondStateObjectAttribute$HvBatteryPrecondState$Charging": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CHARGING_INACTIVE",
+   "1": "CHARGING_HEATING_ACTIVE",
+   "2": "CHARGING_HEATING_SUCCESSFUL",
+   "3": "CHARGING_HEATING_NOT_SUFFICIENT",
+   "4": "CHARGING_HEATING_RECOMMENDATION",
+   "5": "CHARGING_COOLING_ACTIVE",
+   "6": "CHARGING_COOLING_SUCCESSFUL",
+   "7": "CHARGING_COOLING_NOT_SUFFICIENT",
+   "8": "CHARGING_COOLING_RECOMMENDATION"
+  }
+ },
+ "HvBatteryPrecondStateObjectAttribute$HvBatteryPrecondState$Discharging": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DISCHARGING_INACTIVE",
+   "1": "DISCHARGING_HEATING_ACTIVE",
+   "2": "DISCHARGING_HEATING_SUCCESSFUL",
+   "3": "DISCHARGING_HEATING_NOT_SUFFICIENT",
+   "4": "DISCHARGING_HEATING_RECOMMENDATION",
+   "5": "DISCHARGING_COOLING_ACTIVE",
+   "6": "DISCHARGING_COOLING_SUCCESSFUL",
+   "7": "DISCHARGING_COOLING_NOT_SUFFICIENT",
+   "8": "DISCHARGING_COOLING_RECOMMENDATION"
+  }
+ },
+ "HvBatteryThermalPropagationEventEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "HvBatteryThermalPropagationEventEnumAttribute$HvBatteryThermalPropagationEvent"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "HvBatteryThermalPropagationEventEnumAttribute$HvBatteryThermalPropagationEvent": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "WARNING_1",
+   "2": "WARNING_2"
+  }
+ },
+ "HybridWarningsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "HybridWarningsEnumAttribute$HybridWarnings"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "HybridWarningsEnumAttribute$HybridWarnings": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NONE",
+   "1": "SEEK_SERVICE_WITHOUT_ENGINGE_STOP",
+   "2": "HIGH_VOLTAGE_POWERNET_FAULT",
+   "3": "POWER_TRAIN_FAULT",
+   "4": "STARTER_BATTERY",
+   "5": "STOP_VEHICLE_CHARGE_BATTERY",
+   "6": "PLUGIN_ONLY_EMODE_POSSIBLE",
+   "7": "PLUGIN_VEHICLE_STILL_ACTIVE",
+   "8": "POWER_REDUCE",
+   "9": "STOP_ENGINE_OFF"
+  }
+ },
+ "IgnitionstateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "IgnitionstateEnumAttribute$Ignitionstate"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "IgnitionstateEnumAttribute$Ignitionstate": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IGNITION_LOCK",
+   "1": "IGNITION_OFF",
+   "2": "IGNITION_ACCESSORY",
+   "4": "IGNITION_ON",
+   "5": "IGNITION_START"
+  }
+ },
+ "Int32Value": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Integer"
+   }
+  }
+ },
+ "Int64Attribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Long"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "Int64ClockHourAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Long"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "ClockHourUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "Int64DistanceAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Long"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "DistanceUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "Int64RatioAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Long"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "RatioUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "Int64SpeedAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Long"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "SpeedUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "InteriorMonitoringStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INM_IDLE",
+   "1": "INM_WAKE_UP",
+   "2": "INM_RECORDING",
+   "3": "INM_PICTURE_TAKEN",
+   "4": "INM_ANNOUNCE",
+   "5": "INM_UPLOADING",
+   "6": "INM_COMPLETED",
+   "101": "INM_CAMERA_BROKEN",
+   "103": "INM_MEMORY_FULL",
+   "105": "INM_PRIVACY_MODE_ACTIVE",
+   "106": "INM_PICTURE_TAKING_DISABLED",
+   "108": "INM_ACTIVE_BURSTMODE",
+   "110": "INM_PICTURE_TAKING_INTERRUPTED"
+  }
+ },
+ "InteriorMonitoringStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "InteriorMonitoringStatusEnumAttribute$InteriorMonitoringStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "InteriorMonitoringStatusEnumAttribute$InteriorMonitoringStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "WAKE_UP",
+   "2": "RECORDING",
+   "3": "PICTURE_TAKEN",
+   "4": "ANNOUNCE",
+   "5": "UPLOADING",
+   "6": "COMPLETED",
+   "101": "CAMERA_BROKEN",
+   "102": "PIPELINE_ERROR",
+   "103": "MEMORY_FULL",
+   "105": "PRIVACY_MODE_ACTIVE",
+   "106": "PICTURE_TAKING_DISABLED",
+   "108": "ACTIVE_BURSTMODE",
+   "110": "PICTURE_TAKING_INTERRUPTED"
+  }
+ },
+ "InteriorProtectionActivationStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INTERIOR_PROTECTION_ACTIVATION_STATUS_OFF",
+   "1": "INTERIOR_PROTECTION_ACTIVATION_STATUS_ON",
+   "2": "INTERIOR_PROTECTION_ACTIVATION_STATUS_INIT"
+  }
+ },
+ "InteriorProtectionSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INTERIOR_PROTECTION_SELECTION_STATUS_DESELETED",
+   "1": "INTERIOR_PROTECTION_SELECTION_STATUS_SELECTED"
+  }
+ },
+ "InteriorProtectionSelectionStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "InteriorProtectionSelectionStatusEnumAttribute$InteriorProtectionSelectionStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "InteriorProtectionSelectionStatusEnumAttribute$InteriorProtectionSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DESELECTED",
+   "1": "SELECTED"
+  }
+ },
+ "KeyActivationStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "KeyActivationStateEnumAttribute$KeyActivationState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "KeyActivationStateEnumAttribute$KeyActivationState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "ALL_KEYS_DEACTIVATED",
+   "1": "ALL_KEYS_ACTIVATED"
+  }
+ },
+ "KeylineActivationStateObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "KeylineActivationStateObjectAttribute$KeylineActivationState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "KeylineActivationStateObjectAttribute$KeylineActivationState": {
+  "fields": {
+   "1": {
+    "key": "state",
+    "type": "KeylineActivationStateObjectAttribute$KeylineActivationState$State"
+   },
+   "2": {
+    "key": "active_keylines",
+    "type": "List<Long>"
+   }
+  }
+ },
+ "KeylineActivationStateObjectAttribute$KeylineActivationState$State": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "ALL_ACTIVE",
+   "2": "SELECTIVE_DEACTIVATED",
+   "3": "ALL_DEACTIVATED"
+  }
+ },
+ "KeylineActivationStateValue": {
+  "fields": {
+   "1": {
+    "key": "state",
+    "type": "KeylineActivationStates"
+   },
+   "2": {
+    "key": "active_keylines",
+    "type": "List<Long>"
+   }
+  }
+ },
+ "KeylineActivationStates": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN_KEYLINE_ACTIVATION_STATE",
+   "1": "ALL_ACTIVE",
+   "2": "SELECTIVE_DEACTIVATED",
+   "3": "ALL_DEACTIVATED"
+  }
+ },
+ "LanguageHUEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "LanguageHUEnumAttribute$LanguageHU"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "LanguageHUEnumAttribute$LanguageHU": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "GERMAN",
+   "1": "ENGLISH_IMP",
+   "2": "FRENCH",
+   "3": "ITALIAN",
+   "4": "SPANISH",
+   "5": "JAPANESE",
+   "6": "ENGLISH_MET",
+   "7": "DUTCH",
+   "8": "DANISH",
+   "9": "SWEDISH",
+   "10": "TURKISH",
+   "11": "PORTUGUESE",
+   "12": "RUSSIAN",
+   "13": "ARABIC",
+   "14": "CHINESE",
+   "15": "ENGLISH_AM",
+   "16": "TRAD_CHINESE",
+   "17": "KOREAN",
+   "18": "FINNISH",
+   "19": "POLISH",
+   "20": "CZECH",
+   "21": "PORTUGUESE_BRAZIL",
+   "22": "NORWEGIAN",
+   "23": "THAI",
+   "24": "INDONESIAN",
+   "25": "BULGARIAN",
+   "26": "SLOVAKIAN",
+   "27": "CROATIAN",
+   "28": "SERBIAN",
+   "29": "HUNGARIAN",
+   "30": "UKRAINIAN",
+   "31": "MALAYAN",
+   "32": "VIETNAMESE",
+   "33": "ROMANIAN",
+   "34": "TRAD_CHINESE_TW",
+   "35": "HEBREW",
+   "36": "GREEK",
+   "37": "SLOVENIAN"
+  }
+ },
+ "LastTheftWarningReasonEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "LastTheftWarningReasonEnumAttribute$LastTheftWarningReason"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "LastTheftWarningReasonEnumAttribute$LastTheftWarningReason": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_ALARM",
+   "16": "BASIS_ALARM",
+   "17": "DOOR_FRONT_LEFT",
+   "18": "DOOR_FRONT_RIGHT",
+   "19": "DOOR_REAR_LEFT",
+   "20": "DOOR_REAR_RIGHT",
+   "21": "HOOD",
+   "22": "DECKLID",
+   "23": "COMMON_ALM_IN",
+   "26": "PANIC",
+   "27": "GLOVEBOX",
+   "28": "CENTERBOX",
+   "29": "REARBOX",
+   "30": "FLIP_WINDOW",
+   "32": "SENSOR_VTA",
+   "33": "ITS",
+   "34": "ITS_SLV",
+   "35": "TPS",
+   "36": "SIREN",
+   "37": "HOLD_COM",
+   "38": "REMOTE",
+   "42": "EXT_ITS_1",
+   "43": "EXT_ITS_2",
+   "44": "EXT_ITS_3",
+   "45": "EXT_ITS_4",
+   "46": "CHILD_PRESENCE_DETECTION_1",
+   "47": "CHILD_PRESENCE_DETECTION_2",
+   "48": "CENTRAL_LOCKING_INSIDE_SWITCH",
+   "60": "AMBIGUOUS"
+  }
+ },
+ "Metadata": {
+  "fields": {
+   "1": {
+    "key": "timestamp",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "status",
+    "type": "Status"
+   }
+  }
+ },
+ "NextDepartureTimeObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "NextDepartureTimeObjectAttribute$NextDepartureTime"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "ClockHourUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "NextDepartureTimeObjectAttribute$NextDepartureTime": {
+  "fields": {
+   "1": {
+    "key": "hour",
+    "type": "Long"
+   },
+   "2": {
+    "key": "minute",
+    "type": "Long"
+   }
+  }
+ },
+ "NextDepartureTimeValue": {
+  "fields": {
+   "1": {
+    "key": "hour",
+    "type": "Long"
+   },
+   "2": {
+    "key": "minute",
+    "type": "Long"
+   }
+  }
+ },
+ "OilWarningLevelEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "OilWarningLevelEnumAttribute$OilWarningLevel"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "OilWarningLevelEnumAttribute$OilWarningLevel": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OVERFILL",
+   "1": "OK",
+   "2": "UNDERFILL",
+   "3": "NOT_AVAILABLE"
+  }
+ },
+ "PanicAlarmActive": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PANIC_ALARM_ACTIVE_CONFIRMED",
+   "1": "PANIC_ALARM_ACTIVE_NOT_YET_CONFIRMED"
+  }
+ },
+ "ParkCollisionActivationStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PARK_COLLISION_ACTIVATION_STATUS_OFF",
+   "1": "PARK_COLLISION_ACTIVATION_STATUS_ON",
+   "2": "PARK_COLLISION_ACTIVATION_STATUS_INIT"
+  }
+ },
+ "ParkCollisionActivationStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkCollisionActivationStatusEnumAttribute$ParkCollisionActivationStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkCollisionActivationStatusEnumAttribute$ParkCollisionActivationStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "ON",
+   "2": "INIT"
+  }
+ },
+ "ParkCollisionInactiveReason": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PARK_COLLISION_INACTIVE_REASON_DISABLED",
+   "1": "PARK_COLLISION_INACTIVE_REASON_WAIT_FOR_SYSTEM_ACTIVATION",
+   "2": "PARK_COLLISION_INACTIVE_REASON_SYSTEM_ACTIVE",
+   "3": "PARK_COLLISION_INACTIVE_REASON_TRUNK_OR_DOOR_OPEN",
+   "4": "PARK_COLLISION_INACTIVE_REASON_DESELECTED",
+   "5": "PARK_COLLISION_INACTIVE_REASON_COLLISION_LIMIT",
+   "6": "PARK_COLLISION_INACTIVE_REASON_MONITORING_TIME",
+   "7": "PARK_COLLISION_INACTIVE_REASON_CONVERTIBLE_TOP_OPEN",
+   "13": "PARK_COLLISION_INACTIVE_REASON_TEST1",
+   "14": "PARK_COLLISION_INACTIVE_REASON_TEST2"
+  }
+ },
+ "ParkCollisionInactiveReasonEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkCollisionInactiveReasonEnumAttribute$ParkCollisionInactiveReason"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkCollisionInactiveReasonEnumAttribute$ParkCollisionInactiveReason": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DISABLED",
+   "1": "WAIT_FOR_SYSTEM_ACTIVATION",
+   "2": "SYSTEM_ACTIVE",
+   "3": "TRUNK_OR_DOOR_OPEN",
+   "4": "DESELECTED",
+   "5": "COLLISION_LIMIT",
+   "6": "MONITORING_TIME",
+   "7": "CONVERTIBLE_TOP_OPEN",
+   "13": "TEST1",
+   "14": "TEST2"
+  }
+ },
+ "ParkCollisionPictureTransferStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PARK_COLLISION_PICTURE_TRANSFER_STATUS_DESELETED",
+   "1": "PARK_COLLISION_PICTURE_TRANSFER_STATUS_SELECTED"
+  }
+ },
+ "ParkCollisionPictureTransferStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkCollisionPictureTransferStatusEnumAttribute$ParkCollisionPictureTransferStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkCollisionPictureTransferStatusEnumAttribute$ParkCollisionPictureTransferStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DESELECTED",
+   "1": "SELECTED"
+  }
+ },
+ "ParkCollisionSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PARK_COLLISION_SELECTION_STATUS_DESELETED",
+   "1": "PARK_COLLISION_SELECTION_STATUS_SELECTED"
+  }
+ },
+ "ParkCollisionSelectionStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkCollisionSelectionStatusEnumAttribute$ParkCollisionSelectionStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkCollisionSelectionStatusEnumAttribute$ParkCollisionSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DESELECTED",
+   "1": "SELECTED"
+  }
+ },
+ "ParkEventLevelEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkEventLevelEnumAttribute$ParkEventLevel"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkEventLevelEnumAttribute$ParkEventLevel": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "LOW",
+   "1": "MEDIUM",
+   "2": "HIGH"
+  }
+ },
+ "ParkEventPictureSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PARK_EVENT_PICTURE_SELECTION_STATUS_NOT_SELECTED",
+   "1": "PARK_EVENT_PICTURE_SELECTION_STATUS_SELECTED"
+  }
+ },
+ "ParkEventPictureSelectionStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkEventPictureSelectionStatusEnumAttribute$ParkEventPictureSelectionStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkEventPictureSelectionStatusEnumAttribute$ParkEventPictureSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_SELECTED",
+   "1": "SELECTED"
+  }
+ },
+ "ParkEventPictureTransmissionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_IDLE",
+   "1": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_WAKE_UP",
+   "2": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_REQUEST_SUBMITTED",
+   "3": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_RECORDING",
+   "4": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_ANNOUNCE",
+   "5": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_UPLOADING",
+   "6": "PARK_EVENT_PICTURE_TRANSMISSION_STATUS_COMPLETED"
+  }
+ },
+ "ParkEventPictureTransmissionStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkEventPictureTransmissionStatusEnumAttribute$ParkEventPictureTransmissionStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkEventPictureTransmissionStatusEnumAttribute$ParkEventPictureTransmissionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "WAKE_UP",
+   "2": "REQUEST_SUBMITTED",
+   "3": "RECORDING",
+   "4": "ANNOUNCE",
+   "5": "UPLOADING",
+   "6": "COMPLETED"
+  }
+ },
+ "ParkEventSensorStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkEventSensorStatusEnumAttribute$ParkEventSensorStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkEventSensorStatusEnumAttribute$ParkEventSensorStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ACTIVE_SELECTED",
+   "1": "NOT_ACTIVE_UNSELECTED",
+   "2": "ACTIVE"
+  }
+ },
+ "ParkEventTypeEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkEventTypeEnumAttribute$ParkEventType"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkEventTypeEnumAttribute$ParkEventType": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "IDLE",
+   "1": "FRONT_LEFT",
+   "2": "FRONT_MIDDLE",
+   "3": "FRONT_RIGHT",
+   "4": "RIGHT",
+   "5": "REAR_RIGHT",
+   "6": "REAR_MIDDLE",
+   "7": "REAR_LEFT",
+   "8": "LEFT",
+   "9": "DIRECTION_UNKNOWN"
+  }
+ },
+ "ParkbrakestatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ParkbrakestatusEnumAttribute$Parkbrakestatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ParkbrakestatusEnumAttribute$Parkbrakestatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ENGAGED",
+   "1": "ENGAGED"
+  }
+ },
+ "PerformanceLimitationModeStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PLM_NO_WARNING",
+   "1": "SVH_EVENT_MANAGED",
+   "2": "PLM_REQUESTED",
+   "3": "PLM_SUCCESSFUL_REQUESTED",
+   "4": "PLM_NOT_AUTHORIZED",
+   "5": "PLM_ERROR",
+   "6": "PLM_INCAPABLE"
+  }
+ },
+ "PerformanceLimitationModeStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PerformanceLimitationModeStatusEnumAttribute$PerformanceLimitationModeStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PerformanceLimitationModeStatusEnumAttribute$PerformanceLimitationModeStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "SVH_EVENT_MANAGED",
+   "2": "PLM_REQUESTED",
+   "3": "PLM_SUCCESSFUL_REQUESTED",
+   "4": "NOT_AUTHORIZED",
+   "5": "ERROR",
+   "6": "INCAPABLE"
+  }
+ },
+ "PetModeObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PetModeObjectAttribute$PetMode"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PetModeObjectAttribute$PetMode": {
+  "fields": {
+   "1": {
+    "key": "status",
+    "type": "PetModeObjectAttribute$PetMode$Status"
+   },
+   "2": {
+    "key": "endtime",
+    "type": "Timestamp"
+   },
+   "3": {
+    "key": "info",
+    "type": "PetModeObjectAttribute$PetMode$Info"
+   },
+   "4": {
+    "key": "starttime",
+    "type": "Timestamp"
+   }
+  }
+ },
+ "PetModeObjectAttribute$PetMode$Info": {
+  "fields": {
+   "1": {
+    "key": "level",
+    "type": "PetModeObjectAttribute$PetMode$Info$Level"
+   },
+   "2": {
+    "key": "type",
+    "type": "PetModeObjectAttribute$PetMode$Info$Type"
+   }
+  }
+ },
+ "PetModeObjectAttribute$PetMode$Info$Level": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INFO",
+   "1": "WARN",
+   "2": "ERROR"
+  }
+ },
+ "PetModeObjectAttribute$PetMode$Info$Type": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "TEMPERATURE_WARNING",
+   "1": "RUNTIME_WARNING_10_MINUTES",
+   "2": "RUNTIME_WARNING_30_MINUTES",
+   "3": "RUNTIME_WARNING_60_MINUTES",
+   "4": "RUNTIME_WARNING_90_MINUTES",
+   "5": "RUNTIME_WARNING_120_MINUTES",
+   "6": "RUNTIME_WARNING_150_MINUTES",
+   "7": "RUNTIME_WARNING_180_MINUTES",
+   "8": "RUNTIME_NOTICE_60_MINUTES",
+   "9": "RUNTIME_NOTICE_90_MINUTES",
+   "10": "RUNTIME_NOTICE_120_MINUTES",
+   "11": "RUNTIME_NOTICE_150_MINUTES",
+   "12": "RANGE_WARNING_55_KILOMETERS",
+   "13": "RANGE_WARNING_50_KILOMETERS",
+   "14": "ERROR_WARNING"
+  }
+ },
+ "PetModeObjectAttribute$PetMode$Status": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "PARTIALLY_ACTIVE",
+   "2": "ACTIVE",
+   "3": "RUNTIME_EXCEEDED",
+   "4": "RANGE_EXCEEDED",
+   "5": "MALFUNCTION"
+  }
+ },
+ "PictureRecordingStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PICTURE_RECORDING_STATUS_NOT_ACTIVE",
+   "1": "PICTURE_RECORDING_STATUS_ACTIVE"
+  }
+ },
+ "PictureRecordingStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PictureRecordingStatusEnumAttribute$PictureRecordingStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PictureRecordingStatusEnumAttribute$PictureRecordingStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ACTIVE",
+   "1": "ACTIVE"
+  }
+ },
+ "PictureTransferSelectionStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PictureTransferSelectionStatusEnumAttribute$PictureTransferSelectionStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PictureTransferSelectionStatusEnumAttribute$PictureTransferSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_SELECTED",
+   "1": "SELECTED"
+  }
+ },
+ "PrecondErrorEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondErrorEnumAttribute$PrecondError"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondErrorEnumAttribute$PrecondError": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_ERROR_IDLE",
+   "1": "PRECONDITIONING_NOT_POSSIBLE_BATTERY_LOW_FUEL_LOW",
+   "2": "PLAY_PROTECTION_ACTIVE_PRECOND_AVAILABLE_AFTER_ENGINE_RESTART",
+   "3": "PRECONDITIONING_NOT_POSSIBLE_CHARGING_NOT_FINISHED",
+   "4": "PRECONDITIONING_NOT_AVAILABLE_INTERNAL_ERROR",
+   "5": "ENERGY_BUDGET_LOW_LIMITED_PRECOND_AVAILABLE",
+   "6": "PRECONDITIONING_ABORTED_OPEN_WINDOWS_DOORS",
+   "7": "REGULAR_CLIMATIZATION_ACTIVE"
+  }
+ },
+ "PrecondErrorState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PRECOND_ERROR_STATE_NO_ERROR",
+   "1": "PRECOND_ERROR_STATE_PLAY_PROTECTION",
+   "2": "PRECOND_ERROR_STATE_NO_ENERGY_BUDGET_AVAILABLE",
+   "3": "PRECOND_ERROR_STATE_LOW_BUDGET",
+   "4": "PRECOND_ERROR_STATE_SYSTEM_NOT_AVAILABLE",
+   "5": "PRECOND_ERROR_STATE_PRECONDITIONING_ABORTED",
+   "6": "PRECOND_ERROR_STATE_REGULAR_CLIMATIZATION_ACTIVE"
+  }
+ },
+ "PrecondNowEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondNowEnumAttribute$PrecondNow"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondNowEnumAttribute$PrecondNow": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "ACTIVE"
+  }
+ },
+ "PrecondOperabilityState": {
+  "fields": {
+   "1": {
+    "key": "precond_available",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "precond_error_state",
+    "type": "PrecondErrorState"
+   }
+  }
+ },
+ "PrecondOperabilityStateObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondOperabilityStateObjectAttribute$PrecondOperabilityState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondOperabilityStateObjectAttribute$PrecondOperabilityState": {
+  "fields": {
+   "1": {
+    "key": "precond_available",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "precond_error_state",
+    "type": "PrecondOperabilityStateObjectAttribute$PrecondOperabilityState$PrecondErrorState"
+   }
+  }
+ },
+ "PrecondOperabilityStateObjectAttribute$PrecondOperabilityState$PrecondErrorState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_ERROR",
+   "1": "PLAY_PROTECTION",
+   "2": "NO_ENERGY_BUDGET_AVAILABLE",
+   "3": "LOW_BUDGET",
+   "4": "SYSTEM_NOT_AVAILABLE",
+   "5": "PRECONDITIONING_ABORTED",
+   "6": "REGULAR_CLIMATIZATION_ACTIVE"
+  }
+ },
+ "PrecondOperatingModeEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondOperatingModeEnumAttribute$PrecondOperatingMode"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondOperatingModeEnumAttribute$PrecondOperatingMode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "HEAT",
+   "2": "COOL",
+   "3": "VENTILATE"
+  }
+ },
+ "PrecondSeatEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondSeatEnumAttribute$PrecondSeat"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondSeatEnumAttribute$PrecondSeat": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "ON"
+  }
+ },
+ "PrecondState": {
+  "fields": {
+   "1": {
+    "key": "activation_state",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "precond_state_types",
+    "type": "List<PrecondState$PrecondStateType>"
+   },
+   "3": {
+    "key": "precond_immediate_support",
+    "type": "Boolean"
+   }
+  }
+ },
+ "PrecondState$PrecondStateType": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "PRECOND_STATE_TYPE_ON_UNLOCK",
+   "1": "PRECOND_STATE_TYPE_AT_DEPARTURE_TIME",
+   "2": "PRECOND_STATE_TYPE_IMMEDIATE",
+   "3": "PRECOND_STATE_TYPE_CHILD_PRESENCE_DETECTION"
+  }
+ },
+ "PrecondStateObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondStateObjectAttribute$PrecondState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondStateObjectAttribute$PrecondState": {
+  "fields": {
+   "1": {
+    "key": "activation_state",
+    "type": "PrecondStateObjectAttribute$PrecondState$ActivationState"
+   },
+   "2": {
+    "key": "types",
+    "type": "List<PrecondStateObjectAttribute$PrecondState$Type>"
+   },
+   "3": {
+    "key": "precond_immediate_support",
+    "type": "Boolean"
+   }
+  }
+ },
+ "PrecondStateObjectAttribute$PrecondState$ActivationState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "ACTIVE"
+  }
+ },
+ "PrecondStateObjectAttribute$PrecondState$Type": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "ON_UNLOCK",
+   "1": "AT_DEPARTURE_TIME",
+   "2": "IMMEDIATE",
+   "3": "CHILD_PRESENCE_DETECTION"
+  }
+ },
+ "PrecondatdepartureEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "PrecondatdepartureEnumAttribute$Precondatdeparture"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "PrecondatdepartureEnumAttribute$Precondatdeparture": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "ACTIVE"
+  }
+ },
+ "PressureUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_PRESSURE_UNIT",
+   "1": "KPA",
+   "2": "BAR",
+   "3": "PSI"
+  }
+ },
+ "ProtectionActivationStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ProtectionActivationStatusEnumAttribute$ProtectionActivationStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ProtectionActivationStatusEnumAttribute$ProtectionActivationStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "ON",
+   "2": "INIT"
+  }
+ },
+ "ProtectionSensorStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "ProtectionSensorStatusEnumAttribute$ProtectionSensorStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "ProtectionSensorStatusEnumAttribute$ProtectionSensorStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ACTIVE_BUT_SELECTED",
+   "1": "NOT_ACTIVE_NOT_SELECTED",
+   "2": "ACTIVE",
+   "3": "PROCESSING"
+  }
+ },
+ "RangeSkipIndicationEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "RangeSkipIndicationEnumAttribute$RangeSkipIndication"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "RangeSkipIndicationEnumAttribute$RangeSkipIndication": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DISPLAY",
+   "1": "SKIP"
+  }
+ },
+ "RatioUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_RATIO_UNIT",
+   "1": "PERCENT"
+  }
+ },
+ "RemoteUpdateStartStatus": {
+  "fields": {
+   "1": {
+    "key": "duration_after_runtime",
+    "type": "Integer"
+   },
+   "2": {
+    "key": "package_id",
+    "type": "String"
+   },
+   "3": {
+    "key": "update_status",
+    "type": "UpdateStatus"
+   },
+   "4": {
+    "key": "release_id",
+    "type": "String"
+   }
+  }
+ },
+ "RemoteUpdateStartStatusObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "RemoteUpdateStartStatusObjectAttribute$RemoteUpdateStartStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "RemoteUpdateStartStatusObjectAttribute$RemoteUpdateStartStatus": {
+  "fields": {
+   "1": {
+    "key": "duration_after_runtime",
+    "type": "Integer"
+   },
+   "2": {
+    "key": "package_id",
+    "type": "String"
+   },
+   "3": {
+    "key": "update_status",
+    "type": "RemoteUpdateStartStatusObjectAttribute$RemoteUpdateStartStatus$UpdateStatus"
+   },
+   "4": {
+    "key": "release_id",
+    "type": "String"
+   }
+  }
+ },
+ "RemoteUpdateStartStatusObjectAttribute$RemoteUpdateStartStatus$UpdateStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "AWAIT_REPROGRAMMING",
+   "2": "AWAIT_REPROGRAMMING_STARTABLE",
+   "3": "REPROG_ACTIVE",
+   "4": "POSTPONED",
+   "5": "SUCCESSFUL",
+   "6": "FAILURE",
+   "7": "PANIC",
+   "8": "ERROR",
+   "9": "CONFIRMED_STARTED"
+  }
+ },
+ "RooftopstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "RooftopstatusEnumAttribute$Rooftopstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "RooftopstatusEnumAttribute$Rooftopstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNLOCKED",
+   "1": "OPEN_AND_LOCKED",
+   "2": "CLOSED_AND_LOCKED"
+  }
+ },
+ "ScheduleIdStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SCHEDULE_ID_STATUS_INITIAL",
+   "210": "SCHEDULE_ID_STATUS_DELETED"
+  }
+ },
+ "SeatballetPositionStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SeatballetPositionStateEnumAttribute$SeatballetPositionState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SeatballetPositionStateEnumAttribute$SeatballetPositionState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "RUN",
+   "2": "ABORT",
+   "3": "FINISHED",
+   "4": "GET"
+  }
+ },
+ "SelectedChargeProgramEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SelectedChargeProgramEnumAttribute$SelectedChargeProgram"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SelectedChargeProgramEnumAttribute$SelectedChargeProgram": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DEFAULT_CHARGE_PROGRAM",
+   "1": "INSTANT_CHARGE_PROGRAM",
+   "2": "HOME_CHARGE_PROGRAM",
+   "3": "WORK_CHARGE_PROGRAM",
+   "4": "AC_DC_STANDARD",
+   "5": "AC_DC_STANDARD_V1X_RANGE_ASSIST_MODE",
+   "6": "DC_CP_V2X_CHADEMO",
+   "7": "DC_CP_V2X_ISO_15118_20_DYNAMIC",
+   "8": "DC_CP_V2X_ISO_15118_20_SCHEDULED",
+   "9": "AC_DC_OPPORTUNITY_V1X",
+   "10": "AC_EV_TIMER",
+   "11": "AC_DC_DIN_ISO_15118_2_SCHEDULED",
+   "12": "AC_API_REMOTE_SCHEDULE",
+   "13": "AC_DC_BATTERY_CALIBRATION"
+  }
+ },
+ "SmartChargingAtDepartureEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SmartChargingAtDepartureEnumAttribute$SmartChargingAtDeparture"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SmartChargingAtDepartureEnumAttribute$SmartChargingAtDeparture": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ACTIVE",
+   "1": "ACTIVE"
+  }
+ },
+ "SmartChargingEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SmartChargingEnumAttribute$SmartCharging"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SmartChargingEnumAttribute$SmartCharging": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "WALLBOX_ACTIVE",
+   "1": "SMART_CHARGE_COMMUNICATION_ACTIVE",
+   "2": "ON_OFF_PEAK_SETTING_ACTIVE"
+  }
+ },
+ "SocCalibrationRequest": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOC_CALIBRATION_REQUEST_NO_REQUEST",
+   "1": "SOC_CALIBRATION_REQUEST_LOW_REQUEST",
+   "2": "SOC_CALIBRATION_REQUEST_HIGH_REQUEST"
+  }
+ },
+ "SocprofileArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<SocprofileArrayAttribute$Socprofile>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SocprofileArrayAttribute$Socprofile": {
+  "fields": {
+   "1": {
+    "key": "timestamp",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "state_of_charge",
+    "type": "Integer"
+   }
+  }
+ },
+ "SohCalibrationNotifications": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOH_CALIBRATION_NOTIFICATIONS_NO_SOH_CALIBRATION_NECESSARY",
+   "1": "SOH_CALIBRATION_NOTIFICATIONS_SEND_NOTIFICATION_LEVEL_1",
+   "2": "SOH_CALIBRATION_NOTIFICATIONS_SEND_NOTIFICATION_LEVEL_2",
+   "3": "SOH_CALIBRATION_NOTIFICATIONS_SEND_NOTIFICATION_LEVEL_3",
+   "4": "SOH_CALIBRATION_NOTIFICATIONS_SEND_NOTIFICATION_LEVEL_4"
+  }
+ },
+ "SohCalibrationNotificationsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SohCalibrationNotificationsEnumAttribute$SohCalibrationNotifications"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SohCalibrationNotificationsEnumAttribute$SohCalibrationNotifications": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_CALIBRATION_NECESSARY",
+   "1": "NOTIFICATION_LEVEL_1",
+   "2": "NOTIFICATION_LEVEL_2",
+   "3": "NOTIFICATION_LEVEL_3",
+   "4": "NOTIFICATION_LEVEL_4"
+  }
+ },
+ "SohCalibrationPlanned": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOH_CALIBRATION_NOT_PLANNED",
+   "1": "SOH_CALIBRATION_PLANNED"
+  }
+ },
+ "SohCalibrationPlannedEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SohCalibrationPlannedEnumAttribute$SohCalibrationPlanned"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SohCalibrationPlannedEnumAttribute$SohCalibrationPlanned": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_PLANNED",
+   "1": "PLANNED"
+  }
+ },
+ "SohCalibrationRequest": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOH_CALIBRATION_REQUEST_NO_REQUEST",
+   "1": "SOH_CALIBRATION_REQUEST_LOW_REQUEST",
+   "2": "SOH_CALIBRATION_REQUEST_HIGH_REQUEST"
+  }
+ },
+ "SohCalibrationRequired": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOH_CALIBRATION_NOT_REQUIRED",
+   "1": "SOH_CALIBRATION_REQUIRED"
+  }
+ },
+ "SohCalibrationRequiredEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SohCalibrationRequiredEnumAttribute$SohCalibrationRequired"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SohCalibrationRequiredEnumAttribute$SohCalibrationRequired": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_REQUIRED",
+   "1": "REQUIRED"
+  }
+ },
+ "SohCalibrationState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOH_CALIBRATION_STATE_NOT_ACTIVE",
+   "1": "SOH_CALIBRATION_STATE_ACTIVE",
+   "2": "SOH_CALIBRATION_STATE_SUCCESSFUL",
+   "3": "SOH_CALIBRATION_STATE_BMS_UNDEFINED_ERROR",
+   "4": "SOH_CALIBRATION_STATE_BMS_TEMPERATURE_ERROR",
+   "5": "SOH_CALIBRATION_STATE_NO_CUSTOMER_PERMISSION_ERROR",
+   "6": "SOH_CALIBRATION_STATE_NOT_ENOUGH_TIME_UNTIL_DEPARTURE_ERROR",
+   "7": "SOH_CALIBRATION_STATE_USER_CANCELLED_ERROR",
+   "8": "SOH_CALIBRATION_STATE_CHARGING_PROCESS_CANCELLED_ERROR",
+   "9": "SOH_CALIBRATION_STATE_CHARGING_INFRASTRUCTURE_PROTOCOL_ERROR",
+   "10": "SOH_CALIBRATION_STATE_CHARGING_INFRASTRUCTURE_POWER_REDUCTION_ERROR",
+   "11": "SOH_CALIBRATION_STATE_UNDEFINED_ERROR"
+  }
+ },
+ "SohCalibrationStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SohCalibrationStateEnumAttribute$SohCalibrationState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SohCalibrationStateEnumAttribute$SohCalibrationState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ACTIVE",
+   "1": "ACTIVE",
+   "2": "SUCCESSFULL",
+   "3": "BMS_UNDEFINED_ERROR",
+   "4": "BMS_TEMPERATURE_ERROR",
+   "5": "NO_CUSTOMER_PERMISSION_ERROR",
+   "6": "NOT_ENOUGH_TIME_UNTIL_SET_DEPARTURE_ERROR",
+   "7": "USER_CANCELLED_ERROR",
+   "8": "CHARGING_PROCESS_CANCELLED_ERROR",
+   "9": "CHARGING_INFRASTRUCTURE_PROTOCOLL_ERROR",
+   "10": "CHARGING_INFRASTRUCTURE_POWER_REDUCTION_ERROR",
+   "11": "UNDEFINED_ERROR"
+  }
+ },
+ "SohFavorableConditions": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "SOH_FAVORABLE_CONDITIONS_NOT_FAVORABLE",
+   "1": "SOH_FAVORABLE_CONDITIONS_FAVOURABLE_LEVEL_1",
+   "2": "SOH_FAVORABLE_CONDITIONS_FAVOURABLE_LEVEL_2"
+  }
+ },
+ "SohFavorableConditionsEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SohFavorableConditionsEnumAttribute$SohFavorableConditions"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SohFavorableConditionsEnumAttribute$SohFavorableConditions": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_FAVOURABLE",
+   "1": "FAVOURABLE_LEVEL_1",
+   "2": "FAVOURABLE_LEVEL_2"
+  }
+ },
+ "SpeedAlertConfArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<SpeedAlertConfArrayAttribute$SpeedAlertConf>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SpeedAlertConfArrayAttribute$SpeedAlertConf": {
+  "fields": {
+   "1": {
+    "key": "end_timestamp",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "threshold",
+    "type": "Int64SpeedAttribute"
+   }
+  }
+ },
+ "SpeedAlertConfiguration": {
+  "fields": {
+   "1": {
+    "key": "end_timestamp_in_s",
+    "type": "Long"
+   },
+   "2": {
+    "key": "threshold_in_kph",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "threshold_display_value",
+    "type": "String"
+   }
+  }
+ },
+ "SpeedAlertConfigurationValue": {
+  "fields": {
+   "1": {
+    "key": "speed_alert_configurations",
+    "type": "List<SpeedAlertConfiguration>"
+   }
+  }
+ },
+ "SpeedUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_SPEED_UNIT",
+   "1": "KM_PER_HOUR",
+   "2": "M_PER_HOUR"
+  }
+ },
+ "SpeedUnitFromICEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SpeedUnitFromICEnumAttribute$SpeedUnitFromIC"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SpeedUnitFromICEnumAttribute$SpeedUnitFromIC": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "KM_H",
+   "1": "MPH"
+  }
+ },
+ "StarterBatteryStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "StarterBatteryStateEnumAttribute$StarterBatteryState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "StarterBatteryStateEnumAttribute$StarterBatteryState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "GREEN",
+   "1": "YELLOW",
+   "2": "RED",
+   "3": "ORANGE",
+   "4": "GREENYELLOW"
+  }
+ },
+ "StateOfCharge": {
+  "fields": {
+   "1": {
+    "key": "timestamp_in_s",
+    "type": "Long"
+   },
+   "2": {
+    "key": "state_of_charge",
+    "type": "Integer"
+   }
+  }
+ },
+ "StateOfChargeProfileValue": {
+  "fields": {
+   "1": {
+    "key": "states_of_charge",
+    "type": "List<StateOfCharge>"
+   }
+  }
+ },
+ "Status": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "VALUE_SET",
+   "1": "VALUE_NOT_SET",
+   "3": "INVALID",
+   "4": "NOT_AVAILABLE"
+  }
+ },
+ "SunroofEventEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SunroofEventEnumAttribute$SunroofEvent"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SunroofEventEnumAttribute$SunroofEvent": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_EVENT",
+   "1": "RAIN_DETECTED",
+   "2": "RAIN_MONITORING_ABORTED",
+   "3": "RAIN_MONITORING_ENDED_TIMER_EXPIRED"
+  }
+ },
+ "SunroofStatusBlindEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SunroofStatusBlindEnumAttribute$SunroofStatusBlind"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SunroofStatusBlindEnumAttribute$SunroofStatusBlind": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INTERMEDIATE",
+   "1": "COMPLETELY_OPENED",
+   "2": "COMPLETELY_CLOSED",
+   "3": "OPENING",
+   "4": "CLOSING"
+  }
+ },
+ "SunroofstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "SunroofstatusEnumAttribute$Sunroofstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "SunroofstatusEnumAttribute$Sunroofstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CLOSED",
+   "1": "COMPLETE_OPEN",
+   "2": "LIFTING_OPEN",
+   "3": "RUNNING",
+   "4": "ANTI_BOOMING_POSITION",
+   "5": "SLIDING_INTERMEDIATE_POSITION",
+   "6": "LIFTING_INTERMEDIATE_POSITION",
+   "7": "SUNROOF_OPENING",
+   "8": "SUNROOF_CLOSING",
+   "9": "LIFTING_ANTI_BOOMING",
+   "10": "SUNROOF_INTERMEDIATE_POSITION",
+   "11": "LIFTING_OPENING",
+   "12": "LIFTING_CLOSING"
+  }
+ },
+ "TcuConnectionStateLowChannel": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN_TCU_CONNECTION_STATE",
+   "1": "INITIALLY_CONNECTED",
+   "2": "RECONNECTED",
+   "3": "DISCONNECTED",
+   "4": "UNPLANNED_DISCONNECTED"
+  }
+ },
+ "TcuConnectionStateLowChannelEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TcuConnectionStateLowChannelEnumAttribute$TcuConnectionStateLowChannel"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TcuConnectionStateLowChannelEnumAttribute$TcuConnectionStateLowChannel": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "INITIALLY_CONNECTED",
+   "2": "RECONNECTED",
+   "3": "DISCONNECTED",
+   "4": "UNPLANNED_DISCONNECTED"
+  }
+ },
+ "TcuThermoShutDownEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TcuThermoShutDownEnumAttribute$TcuThermoShutDown"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TcuThermoShutDownEnumAttribute$TcuThermoShutDown": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NOT_ACTIVE",
+   "1": "ACTIVE"
+  }
+ },
+ "TemperaturePoint": {
+  "fields": {
+   "1": {
+    "key": "zone",
+    "type": "String"
+   },
+   "2": {
+    "key": "temperature",
+    "type": "Double"
+   },
+   "3": {
+    "key": "temperature_display_value",
+    "type": "String"
+   },
+   "4": {
+    "key": "active",
+    "type": "BoolValue"
+   }
+  }
+ },
+ "TemperaturePointsArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<TemperaturePointsArrayAttribute$TemperaturePoint>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TemperaturePointsArrayAttribute$TemperaturePoint": {
+  "fields": {
+   "1": {
+    "key": "zone",
+    "type": "TemperaturePointsArrayAttribute$TemperaturePoint$Zone"
+   },
+   "2": {
+    "key": "temperature",
+    "type": "DoubleTemperatureAttribute"
+   },
+   "3": {
+    "key": "active",
+    "type": "Boolean"
+   }
+  }
+ },
+ "TemperaturePointsArrayAttribute$TemperaturePoint$Zone": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "FRONT_LEFT",
+   "1": "FRONT_CENTER",
+   "2": "FRONT_RIGHT",
+   "3": "REAR_LEFT",
+   "4": "REAR_CENTER",
+   "5": "REAR_RIGHT",
+   "6": "REAR_2_LEFT",
+   "7": "REAR_2_CENTER",
+   "8": "REAR_2_RIGHT"
+  }
+ },
+ "TemperaturePointsValue": {
+  "fields": {
+   "1": {
+    "key": "temperature_points",
+    "type": "List<TemperaturePoint>"
+   }
+  }
+ },
+ "TemperatureUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_TEMPERATURE_UNIT",
+   "1": "CELSIUS",
+   "2": "FAHRENHEIT"
+  }
+ },
+ "TemperatureUnitHUEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TemperatureUnitHUEnumAttribute$TemperatureUnitHU"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TemperatureUnitHUEnumAttribute$TemperatureUnitHU": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "CELSIUS",
+   "1": "FAHRENHEIT"
+  }
+ },
+ "TimeFormatHUEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TimeFormatHUEnumAttribute$TimeFormatHU"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TimeFormatHUEnumAttribute$TimeFormatHU": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "FORMAT_12_HOURS",
+   "1": "FORMAT_24_HOURS"
+  }
+ },
+ "TimeProfileDay": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "Mo",
+   "1": "Tu",
+   "2": "We",
+   "3": "Th",
+   "4": "Fr",
+   "5": "Sa",
+   "6": "Su"
+  }
+ },
+ "Timestamp": {
+  "fields": {
+   "1": {
+    "key": "seconds",
+    "type": "Long"
+   },
+   "2": {
+    "key": "nanos",
+    "type": "Integer"
+   }
+  }
+ },
+ "TimestampAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TimestampClockHourAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "Timestamp"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   },
+   "3": {
+    "key": "unit",
+    "type": "ClockHourUnit"
+   },
+   "4": {
+    "key": "display_value",
+    "type": "String"
+   }
+  }
+ },
+ "TireMarkerEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TireMarkerEnumAttribute$TireMarker"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TireMarkerEnumAttribute$TireMarker": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "SOFT_WARNING",
+   "2": "LOW_PRESSURE",
+   "3": "DEFLATION",
+   "4": "MARK"
+  }
+ },
+ "TireSensorAvailableEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TireSensorAvailableEnumAttribute$TireSensorAvailable"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TireSensorAvailableEnumAttribute$TireSensorAvailable": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "ALL_SENSORS_LOCATED",
+   "1": "ONE_TO_THREE_SENSORS_MISSING",
+   "2": "ALL_SENSORS_MISSING",
+   "3": "SYSTEM_ERROR",
+   "4": "AUTOLOCATE_ERROR"
+  }
+ },
+ "TireWarningLevelPrwEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TireWarningLevelPrwEnumAttribute$TireWarningLevelPrw"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TireWarningLevelPrwEnumAttribute$TireWarningLevelPrw": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "WARNING",
+   "2": "GO_TO_WORKSHOP"
+  }
+ },
+ "TirewarninglampEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TirewarninglampEnumAttribute$Tirewarninglamp"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TirewarninglampEnumAttribute$Tirewarninglamp": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_COMBI_MESSAGE",
+   "1": "COMBI_LAMP_CONSTANT_LIGHT",
+   "2": "COMBI_LAMP_BLINKING_THEN_CONSTANT_LIGHT"
+  }
+ },
+ "TirewarningsprwEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TirewarningsprwEnumAttribute$Tirewarningsprw"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TirewarningsprwEnumAttribute$Tirewarningsprw": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "WARNING"
+  }
+ },
+ "TirewarningsrdkEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TirewarningsrdkEnumAttribute$Tirewarningsrdk"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TirewarningsrdkEnumAttribute$Tirewarningsrdk": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_WARNING",
+   "1": "SOFT_WARNING",
+   "2": "LOW_PRESSURE",
+   "3": "DEFLATION"
+  }
+ },
+ "TowProtectionActivationStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "TOW_PROTECTION_ACTIVATION_STATUS_OFF",
+   "1": "TOW_PROTECTION_ACTIVATION_STATUS_ON",
+   "2": "TOW_PROTECTION_ACTIVATION_STATUS_INIT"
+  }
+ },
+ "TowProtectionSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "TOW_PROTECTION_SELECTION_STATUS_DESELETED",
+   "1": "TOW_PROTECTION_SELECTION_STATUS_SELECTED"
+  }
+ },
+ "TowProtectionSelectionStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TowProtectionSelectionStatusEnumAttribute$TowProtectionSelectionStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TowProtectionSelectionStatusEnumAttribute$TowProtectionSelectionStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DESELECTED",
+   "1": "SELECTED"
+  }
+ },
+ "TrackingStateHuEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TrackingStateHuEnumAttribute$TrackingStateHu"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TrackingStateHuEnumAttribute$TrackingStateHu": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OFF",
+   "1": "ON"
+  }
+ },
+ "TurnOffEnginePreWarning": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_MESSAGE_ACTIVE",
+   "1": "VEHICLE_READY_AUTOMATIC_SHUTDOWN_ON_LOCK",
+   "2": "VEHICLE_READY_AUTOMATIC_SHUTDOWN_ON_TIMEOUT"
+  }
+ },
+ "TurnOffEnginePreWarningEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "TurnOffEnginePreWarningEnumAttribute$TurnOffEnginePreWarning"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "TurnOffEnginePreWarningEnumAttribute$TurnOffEnginePreWarning": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_MESSAGE_ACTIVE",
+   "1": "VEHICLE_READY_FOR_DRIVING_AUTOMATIC_SHUTDOWN_SOON_OR_ON_LOCKING",
+   "2": "VEHICLE_READY_FOR_DRIVING_AUTOMATIC_SHUTDOWN_IN_X_MIN_OR_ON_LOCKING",
+   "6": "STANDBY_ABORTED"
+  }
+ },
+ "UpdateStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UPDATE_STATUS_UNKNOWN",
+   "1": "AWAIT_REPROGRAMMING",
+   "2": "AWAIT_REPROGRAMMING_STARTABLE",
+   "3": "REPROG_ACTIVE",
+   "4": "POSTPONED",
+   "5": "SUCCESSFUL",
+   "6": "FAILURE",
+   "7": "PANIC",
+   "8": "ERROR",
+   "9": "CONFIRMED_STARTED"
+  }
+ },
+ "VEPUpdate": {
+  "fields": {
+   "2": {
+    "key": "vin",
+    "type": "String"
+   },
+   "10": {
+    "key": "emit_timestamp",
+    "type": "Long"
+   },
+   "11": {
+    "key": "attributes",
+    "type": "Map<String,VehicleAttributeStatus>"
+   },
+   "14": {
+    "key": "emit_timestamp_in_ms",
+    "type": "Long"
+   },
+   "15": {
+    "key": "full_update",
+    "type": "Boolean"
+   }
+  }
+ },
+ "VEPUpdatesByVIN": {
+  "fields": {
+   "1": {
+    "key": "updates",
+    "type": "Map<String,VEPUpdate>"
+   },
+   "2": {
+    "key": "sequence_number",
+    "type": "Integer"
+   }
+  }
+ },
+ "VVRTimeProfile": {
+  "fields": {
+   "1": {
+    "key": "identifier",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "days",
+    "type": "List<TimeProfileDay>"
+   },
+   "6": {
+    "key": "application_identifier",
+    "type": "Integer"
+   },
+   "7": {
+    "key": "hour",
+    "type": "Int32Value"
+   },
+   "8": {
+    "key": "minute",
+    "type": "Int32Value"
+   },
+   "9": {
+    "key": "active",
+    "type": "BoolValue"
+   },
+   "10": {
+    "key": "is_learned_time",
+    "type": "Boolean"
+   },
+   "11": {
+    "key": "action_list",
+    "type": "List<VVRTimeProfile$ActionList>"
+   },
+   "12": {
+    "key": "schedule_type",
+    "type": "VVRTimeProfile$WeeklyProfileScheduleType"
+   }
+  }
+ },
+ "VVRTimeProfile$ActionList": {
+  "fields": {
+   "1": {
+    "key": "charging",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "precond",
+    "type": "Boolean"
+   },
+   "3": {
+    "key": "battery_precond",
+    "type": "Boolean"
+   }
+  }
+ },
+ "VVRTimeProfile$WeeklyProfileScheduleType": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "WEEKLY_PROFILE_SCHEDULE_TYPE_NON_RECURRING",
+   "1": "WEEKLY_PROFILE_SCHEDULE_TYPE_RECURRING",
+   "2": "WEEKLY_PROFILE_SCHEDULE_TYPE_NON_RECURRING_AUTO_DELETE"
+  }
+ },
+ "VehicleAttributeStatus": {
+  "fields": {
+   "1": {
+    "key": "timestamp",
+    "type": "Long"
+   },
+   "2": {
+    "key": "changed",
+    "type": "Boolean"
+   },
+   "3": {
+    "key": "status",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "int_value",
+    "type": "Long"
+   },
+   "5": {
+    "key": "bool_value",
+    "type": "Boolean"
+   },
+   "6": {
+    "key": "string_value",
+    "type": "String"
+   },
+   "7": {
+    "key": "double_value",
+    "type": "Double"
+   },
+   "8": {
+    "key": "nil_value",
+    "type": "Boolean"
+   },
+   "9": {
+    "key": "unsupported_value",
+    "type": "String"
+   },
+   "10": {
+    "key": "timestamp_in_ms",
+    "type": "Long"
+   },
+   "11": {
+    "key": "display_value",
+    "type": "String"
+   },
+   "12": {
+    "key": "combustion_consumption_unit",
+    "type": "VehicleAttributeStatus$CombustionConsumptionUnit"
+   },
+   "13": {
+    "key": "gas_consumption_unit",
+    "type": "VehicleAttributeStatus$GasConsumptionUnit"
+   },
+   "14": {
+    "key": "electricity_consumption_unit",
+    "type": "VehicleAttributeStatus$ElectricityConsumptionUnit"
+   },
+   "16": {
+    "key": "temperature_unit",
+    "type": "VehicleAttributeStatus$TemperatureUnit"
+   },
+   "17": {
+    "key": "pressure_unit",
+    "type": "VehicleAttributeStatus$PressureUnit"
+   },
+   "18": {
+    "key": "ratio_unit",
+    "type": "VehicleAttributeStatus$RatioUnit"
+   },
+   "19": {
+    "key": "clock_hour_unit",
+    "type": "VehicleAttributeStatus$ClockHourUnit"
+   },
+   "20": {
+    "key": "temperature_points_value",
+    "type": "TemperaturePointsValue"
+   },
+   "23": {
+    "key": "state_of_charge_profile_value",
+    "type": "StateOfChargeProfileValue"
+   },
+   "24": {
+    "key": "weekly_settings_head_unit_value",
+    "type": "WeeklySettingsHeadUnitValue"
+   },
+   "25": {
+    "key": "speed_unit",
+    "type": "VehicleAttributeStatus$SpeedUnit"
+   },
+   "26": {
+    "key": "distance_unit",
+    "type": "VehicleAttributeStatus$DistanceUnit"
+   },
+   "27": {
+    "key": "speed_alert_configuration_value",
+    "type": "SpeedAlertConfigurationValue"
+   },
+   "29": {
+    "key": "weekly_profile_value",
+    "type": "WeeklyProfileValue"
+   },
+   "31": {
+    "key": "charge_programs_value",
+    "type": "ChargeProgramsValue"
+   },
+   "32": {
+    "key": "charging_break_clock_timer",
+    "type": "ChargingBreakClockTimerValue"
+   },
+   "36": {
+    "key": "keyline_activation_state_value",
+    "type": "KeylineActivationStateValue"
+   },
+   "37": {
+    "key": "next_departure_time_value",
+    "type": "NextDepartureTimeValue"
+   },
+   "38": {
+    "key": "tcu_connection_state_low_channel",
+    "type": "TcuConnectionStateLowChannel"
+   },
+   "39": {
+    "key": "turn_off_engine_pre_warning",
+    "type": "TurnOffEnginePreWarning"
+   },
+   "40": {
+    "key": "child_presence_detection_warning_last_event",
+    "type": "ChildPresenceDetectionWarningLastEvent"
+   },
+   "41": {
+    "key": "child_presence_detection_warning_level",
+    "type": "ChildPresenceDetectionWarningLevel"
+   },
+   "42": {
+    "key": "performance_limitation_mode_status",
+    "type": "PerformanceLimitationModeStatus"
+   },
+   "43": {
+    "key": "battery_health",
+    "type": "BatteryHealth"
+   },
+   "44": {
+    "key": "precond_state",
+    "type": "PrecondState"
+   },
+   "45": {
+    "key": "exterior_monitoring_status",
+    "type": "ExteriorMonitoringStatus"
+   },
+   "46": {
+    "key": "interior_monitoring_status",
+    "type": "InteriorMonitoringStatus"
+   },
+   "47": {
+    "key": "remote_update_start_status",
+    "type": "RemoteUpdateStartStatus"
+   },
+   "48": {
+    "key": "soh_calibration_required",
+    "type": "SohCalibrationRequired"
+   },
+   "49": {
+    "key": "soc_calibration_request",
+    "type": "SocCalibrationRequest"
+   },
+   "50": {
+    "key": "soh_calibration_request",
+    "type": "SohCalibrationRequest"
+   },
+   "51": {
+    "key": "soh_calibration_state",
+    "type": "SohCalibrationState"
+   },
+   "52": {
+    "key": "soh_calibration_planned",
+    "type": "SohCalibrationPlanned"
+   },
+   "53": {
+    "key": "soh_favorable_conditions",
+    "type": "SohFavorableConditions"
+   },
+   "54": {
+    "key": "soh_calibration_notifications",
+    "type": "SohCalibrationNotifications"
+   },
+   "55": {
+    "key": "charging_power_restrictions",
+    "type": "ChargingPowerRestrictions"
+   },
+   "56": {
+    "key": "charging_coupler_error_details",
+    "type": "ChargingCouplerErrorDetails"
+   },
+   "57": {
+    "key": "charging_stop_error_details",
+    "type": "ChargingStopErrorDetails"
+   },
+   "58": {
+    "key": "charging_error_vehicle_no_support_400v",
+    "type": "ChargingErrorVehicleNoSupport400V"
+   },
+   "59": {
+    "key": "charging_error_impossible_change_to_400v",
+    "type": "ChargingErrorImpossibleChangeTo400V"
+   },
+   "60": {
+    "key": "charging_error_impossible_change_to_800v",
+    "type": "ChargingErrorImpossibleChangeTo800V"
+   },
+   "61": {
+    "key": "precond_operability_state",
+    "type": "PrecondOperabilityState"
+   },
+   "62": {
+    "key": "picture_recording_status",
+    "type": "PictureRecordingStatus"
+   },
+   "63": {
+    "key": "park_event_picture_selection_status",
+    "type": "ParkEventPictureSelectionStatus"
+   },
+   "64": {
+    "key": "panic_alarm_active",
+    "type": "PanicAlarmActive"
+   },
+   "65": {
+    "key": "interior_protection_selection_status",
+    "type": "InteriorProtectionSelectionStatus"
+   },
+   "66": {
+    "key": "interior_protection_activation_status",
+    "type": "InteriorProtectionActivationStatus"
+   },
+   "67": {
+    "key": "tow_protection_selection_status",
+    "type": "TowProtectionSelectionStatus"
+   },
+   "68": {
+    "key": "tow_protection_activation_status",
+    "type": "TowProtectionActivationStatus"
+   },
+   "69": {
+    "key": "vehicle_theft_alarm_inactive_reason",
+    "type": "VehicleTheftAlarmInactiveReason"
+   },
+   "70": {
+    "key": "park_collision_selection_status",
+    "type": "ParkCollisionSelectionStatus"
+   },
+   "71": {
+    "key": "park_collision_activation_status",
+    "type": "ParkCollisionActivationStatus"
+   },
+   "72": {
+    "key": "park_collision_inactive_reason",
+    "type": "ParkCollisionInactiveReason"
+   },
+   "73": {
+    "key": "park_collision_picture_transfer_status",
+    "type": "ParkCollisionPictureTransferStatus"
+   },
+   "78": {
+    "key": "emergency_power_supply",
+    "type": "EmergencyPowerSupply"
+   },
+   "79": {
+    "key": "evse_pairing_state",
+    "type": "EvsePairingState"
+   },
+   "80": {
+    "key": "charging_prediction_soc",
+    "type": "ChargingPredictionSoc"
+   },
+   "81": {
+    "key": "charging_prediction_departure_time",
+    "type": "ChargingPredictionDepartureTime"
+   },
+   "82": {
+    "key": "charging_schedule_active",
+    "type": "ChargingScheduleActive"
+   },
+   "83": {
+    "key": "dc_charging_profile",
+    "type": "DcChargingProfile"
+   },
+   "84": {
+    "key": "charge_flaps",
+    "type": "ChargeFlaps"
+   },
+   "85": {
+    "key": "charge_inlets",
+    "type": "ChargeInlets"
+   },
+   "86": {
+    "key": "charging_timer",
+    "type": "ChargingTimer"
+   },
+   "87": {
+    "key": "park_event_picture_transmission_status",
+    "type": "ParkEventPictureTransmissionStatus"
+   },
+   "88": {
+    "key": "charging_schedule_requested",
+    "type": "ChargingScheduleRequested"
+   },
+   "89": {
+    "key": "charging_flap_error_details",
+    "type": "ChargingFlapErrorDetails"
+   },
+   "90": {
+    "key": "charging_compatibility_error",
+    "type": "ChargingCompatibilityError"
+   },
+   "91": {
+    "key": "hv_battery_precond_availability",
+    "type": "HvBatteryPrecondAvailability"
+   },
+   "92": {
+    "key": "hv_battery_precond_request_state",
+    "type": "HvBatteryPrecondRequestState"
+   },
+   "93": {
+    "key": "hv_battery_precond_state",
+    "type": "HvBatteryPrecondState"
+   },
+   "94": {
+    "key": "amg_stage_mode_state",
+    "type": "AmgStageModeState"
+   },
+   "95": {
+    "key": "amg_stage_mode_error",
+    "type": "AmgStageModeError"
+   }
+  }
+ },
+ "VehicleAttributeStatus$ClockHourUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_CLOCK_HOUR_UNIT",
+   "1": "T12H",
+   "2": "T24H"
+  }
+ },
+ "VehicleAttributeStatus$CombustionConsumptionUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_COMBUSTION_CONSUMPTION_UNIT",
+   "1": "LITER_PER_100KM",
+   "2": "KM_PER_LITER",
+   "3": "MPG_UK",
+   "4": "MPG_US"
+  }
+ },
+ "VehicleAttributeStatus$DistanceUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_DISTANCE_UNIT",
+   "1": "KILOMETERS",
+   "2": "MILES"
+  }
+ },
+ "VehicleAttributeStatus$ElectricityConsumptionUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_ELECTRICITY_CONSUMPTION_UNIT",
+   "1": "KWH_PER_100KM",
+   "2": "KM_PER_KWH",
+   "3": "KWH_PER_100MI",
+   "4": "M_PER_KWH",
+   "5": "MPGE"
+  }
+ },
+ "VehicleAttributeStatus$GasConsumptionUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_GAS_CONSUMPTION_UNIT",
+   "1": "KG_PER_100KM",
+   "2": "KM_PER_KG",
+   "3": "M_PER_KG"
+  }
+ },
+ "VehicleAttributeStatus$PressureUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_PRESSURE_UNIT",
+   "1": "KPA",
+   "2": "BAR",
+   "3": "PSI"
+  }
+ },
+ "VehicleAttributeStatus$RatioUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_RATIO_UNIT",
+   "1": "PERCENT"
+  }
+ },
+ "VehicleAttributeStatus$SpeedUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_SPEED_UNIT",
+   "1": "KM_PER_HOUR",
+   "2": "M_PER_HOUR"
+  }
+ },
+ "VehicleAttributeStatus$TemperatureUnit": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNSPECIFIED_TEMPERATURE_UNIT",
+   "1": "CELSIUS",
+   "2": "FAHRENHEIT"
+  }
+ },
+ "VehicleDataConnectionStateEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "VehicleDataConnectionStateEnumAttribute$VehicleDataConnectionState"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "VehicleDataConnectionStateEnumAttribute$VehicleDataConnectionState": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "DISCONNECTED",
+   "1": "CONNECTED"
+  }
+ },
+ "VehicleHealthStatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "VehicleHealthStatusEnumAttribute$VehicleHealthStatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "VehicleHealthStatusEnumAttribute$VehicleHealthStatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "GREEN",
+   "1": "YELLOW",
+   "2": "RED"
+  }
+ },
+ "VehiclePositionErrorCodeEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "VehiclePositionErrorCodeEnumAttribute$VehiclePositionErrorCode"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "VehiclePositionErrorCodeEnumAttribute$VehiclePositionErrorCode": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "UNKNOWN",
+   "1": "SERVICE_INACTIVE",
+   "2": "TRACKING_INACTIVE",
+   "3": "PARKED",
+   "4": "IGNITION_ON",
+   "5": "OK"
+  }
+ },
+ "VehicleStatusUpdate": {
+  "fields": {
+   "1": {
+    "key": "fin_or_vin",
+    "type": "String"
+   },
+   "2": {
+    "key": "full_update",
+    "type": "Boolean"
+   },
+   "3": {
+    "key": "amg_stage_mode_error",
+    "type": "AmgStageModeErrorObjectAttribute"
+   },
+   "4": {
+    "key": "amg_stage_mode_state",
+    "type": "AmgStageModeStateEnumAttribute"
+   },
+   "5": {
+    "key": "assyst_oil_quantity",
+    "type": "AssystOilQuantityEnumAttribute"
+   },
+   "6": {
+    "key": "assyst_oil_warning",
+    "type": "AssystOilWarningEnumAttribute"
+   },
+   "7": {
+    "key": "auxheat_active",
+    "type": "BoolAttribute"
+   },
+   "8": {
+    "key": "auxheatruntime",
+    "type": "Int64Attribute"
+   },
+   "9": {
+    "key": "auxheatstatus",
+    "type": "AuxheatstatusEnumAttribute"
+   },
+   "10": {
+    "key": "auxheattime1",
+    "type": "Int64ClockHourAttribute"
+   },
+   "11": {
+    "key": "auxheattime2",
+    "type": "Int64ClockHourAttribute"
+   },
+   "12": {
+    "key": "auxheattime3",
+    "type": "Int64ClockHourAttribute"
+   },
+   "13": {
+    "key": "auxheattimeselection",
+    "type": "AuxheattimeselectionEnumAttribute"
+   },
+   "14": {
+    "key": "auxheatwarnings",
+    "type": "AuxheatwarningsArrayAttribute"
+   },
+   "15": {
+    "key": "average_speed_reset",
+    "type": "DoubleSpeedAttribute"
+   },
+   "16": {
+    "key": "average_speed_start",
+    "type": "DoubleSpeedAttribute"
+   },
+   "17": {
+    "key": "battery_health",
+    "type": "BatteryHealthEnumAttribute"
+   },
+   "18": {
+    "key": "bidirectional_charging_active",
+    "type": "BoolAttribute"
+   },
+   "19": {
+    "key": "charge_coupler_a_c_lock_status",
+    "type": "ChargeCouplerLockStatusEnumAttribute"
+   },
+   "20": {
+    "key": "charge_coupler_a_c_status",
+    "type": "ChargeCouplerStatusEnumAttribute"
+   },
+   "21": {
+    "key": "charge_coupler_d_c_lock_status",
+    "type": "ChargeCouplerLockStatusEnumAttribute"
+   },
+   "22": {
+    "key": "charge_coupler_d_c_status",
+    "type": "ChargeCouplerStatusEnumAttribute"
+   },
+   "23": {
+    "key": "charge_flap_a_c_status",
+    "type": "ChargeFlapStatusEnumAttribute"
+   },
+   "24": {
+    "key": "charge_flap_d_c_status",
+    "type": "ChargeFlapStatusEnumAttribute"
+   },
+   "25": {
+    "key": "charge_flaps",
+    "type": "ChargeFlapsArrayAttribute"
+   },
+   "26": {
+    "key": "charge_inlets",
+    "type": "ChargeInletsArrayAttribute"
+   },
+   "27": {
+    "key": "charge_programs",
+    "type": "ChargeProgramsArrayAttribute"
+   },
+   "28": {
+    "key": "charging_break_clock_timer",
+    "type": "ChargingBreakClockTimerObjectAttribute"
+   },
+   "29": {
+    "key": "charging_compatibility_error",
+    "type": "ChargingCompatibilityErrorEnumAttribute"
+   },
+   "30": {
+    "key": "charging_coupler_error_details",
+    "type": "ChargingCouplerErrorDetailsEnumAttribute"
+   },
+   "31": {
+    "key": "charging_error_details",
+    "type": "ChargingErrorDetailsEnumAttribute"
+   },
+   "32": {
+    "key": "charging_error_impossible_change_to400_v",
+    "type": "ChargingErrorImpossibleChangeTo400VEnumAttribute"
+   },
+   "33": {
+    "key": "charging_error_impossible_change_to800_v",
+    "type": "ChargingErrorImpossibleChangeTo800VEnumAttribute"
+   },
+   "34": {
+    "key": "charging_error_vehicle_no_support400_v",
+    "type": "ChargingErrorVehicleNoSupport400VEnumAttribute"
+   },
+   "35": {
+    "key": "charging_flap_error_details",
+    "type": "ChargingFlapErrorDetailsEnumAttribute"
+   },
+   "36": {
+    "key": "charging_mode",
+    "type": "ChargingModeEnumAttribute"
+   },
+   "37": {
+    "key": "charging_power",
+    "type": "DoubleAttribute"
+   },
+   "38": {
+    "key": "charging_power_eco_limit",
+    "type": "Int64Attribute"
+   },
+   "39": {
+    "key": "charging_power_restriction",
+    "type": "ChargingPowerRestrictionArrayAttribute"
+   },
+   "40": {
+    "key": "charging_prediction_departure_time",
+    "type": "ChargingPredictionDepartureTimeObjectAttribute"
+   },
+   "41": {
+    "key": "charging_prediction_full_soc",
+    "type": "ChargingPredictionSocObjectAttribute"
+   },
+   "42": {
+    "key": "charging_prediction_max_soc",
+    "type": "ChargingPredictionSocObjectAttribute"
+   },
+   "43": {
+    "key": "charging_prediction_min_soc",
+    "type": "ChargingPredictionSocObjectAttribute"
+   },
+   "44": {
+    "key": "charging_prediction_target_soc",
+    "type": "ChargingPredictionSocObjectAttribute"
+   },
+   "45": {
+    "key": "charging_schedule_active",
+    "type": "ChargingScheduleActiveObjectAttribute"
+   },
+   "46": {
+    "key": "charging_schedule_requested",
+    "type": "ChargingScheduleRequestedObjectAttribute"
+   },
+   "47": {
+    "key": "charging_stop_error_details",
+    "type": "ChargingStopErrorDetailsEnumAttribute"
+   },
+   "48": {
+    "key": "charging_timer",
+    "type": "ChargingTimerArrayAttribute"
+   },
+   "49": {
+    "key": "chargingactive",
+    "type": "BoolAttribute"
+   },
+   "50": {
+    "key": "chargingstatus",
+    "type": "ChargingstatusEnumAttribute"
+   },
+   "51": {
+    "key": "child_presence_detection_warning_counter",
+    "type": "Int64Attribute"
+   },
+   "52": {
+    "key": "child_presence_detection_warning_last_event",
+    "type": "ChildPresenceDetectionWarningLastEventEnumAttribute"
+   },
+   "53": {
+    "key": "child_presence_detection_warning_level",
+    "type": "ChildPresenceDetectionWarningLevelEnumAttribute"
+   },
+   "54": {
+    "key": "dc_charging_profile",
+    "type": "DcChargingProfileEnumAttribute"
+   },
+   "55": {
+    "key": "decklidstatus",
+    "type": "DoorstatusEnumAttribute"
+   },
+   "56": {
+    "key": "departure_time_mode",
+    "type": "DepartureTimeModeEnumAttribute"
+   },
+   "57": {
+    "key": "departure_time_weekday",
+    "type": "WeekdayEnumAttribute"
+   },
+   "58": {
+    "key": "departuretime",
+    "type": "Int64ClockHourAttribute"
+   },
+   "59": {
+    "key": "departuretimesoc",
+    "type": "Int64RatioAttribute"
+   },
+   "60": {
+    "key": "distance_electrical_reset",
+    "type": "DoubleDistanceAttribute"
+   },
+   "61": {
+    "key": "distance_electrical_start",
+    "type": "DoubleDistanceAttribute"
+   },
+   "62": {
+    "key": "distance_gas_reset",
+    "type": "DoubleDistanceAttribute"
+   },
+   "63": {
+    "key": "distance_gas_start",
+    "type": "DoubleDistanceAttribute"
+   },
+   "64": {
+    "key": "distance_reset",
+    "type": "DoubleDistanceAttribute"
+   },
+   "65": {
+    "key": "distance_start",
+    "type": "DoubleDistanceAttribute"
+   },
+   "66": {
+    "key": "distance_z_e_reset",
+    "type": "DoubleDistanceAttribute"
+   },
+   "67": {
+    "key": "distance_z_e_start",
+    "type": "DoubleDistanceAttribute"
+   },
+   "68": {
+    "key": "doorlockstatusdecklid",
+    "type": "DoorlockstatusEnumAttribute"
+   },
+   "69": {
+    "key": "doorlockstatusfrontleft",
+    "type": "DoorlockstatusEnumAttribute"
+   },
+   "70": {
+    "key": "doorlockstatusfrontright",
+    "type": "DoorlockstatusEnumAttribute"
+   },
+   "71": {
+    "key": "doorlockstatusgas",
+    "type": "DoorlockstatusEnumAttribute"
+   },
+   "72": {
+    "key": "doorlockstatusrearleft",
+    "type": "DoorlockstatusEnumAttribute"
+   },
+   "73": {
+    "key": "doorlockstatusrearright",
+    "type": "DoorlockstatusEnumAttribute"
+   },
+   "74": {
+    "key": "doorlockstatusvehicle",
+    "type": "DoorlockstatusvehicleEnumAttribute"
+   },
+   "75": {
+    "key": "doorstatusfrontleft",
+    "type": "DoorstatusEnumAttribute"
+   },
+   "76": {
+    "key": "doorstatusfrontright",
+    "type": "DoorstatusEnumAttribute"
+   },
+   "77": {
+    "key": "doorstatusgas",
+    "type": "DoorstatusgasEnumAttribute"
+   },
+   "78": {
+    "key": "doorstatusrearleft",
+    "type": "DoorstatusEnumAttribute"
+   },
+   "79": {
+    "key": "doorstatusrearright",
+    "type": "DoorstatusEnumAttribute"
+   },
+   "80": {
+    "key": "driven_time_reset",
+    "type": "Int64Attribute"
+   },
+   "81": {
+    "key": "driven_time_start",
+    "type": "Int64Attribute"
+   },
+   "82": {
+    "key": "driven_time_z_e_reset",
+    "type": "Int64Attribute"
+   },
+   "83": {
+    "key": "driven_time_z_e_start",
+    "type": "Int64Attribute"
+   },
+   "84": {
+    "key": "ecoscoreaccel",
+    "type": "Int64RatioAttribute"
+   },
+   "85": {
+    "key": "ecoscorebonusrange",
+    "type": "DoubleDistanceAttribute"
+   },
+   "86": {
+    "key": "ecoscoreconst",
+    "type": "Int64RatioAttribute"
+   },
+   "87": {
+    "key": "ecoscorefreewhl",
+    "type": "Int64RatioAttribute"
+   },
+   "88": {
+    "key": "ecoscoretotal",
+    "type": "Int64RatioAttribute"
+   },
+   "89": {
+    "key": "electric_ratio_reset",
+    "type": "DoubleRatioAttribute"
+   },
+   "90": {
+    "key": "electric_ratio_start",
+    "type": "DoubleRatioAttribute"
+   },
+   "91": {
+    "key": "electrical_range_skip_indication",
+    "type": "RangeSkipIndicationEnumAttribute"
+   },
+   "92": {
+    "key": "electricconsumptionreset",
+    "type": "DoubleElectricityConsumptionAttribute"
+   },
+   "93": {
+    "key": "electricconsumptionstart",
+    "type": "DoubleElectricityConsumptionAttribute"
+   },
+   "94": {
+    "key": "emergency_power_supply",
+    "type": "EmergencyPowerSupplyEnumAttribute"
+   },
+   "95": {
+    "key": "endof_charge_time_weekday",
+    "type": "WeekdayEnumAttribute"
+   },
+   "96": {
+    "key": "endofchargetime",
+    "type": "Int64ClockHourAttribute"
+   },
+   "97": {
+    "key": "engine_hood_status",
+    "type": "EngineHoodStatusEnumAttribute"
+   },
+   "98": {
+    "key": "engine_state",
+    "type": "EngineStateEnumAttribute"
+   },
+   "99": {
+    "key": "ev_range_assist_drive_on_s_o_c",
+    "type": "Int64RatioAttribute"
+   },
+   "100": {
+    "key": "ev_range_assist_drive_on_time",
+    "type": "Int64Attribute"
+   },
+   "101": {
+    "key": "evse_pairing_state",
+    "type": "EvsePairingStateEnumAttribute"
+   },
+   "102": {
+    "key": "exterior_monitoring_last_event",
+    "type": "TimestampAttribute"
+   },
+   "103": {
+    "key": "exterior_monitoring_status",
+    "type": "ExteriorMonitoringStatusEnumAttribute"
+   },
+   "104": {
+    "key": "filter_particle_loading",
+    "type": "FilterParticleLoadingEnumAttribute"
+   },
+   "105": {
+    "key": "flip_window_status",
+    "type": "FlipWindowStatusEnumAttribute"
+   },
+   "106": {
+    "key": "gained_range_since_start_of_charging",
+    "type": "Int64DistanceAttribute"
+   },
+   "107": {
+    "key": "gas_tank_level",
+    "type": "DoubleAttribute"
+   },
+   "108": {
+    "key": "gas_tank_level_percent",
+    "type": "DoubleRatioAttribute"
+   },
+   "109": {
+    "key": "gas_tank_range",
+    "type": "DoubleDistanceAttribute"
+   },
+   "110": {
+    "key": "gasconsumptionreset",
+    "type": "DoubleGasConsumptionAttribute"
+   },
+   "111": {
+    "key": "gasconsumptionstart",
+    "type": "DoubleGasConsumptionAttribute"
+   },
+   "112": {
+    "key": "hv_battery_precond_availability",
+    "type": "HvBatteryPrecondAvailabilityEnumAttribute"
+   },
+   "113": {
+    "key": "hv_battery_precond_duration",
+    "type": "Int64Attribute"
+   },
+   "114": {
+    "key": "hv_battery_precond_request_state",
+    "type": "HvBatteryPrecondRequestStateObjectAttribute"
+   },
+   "115": {
+    "key": "hv_battery_precond_state",
+    "type": "HvBatteryPrecondStateObjectAttribute"
+   },
+   "116": {
+    "key": "hv_battery_state_of_health",
+    "type": "Int64Attribute"
+   },
+   "117": {
+    "key": "hv_battery_state_of_health_distance_update",
+    "type": "Int64Attribute"
+   },
+   "118": {
+    "key": "hv_battery_state_of_health_reserve_capacity",
+    "type": "DoubleAttribute"
+   },
+   "119": {
+    "key": "hv_battery_thermal_propagation_event",
+    "type": "HvBatteryThermalPropagationEventEnumAttribute"
+   },
+   "120": {
+    "key": "hybrid_warnings",
+    "type": "HybridWarningsEnumAttribute"
+   },
+   "121": {
+    "key": "ignitionstate",
+    "type": "IgnitionstateEnumAttribute"
+   },
+   "122": {
+    "key": "interior_monitoring_last_event",
+    "type": "TimestampAttribute"
+   },
+   "123": {
+    "key": "interior_monitoring_status",
+    "type": "InteriorMonitoringStatusEnumAttribute"
+   },
+   "124": {
+    "key": "interior_protection_activation_status",
+    "type": "ProtectionActivationStatusEnumAttribute"
+   },
+   "125": {
+    "key": "interior_protection_selection_status",
+    "type": "InteriorProtectionSelectionStatusEnumAttribute"
+   },
+   "126": {
+    "key": "interior_protection_sensor_status",
+    "type": "ProtectionSensorStatusEnumAttribute"
+   },
+   "127": {
+    "key": "key_activation_state",
+    "type": "KeyActivationStateEnumAttribute"
+   },
+   "128": {
+    "key": "keyline_activation_state",
+    "type": "KeylineActivationStateObjectAttribute"
+   },
+   "129": {
+    "key": "language_h_u",
+    "type": "LanguageHUEnumAttribute"
+   },
+   "130": {
+    "key": "last_park_event",
+    "type": "TimestampClockHourAttribute"
+   },
+   "131": {
+    "key": "last_park_event_id",
+    "type": "Int64Attribute"
+   },
+   "132": {
+    "key": "last_park_event_not_confirmed",
+    "type": "BoolAttribute"
+   },
+   "133": {
+    "key": "last_theft_warning",
+    "type": "TimestampAttribute"
+   },
+   "134": {
+    "key": "last_theft_warning_reason",
+    "type": "LastTheftWarningReasonEnumAttribute"
+   },
+   "135": {
+    "key": "liquid_range_skip_indication",
+    "type": "RangeSkipIndicationEnumAttribute"
+   },
+   "136": {
+    "key": "liquidconsumptionreset",
+    "type": "DoubleCombustionConsumptionAttribute"
+   },
+   "137": {
+    "key": "liquidconsumptionstart",
+    "type": "DoubleCombustionConsumptionAttribute"
+   },
+   "138": {
+    "key": "max_soc",
+    "type": "Int64RatioAttribute"
+   },
+   "139": {
+    "key": "max_soc_lower_limit",
+    "type": "Int64RatioAttribute"
+   },
+   "140": {
+    "key": "max_soc_upper_limit",
+    "type": "Int64RatioAttribute"
+   },
+   "141": {
+    "key": "maxrange",
+    "type": "Int64DistanceAttribute"
+   },
+   "142": {
+    "key": "min_soc",
+    "type": "Int64RatioAttribute"
+   },
+   "143": {
+    "key": "min_soc_lower_limit",
+    "type": "Int64RatioAttribute"
+   },
+   "144": {
+    "key": "min_soc_upper_limit",
+    "type": "Int64RatioAttribute"
+   },
+   "145": {
+    "key": "next_departure_time",
+    "type": "NextDepartureTimeObjectAttribute"
+   },
+   "146": {
+    "key": "next_departure_time_weekday",
+    "type": "WeekdayEnumAttribute"
+   },
+   "147": {
+    "key": "odo",
+    "type": "Int64DistanceAttribute"
+   },
+   "148": {
+    "key": "oil_level",
+    "type": "Int64RatioAttribute"
+   },
+   "149": {
+    "key": "oil_warning_level",
+    "type": "OilWarningLevelEnumAttribute"
+   },
+   "150": {
+    "key": "panic_alarm_active",
+    "type": "BoolAttribute"
+   },
+   "151": {
+    "key": "park_collision_activation_status",
+    "type": "ParkCollisionActivationStatusEnumAttribute"
+   },
+   "152": {
+    "key": "park_collision_inactive_reason",
+    "type": "ParkCollisionInactiveReasonEnumAttribute"
+   },
+   "153": {
+    "key": "park_collision_picture_transfer_status",
+    "type": "ParkCollisionPictureTransferStatusEnumAttribute"
+   },
+   "154": {
+    "key": "park_collision_selection_status",
+    "type": "ParkCollisionSelectionStatusEnumAttribute"
+   },
+   "155": {
+    "key": "park_event_level",
+    "type": "ParkEventLevelEnumAttribute"
+   },
+   "156": {
+    "key": "park_event_picture_selection_status",
+    "type": "ParkEventPictureSelectionStatusEnumAttribute"
+   },
+   "157": {
+    "key": "park_event_picture_transmission_status",
+    "type": "ParkEventPictureTransmissionStatusEnumAttribute"
+   },
+   "158": {
+    "key": "park_event_sensor_status",
+    "type": "ParkEventSensorStatusEnumAttribute"
+   },
+   "159": {
+    "key": "park_event_type",
+    "type": "ParkEventTypeEnumAttribute"
+   },
+   "160": {
+    "key": "parkbrakestatus",
+    "type": "ParkbrakestatusEnumAttribute"
+   },
+   "161": {
+    "key": "performance_limitation_mode_status",
+    "type": "PerformanceLimitationModeStatusEnumAttribute"
+   },
+   "162": {
+    "key": "picture_recording_status",
+    "type": "PictureRecordingStatusEnumAttribute"
+   },
+   "163": {
+    "key": "picture_transfer_selection_status",
+    "type": "PictureTransferSelectionStatusEnumAttribute"
+   },
+   "164": {
+    "key": "position_heading",
+    "type": "DoubleAttribute"
+   },
+   "165": {
+    "key": "position_lat",
+    "type": "DoubleAttribute"
+   },
+   "166": {
+    "key": "position_long",
+    "type": "DoubleAttribute"
+   },
+   "167": {
+    "key": "precond_active",
+    "type": "BoolAttribute"
+   },
+   "168": {
+    "key": "precond_at_departure_disable",
+    "type": "BoolAttribute"
+   },
+   "169": {
+    "key": "precond_duration",
+    "type": "Int64Attribute"
+   },
+   "170": {
+    "key": "precond_error",
+    "type": "PrecondErrorEnumAttribute"
+   },
+   "171": {
+    "key": "precond_now",
+    "type": "PrecondNowEnumAttribute"
+   },
+   "172": {
+    "key": "precond_now_error",
+    "type": "PrecondErrorEnumAttribute"
+   },
+   "173": {
+    "key": "precond_operability_state",
+    "type": "PrecondOperabilityStateObjectAttribute"
+   },
+   "174": {
+    "key": "precond_operating_mode",
+    "type": "PrecondOperatingModeEnumAttribute"
+   },
+   "175": {
+    "key": "precond_seat_front_left",
+    "type": "PrecondSeatEnumAttribute"
+   },
+   "176": {
+    "key": "precond_seat_front_right",
+    "type": "PrecondSeatEnumAttribute"
+   },
+   "177": {
+    "key": "precond_seat_rear_left",
+    "type": "PrecondSeatEnumAttribute"
+   },
+   "178": {
+    "key": "precond_seat_rear_right",
+    "type": "PrecondSeatEnumAttribute"
+   },
+   "179": {
+    "key": "precond_state",
+    "type": "PrecondStateObjectAttribute"
+   },
+   "180": {
+    "key": "precondatdeparture",
+    "type": "PrecondatdepartureEnumAttribute"
+   },
+   "181": {
+    "key": "range_ad_blue",
+    "type": "Int64DistanceAttribute"
+   },
+   "182": {
+    "key": "range_electric_wltp",
+    "type": "Int64DistanceAttribute"
+   },
+   "183": {
+    "key": "rangeelectric",
+    "type": "Int64DistanceAttribute"
+   },
+   "184": {
+    "key": "rangeliquid",
+    "type": "Int64DistanceAttribute"
+   },
+   "185": {
+    "key": "remote_start_active",
+    "type": "BoolAttribute"
+   },
+   "186": {
+    "key": "remote_start_endtime",
+    "type": "Int64Attribute"
+   },
+   "187": {
+    "key": "remote_start_temperature",
+    "type": "DoubleTemperatureAttribute"
+   },
+   "188": {
+    "key": "remote_update_start_status",
+    "type": "RemoteUpdateStartStatusObjectAttribute"
+   },
+   "189": {
+    "key": "rooftopstatus",
+    "type": "RooftopstatusEnumAttribute"
+   },
+   "190": {
+    "key": "selected_charge_program",
+    "type": "SelectedChargeProgramEnumAttribute"
+   },
+   "191": {
+    "key": "serviceintervaldays",
+    "type": "Int64Attribute"
+   },
+   "192": {
+    "key": "serviceintervaldistance",
+    "type": "Int64DistanceAttribute"
+   },
+   "193": {
+    "key": "smart_charging",
+    "type": "SmartChargingEnumAttribute"
+   },
+   "194": {
+    "key": "smart_charging_at_departure",
+    "type": "SmartChargingAtDepartureEnumAttribute"
+   },
+   "195": {
+    "key": "smart_charging_at_departure2",
+    "type": "SmartChargingAtDepartureEnumAttribute"
+   },
+   "196": {
+    "key": "soc",
+    "type": "Int64RatioAttribute"
+   },
+   "197": {
+    "key": "soc_calibration_request",
+    "type": "CalibrationRequestEnumAttribute"
+   },
+   "198": {
+    "key": "socprofile",
+    "type": "SocprofileArrayAttribute"
+   },
+   "199": {
+    "key": "soh_calibration_notifications",
+    "type": "SohCalibrationNotificationsEnumAttribute"
+   },
+   "200": {
+    "key": "soh_calibration_planned",
+    "type": "SohCalibrationPlannedEnumAttribute"
+   },
+   "201": {
+    "key": "soh_calibration_request",
+    "type": "CalibrationRequestEnumAttribute"
+   },
+   "202": {
+    "key": "soh_calibration_required",
+    "type": "SohCalibrationRequiredEnumAttribute"
+   },
+   "203": {
+    "key": "soh_calibration_state",
+    "type": "SohCalibrationStateEnumAttribute"
+   },
+   "204": {
+    "key": "soh_charge_time_extension",
+    "type": "Int64Attribute"
+   },
+   "205": {
+    "key": "soh_favorable_conditions",
+    "type": "SohFavorableConditionsEnumAttribute"
+   },
+   "206": {
+    "key": "speed_alert_conf",
+    "type": "SpeedAlertConfArrayAttribute"
+   },
+   "207": {
+    "key": "speed_unit_from_i_c",
+    "type": "SpeedUnitFromICEnumAttribute"
+   },
+   "208": {
+    "key": "sunroof_event",
+    "type": "SunroofEventEnumAttribute"
+   },
+   "209": {
+    "key": "sunroof_event_active",
+    "type": "BoolAttribute"
+   },
+   "210": {
+    "key": "sunroof_status_front_blind",
+    "type": "SunroofStatusBlindEnumAttribute"
+   },
+   "211": {
+    "key": "sunroof_status_rear_blind",
+    "type": "SunroofStatusBlindEnumAttribute"
+   },
+   "212": {
+    "key": "sunroofstatus",
+    "type": "SunroofstatusEnumAttribute"
+   },
+   "213": {
+    "key": "tank_level_ad_blue",
+    "type": "Int64RatioAttribute"
+   },
+   "214": {
+    "key": "tanklevelpercent",
+    "type": "Int64RatioAttribute"
+   },
+   "215": {
+    "key": "target_soc",
+    "type": "Int64RatioAttribute"
+   },
+   "216": {
+    "key": "tcu_connection_state_low_channel",
+    "type": "TcuConnectionStateLowChannelEnumAttribute"
+   },
+   "217": {
+    "key": "tcu_thermo_shut_down",
+    "type": "TcuThermoShutDownEnumAttribute"
+   },
+   "218": {
+    "key": "teenage_driving_mode",
+    "type": "DrivingModeEnumAttribute"
+   },
+   "219": {
+    "key": "temperature_points",
+    "type": "TemperaturePointsArrayAttribute"
+   },
+   "220": {
+    "key": "temperature_unit_h_u",
+    "type": "TemperatureUnitHUEnumAttribute"
+   },
+   "221": {
+    "key": "theft_alarm_active",
+    "type": "BoolAttribute"
+   },
+   "222": {
+    "key": "theft_system_armed",
+    "type": "BoolAttribute"
+   },
+   "223": {
+    "key": "time_format_h_u",
+    "type": "TimeFormatHUEnumAttribute"
+   },
+   "224": {
+    "key": "tire_marker_front_left",
+    "type": "TireMarkerEnumAttribute"
+   },
+   "225": {
+    "key": "tire_marker_front_right",
+    "type": "TireMarkerEnumAttribute"
+   },
+   "226": {
+    "key": "tire_marker_inner_rear_left",
+    "type": "TireMarkerEnumAttribute"
+   },
+   "227": {
+    "key": "tire_marker_inner_rear_right",
+    "type": "TireMarkerEnumAttribute"
+   },
+   "228": {
+    "key": "tire_marker_rear_left",
+    "type": "TireMarkerEnumAttribute"
+   },
+   "229": {
+    "key": "tire_marker_rear_right",
+    "type": "TireMarkerEnumAttribute"
+   },
+   "230": {
+    "key": "tire_pressure_inner_rear_left",
+    "type": "DoublePressureAttribute"
+   },
+   "231": {
+    "key": "tire_pressure_inner_rear_right",
+    "type": "DoublePressureAttribute"
+   },
+   "232": {
+    "key": "tire_sensor_available",
+    "type": "TireSensorAvailableEnumAttribute"
+   },
+   "233": {
+    "key": "tire_warning_level_prw",
+    "type": "TireWarningLevelPrwEnumAttribute"
+   },
+   "234": {
+    "key": "tirepressure_front_left",
+    "type": "DoublePressureAttribute"
+   },
+   "235": {
+    "key": "tirepressure_front_right",
+    "type": "DoublePressureAttribute"
+   },
+   "236": {
+    "key": "tirepressure_rear_left",
+    "type": "DoublePressureAttribute"
+   },
+   "237": {
+    "key": "tirepressure_rear_right",
+    "type": "DoublePressureAttribute"
+   },
+   "238": {
+    "key": "tirewarninglamp",
+    "type": "TirewarninglampEnumAttribute"
+   },
+   "239": {
+    "key": "tirewarningsprw",
+    "type": "TirewarningsprwEnumAttribute"
+   },
+   "240": {
+    "key": "tirewarningsrdk",
+    "type": "TirewarningsrdkEnumAttribute"
+   },
+   "241": {
+    "key": "tow_protection_activation_status",
+    "type": "ProtectionActivationStatusEnumAttribute"
+   },
+   "242": {
+    "key": "tow_protection_selection_status",
+    "type": "TowProtectionSelectionStatusEnumAttribute"
+   },
+   "243": {
+    "key": "tow_protection_sensor_status",
+    "type": "ProtectionSensorStatusEnumAttribute"
+   },
+   "244": {
+    "key": "tracking_state_h_u",
+    "type": "TrackingStateHuEnumAttribute"
+   },
+   "245": {
+    "key": "turn_off_engine_pre_warning",
+    "type": "TurnOffEnginePreWarningEnumAttribute"
+   },
+   "246": {
+    "key": "turn_off_engine_pre_warning_time",
+    "type": "Int64Attribute"
+   },
+   "247": {
+    "key": "valet_driving_mode",
+    "type": "DrivingModeEnumAttribute"
+   },
+   "248": {
+    "key": "vehicle_data_connection_state",
+    "type": "VehicleDataConnectionStateEnumAttribute"
+   },
+   "249": {
+    "key": "vehicle_health_status",
+    "type": "VehicleHealthStatusEnumAttribute"
+   },
+   "250": {
+    "key": "vehicle_theft_alarm_inactive_reason",
+    "type": "VehicleTheftAlarmInactiveReasonEnumAttribute"
+   },
+   "251": {
+    "key": "vtime",
+    "type": "Int64Attribute"
+   },
+   "252": {
+    "key": "warningbrakefluid",
+    "type": "BoolAttribute"
+   },
+   "253": {
+    "key": "warningbrakeliningwear",
+    "type": "BoolAttribute"
+   },
+   "254": {
+    "key": "warningcoolantlevellow",
+    "type": "BoolAttribute"
+   },
+   "255": {
+    "key": "warningenginelight",
+    "type": "BoolAttribute"
+   },
+   "256": {
+    "key": "warningwashwater",
+    "type": "WarningwashwaterEnumAttribute"
+   },
+   "257": {
+    "key": "weekly_profile",
+    "type": "WeeklyProfileObjectAttribute"
+   },
+   "258": {
+    "key": "weekly_set_h_u",
+    "type": "WeeklySetHUArrayAttribute"
+   },
+   "259": {
+    "key": "window_status_rear_blind",
+    "type": "WindowStatusBlindEnumAttribute"
+   },
+   "260": {
+    "key": "window_status_rear_left_blind",
+    "type": "WindowStatusBlindEnumAttribute"
+   },
+   "261": {
+    "key": "window_status_rear_right_blind",
+    "type": "WindowStatusBlindEnumAttribute"
+   },
+   "262": {
+    "key": "windowstatusfrontleft",
+    "type": "WindowstatusEnumAttribute"
+   },
+   "263": {
+    "key": "windowstatusfrontright",
+    "type": "WindowstatusEnumAttribute"
+   },
+   "264": {
+    "key": "windowstatusrearleft",
+    "type": "WindowstatusEnumAttribute"
+   },
+   "265": {
+    "key": "windowstatusrearright",
+    "type": "WindowstatusEnumAttribute"
+   },
+   "266": {
+    "key": "door_status_overall",
+    "type": "DoorStatusOverallEnumAttribute"
+   },
+   "267": {
+    "key": "overall_range",
+    "type": "DoubleDistanceAttribute"
+   },
+   "268": {
+    "key": "proximity_calculation_for_vehicle_position_required",
+    "type": "BoolAttribute"
+   },
+   "269": {
+    "key": "starter_battery_state",
+    "type": "StarterBatteryStateEnumAttribute"
+   },
+   "270": {
+    "key": "tire_press_meas_timestamp",
+    "type": "Int64Attribute"
+   },
+   "271": {
+    "key": "vehicle_position_error_code",
+    "type": "VehiclePositionErrorCodeEnumAttribute"
+   },
+   "272": {
+    "key": "window_status_overall",
+    "type": "WindowStatusOverallEnumAttribute"
+   },
+   "273": {
+    "key": "pet_mode",
+    "type": "PetModeObjectAttribute"
+   },
+   "274": {
+    "key": "seatballet_position_state",
+    "type": "SeatballetPositionStateEnumAttribute"
+   },
+   "275": {
+    "key": "child_presence_detection_occupancy_status",
+    "type": "ChildPresenceDetectionOccupancyStatusEnumAttribute"
+   }
+  }
+ },
+ "VehicleStatusUpdates": {
+  "fields": {
+   "1": {
+    "key": "sequence_number",
+    "type": "Long"
+   },
+   "2": {
+    "key": "vehicle_status_updates",
+    "type": "Map<String,VehicleStatusUpdate>"
+   }
+  }
+ },
+ "VehicleTheftAlarmInactiveReason": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "VEHICLE_THEFT_ALARM_INACTIVE_REASON_NO_ERROR",
+   "1": "VEHICLE_THEFT_ALARM_INACTIVE_REASON_SIREN_COM",
+   "2": "VEHICLE_THEFT_ALARM_INACTIVE_REASON_SIREN_BAT",
+   "3": "VEHICLE_THEFT_ALARM_INACTIVE_REASON_SENSOR"
+  }
+ },
+ "VehicleTheftAlarmInactiveReasonEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "VehicleTheftAlarmInactiveReasonEnumAttribute$VehicleTheftAlarmInactiveReason"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "VehicleTheftAlarmInactiveReasonEnumAttribute$VehicleTheftAlarmInactiveReason": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "NO_ERROR",
+   "1": "SIREN_COM",
+   "2": "SIREN_BAT",
+   "3": "SENSOR"
+  }
+ },
+ "WarningwashwaterEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "WarningwashwaterEnumAttribute$Warningwashwater"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WarningwashwaterEnumAttribute$Warningwashwater": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INACTIVE",
+   "1": "TRIGGERED"
+  }
+ },
+ "WeekdayEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "WeekdayEnumAttribute$Weekday"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WeekdayEnumAttribute$Weekday": {
+  "values": {
+   "-1": "NOT_SET",
+   "0": "MONDAY",
+   "1": "TUESDAY",
+   "2": "WEDNESDAY",
+   "3": "THURSDAY",
+   "4": "FRIDAY",
+   "5": "SATURDAY",
+   "6": "SUNDAY"
+  }
+ },
+ "WeeklyProfileObjectAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "WeeklyProfileObjectAttribute$WeeklyProfile"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WeeklyProfileObjectAttribute$WeeklyProfile": {
+  "fields": {
+   "1": {
+    "key": "single_time_profile_entries_activatable",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "max_number_of_weekly_time_profile_slots",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "max_number_of_time_profiles",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "max_number_of_time_profiles_user",
+    "type": "Integer"
+   },
+   "5": {
+    "key": "current_number_of_time_profile_slots",
+    "type": "Integer"
+   },
+   "6": {
+    "key": "current_number_of_time_profiles",
+    "type": "Integer"
+   },
+   "7": {
+    "key": "time_profiles",
+    "type": "List<WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile>"
+   }
+  }
+ },
+ "WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile": {
+  "fields": {
+   "1": {
+    "key": "id",
+    "type": "Integer"
+   },
+   "2": {
+    "key": "hour",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "minute",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "days",
+    "type": "List<WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile$Weekday>"
+   },
+   "5": {
+    "key": "active",
+    "type": "Boolean"
+   },
+   "6": {
+    "key": "application_identifier",
+    "type": "Integer"
+   },
+   "7": {
+    "key": "action_list",
+    "type": "List<WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile$ActionListEntry>"
+   },
+   "8": {
+    "key": "schedule_type",
+    "type": "WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile$ScheduleType"
+   },
+   "9": {
+    "key": "is_learned_time",
+    "type": "Boolean"
+   }
+  }
+ },
+ "WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile$ActionListEntry": {
+  "fields": {
+   "1": {
+    "key": "charging",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "precond",
+    "type": "Boolean"
+   },
+   "3": {
+    "key": "battery_precond",
+    "type": "Boolean"
+   }
+  }
+ },
+ "WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile$ScheduleType": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "WEEKLY_PROFILE_SCHEDULE_TYPE_NON_RECURRING",
+   "1": "WEEKLY_PROFILE_SCHEDULE_TYPE_RECURRING",
+   "2": "WEEKLY_PROFILE_SCHEDULE_TYPE_NON_RECURRING_AUTO_DELETE"
+  }
+ },
+ "WeeklyProfileObjectAttribute$WeeklyProfile$TimeProfile$Weekday": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "MONDAY",
+   "1": "TUESDAY",
+   "2": "WEDNESDAY",
+   "3": "THURSDAY",
+   "4": "FRIDAY",
+   "5": "SATURDAY",
+   "6": "SUNDAY"
+  }
+ },
+ "WeeklyProfileValue": {
+  "fields": {
+   "1": {
+    "key": "single_time_profile_entries_activatable",
+    "type": "Boolean"
+   },
+   "2": {
+    "key": "max_number_of_weekly_time_profile_slots",
+    "type": "Integer"
+   },
+   "3": {
+    "key": "max_number_of_time_profiles",
+    "type": "Integer"
+   },
+   "4": {
+    "key": "current_number_of_time_profile_slots",
+    "type": "Integer"
+   },
+   "5": {
+    "key": "current_number_of_time_profiles",
+    "type": "Integer"
+   },
+   "6": {
+    "key": "time_profiles",
+    "type": "List<VVRTimeProfile>"
+   },
+   "8": {
+    "key": "max_number_of_time_profiles_user",
+    "type": "Integer"
+   }
+  }
+ },
+ "WeeklySetHUArrayAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "List<WeeklySetHUArrayAttribute$WeeklySetHU>"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WeeklySetHUArrayAttribute$WeeklySetHU": {
+  "fields": {
+   "1": {
+    "key": "day",
+    "type": "WeeklySetHUArrayAttribute$WeeklySetHU$Day"
+   },
+   "2": {
+    "key": "minutes_since_midnight",
+    "type": "Integer"
+   }
+  }
+ },
+ "WeeklySetHUArrayAttribute$WeeklySetHU$Day": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "MONDAY",
+   "1": "TUESDAY",
+   "2": "WEDNESDAY",
+   "3": "THURSDAY",
+   "4": "FRIDAY",
+   "5": "SATURDAY",
+   "6": "SUNDAY"
+  }
+ },
+ "WeeklySetting": {
+  "fields": {
+   "1": {
+    "key": "day",
+    "type": "Integer"
+   },
+   "2": {
+    "key": "minutes_since_midnight",
+    "type": "Integer"
+   }
+  }
+ },
+ "WeeklySettingsHeadUnitValue": {
+  "fields": {
+   "1": {
+    "key": "weekly_settings",
+    "type": "List<WeeklySetting>"
+   }
+  }
+ },
+ "WindowStatusBlindEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "WindowStatusBlindEnumAttribute$WindowStatusBlind"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WindowStatusBlindEnumAttribute$WindowStatusBlind": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INTERMEDIATE",
+   "1": "COMPLETELY_OPENED",
+   "2": "COMPLETELY_CLOSED"
+  }
+ },
+ "WindowStatusOverallEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "WindowStatusOverallEnumAttribute$WindowStatusOverall"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WindowStatusOverallEnumAttribute$WindowStatusOverall": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "OPEN",
+   "1": "CLOSED",
+   "2": "COMPLETELY_OPEN",
+   "3": "AIRING",
+   "4": "RUNNING"
+  }
+ },
+ "WindowstatusEnumAttribute": {
+  "fields": {
+   "1": {
+    "key": "value",
+    "type": "WindowstatusEnumAttribute$Windowstatus"
+   },
+   "2": {
+    "key": "metadata",
+    "type": "Metadata"
+   }
+  }
+ },
+ "WindowstatusEnumAttribute$Windowstatus": {
+  "values": {
+   "-1": "UNRECOGNIZED",
+   "0": "INTERMEDIATE",
+   "1": "COMPLETELY_OPENED",
+   "2": "COMPLETELY_CLOSED",
+   "3": "AIRING_POSITION",
+   "4": "INTERMEDIATE_AIRING_POSITION",
+   "5": "RUNNING"
+  }
+ }
+}

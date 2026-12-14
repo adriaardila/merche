@@ -1,0 +1,58 @@
+# Xcode and Swift build products
+build/
+DerivedData/
+.build/
+/dist/
+*.app/
+*.dSYM/
+*.xcarchive/
+*.xctest/
+*.xctestrun
+
+# Distribution packages
+*.dmg
+*.pkg
+/*.zip
+*.dSYM.zip
+
+# Test results, coverage and diagnostics
+*.xcresult/
+*.xcactivitylog
+*.profdata
+*.profraw
+*.log
+*.crash
+*.ips
+
+# Personal settings and local workspace notes
+xcuserdata/
+*.xcuserstate
+.swiftpm/xcode/
+.idea/
+.vscode/
+/AGENTS.md
+/ASSETS.md
+
+# Local configuration and signing credentials
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
+
+# Private Merche data copied from the app container
+garaje.json
+telemetria.sqlite
+telemetria.sqlite-*
+Instantaneas/
+Imagenes/
+
+# macOS metadata and temporary files
+.DS_Store
+._*
+*~
+*.swp
+*.tmp
+*.bak

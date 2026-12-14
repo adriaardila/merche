@@ -1,0 +1,787 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		030F4B0ABE049914D3221E9A /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A796300E005FBA42832B60EC /* Localizable.strings */; };
+		0322C35E8AEF9C20316C7607 /* AccountProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77593EECDDBD6817C85B2E85 /* AccountProfile.swift */; };
+		06289744025F711774F35914 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A538626EE51CDEC282FF2C /* Language.swift */; };
+		073B9076DAE46D9047DF5EDD /* VehicleMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B4D82CBE3E9DD16B81B124 /* VehicleMap.swift */; };
+		0A625BDF5C2822AF2372DA2F /* TelemetryNames.json in Resources */ = {isa = PBXBuildFile; fileRef = 82003BFC1046535AB2BC9CDE /* TelemetryNames.json */; };
+		0B4BB35A6E90BC25416F59DA /* SnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1DC7F9E86D9DAAABDEA8021 /* SnapshotTests.swift */; };
+		0B5625309BD01581E9A98577 /* VehicleImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C4158B5C9BC320E3EC6E4A /* VehicleImage.swift */; };
+		0DB4F5C40067D827E1E0E863 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 98708877F63B29895FBAABE3 /* Assets.xcassets */; };
+		0EDC14E86FA286436EB5F2F9 /* HistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA69DDEFABAEDE9EF7048220 /* HistoryTests.swift */; };
+		17223A84C91676A930E4B1BB /* ZoneTemperatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 817E6B84BBD5FF71CD722872 /* ZoneTemperatures.swift */; };
+		1B379917377A216ED9026075 /* ProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E14DC3FCAC8750F06E087FE2 /* ProfileTests.swift */; };
+		20115E6EE085C0E7833E7673 /* TelemetryValues.json in Resources */ = {isa = PBXBuildFile; fileRef = A552B7462039E12267A520F9 /* TelemetryValues.json */; };
+		234B6CB4BB5163297BF53194 /* MercedesSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96DF209DCF36F54EA07A2B1C /* MercedesSignIn.swift */; };
+		26FB3419C7C229C5BFEE3731 /* TelemetryCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAECE3246C19DEC3F1DA144 /* TelemetryCards.swift */; };
+		2846DBF334F281A6338B533E /* telemetry.pb in Resources */ = {isa = PBXBuildFile; fileRef = CE2B570B6CFE1DC0543CB052 /* telemetry.pb */; };
+		29790AE59DF91815216B05D1 /* TelemetryPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC44B2429600C90360BB957F /* TelemetryPanel.swift */; };
+		30A899E708B97C2D2E54B263 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC88A3DBE1DD00371410FE02 /* JSONValue.swift */; };
+		3589AE5549E1699CE9FE5FC2 /* PanelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82423D2C882D5D087E15F8BF /* PanelTests.swift */; };
+		3B94E757B95EFDBBE1E11E15 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACEB878A7AF286F0A90228E /* HistoryView.swift */; };
+		45A63A37DF209B993F66DC41 /* GarageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B531964BAB8EA1F4C56CE55F /* GarageTests.swift */; };
+		4C9DC9EA96FDDFB24CDAAADA /* MercedesKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EECC17316523C0E85DC2C0F /* MercedesKeychain.swift */; };
+		4EE6815128F6EB1735988714 /* SignalExplorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5300E0CDCF3CB5F91522F319 /* SignalExplorer.swift */; };
+		51A49B7E69E273B930B4B6B1 /* VehicleImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB97AFC743B0AE7DCA9DDEA /* VehicleImageTests.swift */; };
+		5770F4817308F9D55FD05B31 /* VehicleControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD3143106456A4C80819C193 /* VehicleControls.swift */; };
+		5E25A1B3C729FE27CFA0EEBE /* GarageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF3811C201C98A195ED235A /* GarageStore.swift */; };
+		60998903F9AB3C62A867260E /* VehicleBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E43D11124DD8CA7DE9D2E73 /* VehicleBattery.swift */; };
+		673BA7F23A59BF801609226C /* libarchive.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DFA16137024F944CF32CD94 /* libarchive.tbd */; };
+		7DE3F76F01568A518560242D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237D1D159BB1B31DC3AE9F3D /* Models.swift */; };
+		7E56F586C79DD530C7371B48 /* Telemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F07D6A0ED9BF2D7F41832166 /* Telemetry.swift */; };
+		7F1410064911BD3CABC3CB1F /* GraphicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 512871E89EEB899A4CA25D8C /* GraphicsTests.swift */; };
+		88422341725154D03B27C57B /* SignalPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565A27562CEDDD6415FF108C /* SignalPresentation.swift */; };
+		884B92386DC19A670D044CEE /* MercedesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A16325C1980FAE7F4AD142 /* MercedesService.swift */; };
+		89E741233C40EB28CAE12C14 /* MercedesID.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43C26B4DFF1097B0923FF00 /* MercedesID.swift */; };
+		89F9D97FFD9D7426A56D7617 /* LevelColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D1CC4EC013C627BAE75729 /* LevelColor.swift */; };
+		96C3AFE45D9CA09CB78CE9CB /* ServiceSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B9042F33E51A7F0AE3C0A3C /* ServiceSnapshot.swift */; };
+		96EDA32EC54B01EEFEFB61F1 /* MercheApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1654AF5B8ECCCE3BC745781 /* MercheApp.swift */; };
+		9AB70687E3A15A5D85306072 /* TopViewImage.m in Sources */ = {isa = PBXBuildFile; fileRef = 40FA0CC8ADCA1A4D8F13DF30 /* TopViewImage.m */; };
+		9D8FF36C2CB47618AA5057EC /* CommandSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 196F3D3CDAF6D334D3B8C3D1 /* CommandSchedule.swift */; };
+		9EA703BFB948DC8AE0767C73 /* LanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066C164F3380FA75316C4C67 /* LanguageTests.swift */; };
+		A0BFBB0AEB25D195C03492F8 /* ConsumptionDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A349E115A68A5312D57C791 /* ConsumptionDetails.swift */; };
+		A2E4E04AF56003BD9BCCE594 /* ControlsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3566C5BDA8732F12F53415 /* ControlsView.swift */; };
+		A66663C5628B177D41F3B039 /* AccountDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77596C690E1B0D126F65D110 /* AccountDetails.swift */; };
+		A730C15E2A74F79311AB6087 /* Response418.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86CA6376A1995D7BFFDA859 /* Response418.swift */; };
+		AE39EF41E69245580E528149 /* TelemetryDuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B718A2F3880F0C2A2C5AC1B /* TelemetryDuration.swift */; };
+		B0FF7A90A90501C9B76EADD1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3A854774082A139EA8C76BD /* SettingsView.swift */; };
+		B45D224FBE58C30520FACA3B /* SignalContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E7FB4D4FA79CB852324736 /* SignalContentView.swift */; };
+		B6730A86684F35443A1F1F67 /* AppIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7D1D55D60D523FAC5CECD0 /* AppIdentifiers.swift */; };
+		BFC309D66C6262557E304F7F /* IdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E396DED2E2A8C58D1B31320 /* IdentityTests.swift */; };
+		BFCFD7DC8C2B1853674762FA /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF52D612EDE3756B9F842F5 /* Panel.swift */; };
+		C34DCD19B3AD32F5406CA540 /* TelemetryTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A44EA51ABD7B69EFC517813 /* TelemetryTime.swift */; };
+		C69A7A355844E7C86BFC5267 /* Sample Garage.json in Resources */ = {isa = PBXBuildFile; fileRef = 37472089EFBF7E68FA6EBE3F /* Sample Garage.json */; };
+		CA0010D75278FBCF539840E6 /* CommandGraphics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEFFC4961537608A1C2620C /* CommandGraphics.swift */; };
+		CB64668A13E205CE3962C701 /* EnumValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = C523F582F6DDDF38AD13877F /* EnumValues.swift */; };
+		CD7458A98EE59A246007A084 /* CommandOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8863CD42A1547F2DC0DC3C8C /* CommandOptions.swift */; };
+		CE63385624603A4A48C25D3D /* VehicleHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A683F3542EB747F90175FD67 /* VehicleHeader.swift */; };
+		CF5CAB29B404BFA2C5F217B6 /* TelemetryHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E9CF4B22F0881C645B4F633 /* TelemetryHistory.swift */; };
+		D21454831ADD06F66D79A187 /* Schema.json in Resources */ = {isa = PBXBuildFile; fileRef = F922A57637DCBDD45B980FE8 /* Schema.json */; };
+		D33AC87FD90CF5D5B6B30159 /* VehicleDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64CD527EB2162597BC5F70E0 /* VehicleDetails.swift */; };
+		D74EE245ED2273F1A8803F75 /* AccountTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 019BA468ABC4A12B25EB5700 /* AccountTests.swift */; };
+		D7F20574874CF3E2701F403F /* LanguagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0D0DBB81949ED2BD284DBF /* LanguagePicker.swift */; };
+		DBAC51BD87B55FCDE127F6F0 /* TelemetryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9E84ACD2C8F483806D6151 /* TelemetryCardView.swift */; };
+		DBB60731B50F1B847D75A2EE /* Openings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72393004479B6E2CF1697685 /* Openings.swift */; };
+		DC0CD70A3BE02D556C57A03B /* StorageCompatibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C2B84469BD2683D6DF804E /* StorageCompatibilityTests.swift */; };
+		E0E63F3562346AAAAD476BFF /* CommandPickers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33176CAAFD51B38AE4FFE362 /* CommandPickers.swift */; };
+		E11BE7D621EEF0DD8B4969D3 /* MeasurementUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97658AC46160D4200C23D01D /* MeasurementUnit.swift */; };
+		E1FBFB53D27E9242F42CA13E /* VehicleCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA0A2171394813637F026E9 /* VehicleCommand.swift */; };
+		E4DA1403C2EBE0D8CF13948E /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = F5984157114E6E4926CD3CA2 /* libsqlite3.tbd */; };
+		E579F1300C1AB7E4C766C31A /* VehicleCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656CCCE88052B4D962334205 /* VehicleCards.swift */; };
+		E7D82C9775FDBE570D5B9376 /* CommandCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE4811AE3DB6781AC3B1DE9 /* CommandCatalog.swift */; };
+		E7E389FBFD497D1DAE5AA5D9 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92F60C6022B194BD4B4C84D /* ImageCache.swift */; };
+		ECAC7621505375067743095E /* VehicleControlsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A72CD0A461A881E5F1ACED0 /* VehicleControlsTests.swift */; };
+		ED5EF73C0435BEEF67907765 /* VehicleFamily.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925272683DEA3CABA247073D /* VehicleFamily.swift */; };
+		EDC15090F59769AAE85DA369 /* RequestLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E50EA816A4CD291DCD53150 /* RequestLog.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA59BE4F7A9CCE874F74B3DF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8B499B3A0266360E30F54C72 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 39AA47A9A942D63FFC0F760D;
+			remoteInfo = Merche;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		019BA468ABC4A12B25EB5700 /* AccountTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountTests.swift; sourceTree = "<group>"; };
+		066C164F3380FA75316C4C67 /* LanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageTests.swift; sourceTree = "<group>"; };
+		0CAECE3246C19DEC3F1DA144 /* TelemetryCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryCards.swift; sourceTree = "<group>"; };
+		196F3D3CDAF6D334D3B8C3D1 /* CommandSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandSchedule.swift; sourceTree = "<group>"; };
+		1AF52D612EDE3756B9F842F5 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+		1D3F853F668E0AB6E1FD2EB8 /* Merche.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Merche.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DFA16137024F944CF32CD94 /* libarchive.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libarchive.tbd; path = usr/lib/libarchive.tbd; sourceTree = SDKROOT; };
+		237D1D159BB1B31DC3AE9F3D /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		23B2B57C697D7AE04FD38485 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		27A16325C1980FAE7F4AD142 /* MercedesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercedesService.swift; sourceTree = "<group>"; };
+		2ACEB878A7AF286F0A90228E /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		2E9CF4B22F0881C645B4F633 /* TelemetryHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryHistory.swift; sourceTree = "<group>"; };
+		33176CAAFD51B38AE4FFE362 /* CommandPickers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandPickers.swift; sourceTree = "<group>"; };
+		36F3FAF104C2F9890D2DE3AB /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Localizable.strings; sourceTree = "<group>"; };
+		37472089EFBF7E68FA6EBE3F /* Sample Garage.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Sample Garage.json"; sourceTree = "<group>"; };
+		3DF3811C201C98A195ED235A /* GarageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageStore.swift; sourceTree = "<group>"; };
+		40FA0CC8ADCA1A4D8F13DF30 /* TopViewImage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TopViewImage.m; sourceTree = "<group>"; };
+		4A44EA51ABD7B69EFC517813 /* TelemetryTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryTime.swift; sourceTree = "<group>"; };
+		4B718A2F3880F0C2A2C5AC1B /* TelemetryDuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryDuration.swift; sourceTree = "<group>"; };
+		4F3566C5BDA8732F12F53415 /* ControlsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlsView.swift; sourceTree = "<group>"; };
+		512871E89EEB899A4CA25D8C /* GraphicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphicsTests.swift; sourceTree = "<group>"; };
+		52E66DF9CBFB2BD554BFF5D6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5300E0CDCF3CB5F91522F319 /* SignalExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalExplorer.swift; sourceTree = "<group>"; };
+		565A27562CEDDD6415FF108C /* SignalPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalPresentation.swift; sourceTree = "<group>"; };
+		56A538626EE51CDEC282FF2C /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
+		5AEFFC4961537608A1C2620C /* CommandGraphics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandGraphics.swift; sourceTree = "<group>"; };
+		5E7D1D55D60D523FAC5CECD0 /* AppIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIdentifiers.swift; sourceTree = "<group>"; };
+		64CD527EB2162597BC5F70E0 /* VehicleDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleDetails.swift; sourceTree = "<group>"; };
+		656CCCE88052B4D962334205 /* VehicleCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleCards.swift; sourceTree = "<group>"; };
+		6A72CD0A461A881E5F1ACED0 /* VehicleControlsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleControlsTests.swift; sourceTree = "<group>"; };
+		72393004479B6E2CF1697685 /* Openings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Openings.swift; sourceTree = "<group>"; };
+		77593EECDDBD6817C85B2E85 /* AccountProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountProfile.swift; sourceTree = "<group>"; };
+		77596C690E1B0D126F65D110 /* AccountDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDetails.swift; sourceTree = "<group>"; };
+		7E396DED2E2A8C58D1B31320 /* IdentityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentityTests.swift; sourceTree = "<group>"; };
+		7E43D11124DD8CA7DE9D2E73 /* VehicleBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleBattery.swift; sourceTree = "<group>"; };
+		7E50EA816A4CD291DCD53150 /* RequestLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestLog.swift; sourceTree = "<group>"; };
+		817E6B84BBD5FF71CD722872 /* ZoneTemperatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneTemperatures.swift; sourceTree = "<group>"; };
+		82003BFC1046535AB2BC9CDE /* TelemetryNames.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = TelemetryNames.json; sourceTree = "<group>"; };
+		82423D2C882D5D087E15F8BF /* PanelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelTests.swift; sourceTree = "<group>"; };
+		8863CD42A1547F2DC0DC3C8C /* CommandOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandOptions.swift; sourceTree = "<group>"; };
+		8B1FA331FDA7FB22F5974367 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8C2BDD7F4B94BC22726F2597 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		8CA0A2171394813637F026E9 /* VehicleCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleCommand.swift; sourceTree = "<group>"; };
+		925272683DEA3CABA247073D /* VehicleFamily.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleFamily.swift; sourceTree = "<group>"; };
+		96DF209DCF36F54EA07A2B1C /* MercedesSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercedesSignIn.swift; sourceTree = "<group>"; };
+		97658AC46160D4200C23D01D /* MeasurementUnit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementUnit.swift; sourceTree = "<group>"; };
+		98708877F63B29895FBAABE3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		99C4158B5C9BC320E3EC6E4A /* VehicleImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleImage.swift; sourceTree = "<group>"; };
+		9A349E115A68A5312D57C791 /* ConsumptionDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsumptionDetails.swift; sourceTree = "<group>"; };
+		9B9042F33E51A7F0AE3C0A3C /* ServiceSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSnapshot.swift; sourceTree = "<group>"; };
+		9DF556252E6DE2CB77BF44C7 /* TopViewImage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TopViewImage.h; sourceTree = "<group>"; };
+		9EECC17316523C0E85DC2C0F /* MercedesKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercedesKeychain.swift; sourceTree = "<group>"; };
+		A4E7FB4D4FA79CB852324736 /* SignalContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalContentView.swift; sourceTree = "<group>"; };
+		A552B7462039E12267A520F9 /* TelemetryValues.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = TelemetryValues.json; sourceTree = "<group>"; };
+		A683F3542EB747F90175FD67 /* VehicleHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleHeader.swift; sourceTree = "<group>"; };
+		ABE4811AE3DB6781AC3B1DE9 /* CommandCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandCatalog.swift; sourceTree = "<group>"; };
+		AC44B2429600C90360BB957F /* TelemetryPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryPanel.swift; sourceTree = "<group>"; };
+		AC88A3DBE1DD00371410FE02 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		B2C2B84469BD2683D6DF804E /* StorageCompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageCompatibilityTests.swift; sourceTree = "<group>"; };
+		B531964BAB8EA1F4C56CE55F /* GarageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageTests.swift; sourceTree = "<group>"; };
+		B86CA6376A1995D7BFFDA859 /* Response418.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Response418.swift; sourceTree = "<group>"; };
+		BA9E84ACD2C8F483806D6151 /* TelemetryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryCardView.swift; sourceTree = "<group>"; };
+		C1654AF5B8ECCCE3BC745781 /* MercheApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercheApp.swift; sourceTree = "<group>"; };
+		C1DC7F9E86D9DAAABDEA8021 /* SnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTests.swift; sourceTree = "<group>"; };
+		C523F582F6DDDF38AD13877F /* EnumValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnumValues.swift; sourceTree = "<group>"; };
+		CAB97AFC743B0AE7DCA9DDEA /* VehicleImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleImageTests.swift; sourceTree = "<group>"; };
+		CB0D0DBB81949ED2BD284DBF /* LanguagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePicker.swift; sourceTree = "<group>"; };
+		CB282D294C13FDB69DC18CD5 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		CE2B570B6CFE1DC0543CB052 /* telemetry.pb */ = {isa = PBXFileReference; path = telemetry.pb; sourceTree = "<group>"; };
+		D174C4FD6FFD99D12213E4CD /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D43C26B4DFF1097B0923FF00 /* MercedesID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MercedesID.swift; sourceTree = "<group>"; };
+		D5ABA987BF2189419086BB41 /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ca; path = ca.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7D1CC4EC013C627BAE75729 /* LevelColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelColor.swift; sourceTree = "<group>"; };
+		E14DC3FCAC8750F06E087FE2 /* ProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTests.swift; sourceTree = "<group>"; };
+		E3A854774082A139EA8C76BD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E4B4D82CBE3E9DD16B81B124 /* VehicleMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleMap.swift; sourceTree = "<group>"; };
+		E92F60C6022B194BD4B4C84D /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
+		EA69DDEFABAEDE9EF7048220 /* HistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTests.swift; sourceTree = "<group>"; };
+		F07D6A0ED9BF2D7F41832166 /* Telemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Telemetry.swift; sourceTree = "<group>"; };
+		F5984157114E6E4926CD3CA2 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		F922A57637DCBDD45B980FE8 /* Schema.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Schema.json; sourceTree = "<group>"; };
+		FD3143106456A4C80819C193 /* VehicleControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleControls.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D210B48D68641679C4551FCB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				673BA7F23A59BF801609226C /* libarchive.tbd in Frameworks */,
+				E4DA1403C2EBE0D8CF13948E /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1261205271C039DA9E42E4D5 = {
+			isa = PBXGroup;
+			children = (
+				835CC44E15F3BE7C40A107D5 /* Merche */,
+				3A07E3D875F2F3FF4D884380 /* Tests */,
+				5F944E1785B5136C035B6C56 /* Frameworks */,
+				2DD0BCDEBC34F4C5EC1C182D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2DD0BCDEBC34F4C5EC1C182D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1D3F853F668E0AB6E1FD2EB8 /* Merche.app */,
+				D174C4FD6FFD99D12213E4CD /* Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3A07E3D875F2F3FF4D884380 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				019BA468ABC4A12B25EB5700 /* AccountTests.swift */,
+				B531964BAB8EA1F4C56CE55F /* GarageTests.swift */,
+				512871E89EEB899A4CA25D8C /* GraphicsTests.swift */,
+				EA69DDEFABAEDE9EF7048220 /* HistoryTests.swift */,
+				7E396DED2E2A8C58D1B31320 /* IdentityTests.swift */,
+				066C164F3380FA75316C4C67 /* LanguageTests.swift */,
+				82423D2C882D5D087E15F8BF /* PanelTests.swift */,
+				E14DC3FCAC8750F06E087FE2 /* ProfileTests.swift */,
+				37472089EFBF7E68FA6EBE3F /* Sample Garage.json */,
+				C1DC7F9E86D9DAAABDEA8021 /* SnapshotTests.swift */,
+				B2C2B84469BD2683D6DF804E /* StorageCompatibilityTests.swift */,
+				CE2B570B6CFE1DC0543CB052 /* telemetry.pb */,
+				6A72CD0A461A881E5F1ACED0 /* VehicleControlsTests.swift */,
+				CAB97AFC743B0AE7DCA9DDEA /* VehicleImageTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		5F944E1785B5136C035B6C56 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1DFA16137024F944CF32CD94 /* libarchive.tbd */,
+				F5984157114E6E4926CD3CA2 /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		835CC44E15F3BE7C40A107D5 /* Merche */ = {
+			isa = PBXGroup;
+			children = (
+				77596C690E1B0D126F65D110 /* AccountDetails.swift */,
+				77593EECDDBD6817C85B2E85 /* AccountProfile.swift */,
+				5E7D1D55D60D523FAC5CECD0 /* AppIdentifiers.swift */,
+				98708877F63B29895FBAABE3 /* Assets.xcassets */,
+				ABE4811AE3DB6781AC3B1DE9 /* CommandCatalog.swift */,
+				5AEFFC4961537608A1C2620C /* CommandGraphics.swift */,
+				8863CD42A1547F2DC0DC3C8C /* CommandOptions.swift */,
+				33176CAAFD51B38AE4FFE362 /* CommandPickers.swift */,
+				196F3D3CDAF6D334D3B8C3D1 /* CommandSchedule.swift */,
+				9A349E115A68A5312D57C791 /* ConsumptionDetails.swift */,
+				4F3566C5BDA8732F12F53415 /* ControlsView.swift */,
+				C523F582F6DDDF38AD13877F /* EnumValues.swift */,
+				3DF3811C201C98A195ED235A /* GarageStore.swift */,
+				2ACEB878A7AF286F0A90228E /* HistoryView.swift */,
+				E92F60C6022B194BD4B4C84D /* ImageCache.swift */,
+				8B1FA331FDA7FB22F5974367 /* Info.plist */,
+				AC88A3DBE1DD00371410FE02 /* JSONValue.swift */,
+				56A538626EE51CDEC282FF2C /* Language.swift */,
+				CB0D0DBB81949ED2BD284DBF /* LanguagePicker.swift */,
+				D7D1CC4EC013C627BAE75729 /* LevelColor.swift */,
+				97658AC46160D4200C23D01D /* MeasurementUnit.swift */,
+				D43C26B4DFF1097B0923FF00 /* MercedesID.swift */,
+				9EECC17316523C0E85DC2C0F /* MercedesKeychain.swift */,
+				27A16325C1980FAE7F4AD142 /* MercedesService.swift */,
+				96DF209DCF36F54EA07A2B1C /* MercedesSignIn.swift */,
+				C1654AF5B8ECCCE3BC745781 /* MercheApp.swift */,
+				237D1D159BB1B31DC3AE9F3D /* Models.swift */,
+				72393004479B6E2CF1697685 /* Openings.swift */,
+				1AF52D612EDE3756B9F842F5 /* Panel.swift */,
+				7E50EA816A4CD291DCD53150 /* RequestLog.swift */,
+				B86CA6376A1995D7BFFDA859 /* Response418.swift */,
+				F922A57637DCBDD45B980FE8 /* Schema.json */,
+				9B9042F33E51A7F0AE3C0A3C /* ServiceSnapshot.swift */,
+				E3A854774082A139EA8C76BD /* SettingsView.swift */,
+				A4E7FB4D4FA79CB852324736 /* SignalContentView.swift */,
+				5300E0CDCF3CB5F91522F319 /* SignalExplorer.swift */,
+				565A27562CEDDD6415FF108C /* SignalPresentation.swift */,
+				F07D6A0ED9BF2D7F41832166 /* Telemetry.swift */,
+				0CAECE3246C19DEC3F1DA144 /* TelemetryCards.swift */,
+				BA9E84ACD2C8F483806D6151 /* TelemetryCardView.swift */,
+				4B718A2F3880F0C2A2C5AC1B /* TelemetryDuration.swift */,
+				2E9CF4B22F0881C645B4F633 /* TelemetryHistory.swift */,
+				82003BFC1046535AB2BC9CDE /* TelemetryNames.json */,
+				AC44B2429600C90360BB957F /* TelemetryPanel.swift */,
+				4A44EA51ABD7B69EFC517813 /* TelemetryTime.swift */,
+				A552B7462039E12267A520F9 /* TelemetryValues.json */,
+				9DF556252E6DE2CB77BF44C7 /* TopViewImage.h */,
+				40FA0CC8ADCA1A4D8F13DF30 /* TopViewImage.m */,
+				7E43D11124DD8CA7DE9D2E73 /* VehicleBattery.swift */,
+				656CCCE88052B4D962334205 /* VehicleCards.swift */,
+				8CA0A2171394813637F026E9 /* VehicleCommand.swift */,
+				FD3143106456A4C80819C193 /* VehicleControls.swift */,
+				64CD527EB2162597BC5F70E0 /* VehicleDetails.swift */,
+				925272683DEA3CABA247073D /* VehicleFamily.swift */,
+				A683F3542EB747F90175FD67 /* VehicleHeader.swift */,
+				99C4158B5C9BC320E3EC6E4A /* VehicleImage.swift */,
+				E4B4D82CBE3E9DD16B81B124 /* VehicleMap.swift */,
+				817E6B84BBD5FF71CD722872 /* ZoneTemperatures.swift */,
+				A796300E005FBA42832B60EC /* Localizable.strings */,
+			);
+			path = Merche;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		39AA47A9A942D63FFC0F760D /* Merche */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 231324045A65DAEC62F79603 /* Build configuration list for PBXNativeTarget "Merche" */;
+			buildPhases = (
+				D578B0288094CF132168D585 /* Sources */,
+				2C71CE4F9D129938D13C5704 /* Resources */,
+				D210B48D68641679C4551FCB /* Frameworks */,
+				DD2A4A83784EED1D6D5BDF5E /* Update bundle timestamp when the app icon changes */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Merche;
+			packageProductDependencies = (
+			);
+			productName = Merche;
+			productReference = 1D3F853F668E0AB6E1FD2EB8 /* Merche.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6C042749F0C026450BA1CA83 /* Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC96D2E4F7056BB9D0C17A35 /* Build configuration list for PBXNativeTarget "Tests" */;
+			buildPhases = (
+				3E6F1ACF1C6CD311D3E8F7E8 /* Sources */,
+				EFAC5B676E2B429A697F0968 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5CC0388B32BC79C82C5D95E8 /* PBXTargetDependency */,
+			);
+			name = Tests;
+			packageProductDependencies = (
+			);
+			productName = Tests;
+			productReference = D174C4FD6FFD99D12213E4CD /* Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8B499B3A0266360E30F54C72 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					39AA47A9A942D63FFC0F760D = {
+						ProvisioningStyle = Manual;
+					};
+					6C042749F0C026450BA1CA83 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 8C90A0968EDBDD9D3A5E176B /* Build configuration list for PBXProject "Merche" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ca,
+				de,
+				en,
+				es,
+				fr,
+				pt,
+			);
+			mainGroup = 1261205271C039DA9E42E4D5;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2DD0BCDEBC34F4C5EC1C182D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				39AA47A9A942D63FFC0F760D /* Merche */,
+				6C042749F0C026450BA1CA83 /* Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2C71CE4F9D129938D13C5704 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0DB4F5C40067D827E1E0E863 /* Assets.xcassets in Resources */,
+				030F4B0ABE049914D3221E9A /* Localizable.strings in Resources */,
+				D21454831ADD06F66D79A187 /* Schema.json in Resources */,
+				0A625BDF5C2822AF2372DA2F /* TelemetryNames.json in Resources */,
+				20115E6EE085C0E7833E7673 /* TelemetryValues.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EFAC5B676E2B429A697F0968 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C69A7A355844E7C86BFC5267 /* Sample Garage.json in Resources */,
+				2846DBF334F281A6338B533E /* telemetry.pb in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DD2A4A83784EED1D6D5BDF5E /* Update bundle timestamp when the app icon changes */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppIcon.icns",
+			);
+			name = "Update bundle timestamp when the app icon changes";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/AppIcon.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\ntouch \"$TARGET_BUILD_DIR/$WRAPPER_NAME\"\ntouch \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E6F1ACF1C6CD311D3E8F7E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D74EE245ED2273F1A8803F75 /* AccountTests.swift in Sources */,
+				45A63A37DF209B993F66DC41 /* GarageTests.swift in Sources */,
+				7F1410064911BD3CABC3CB1F /* GraphicsTests.swift in Sources */,
+				0EDC14E86FA286436EB5F2F9 /* HistoryTests.swift in Sources */,
+				BFC309D66C6262557E304F7F /* IdentityTests.swift in Sources */,
+				9EA703BFB948DC8AE0767C73 /* LanguageTests.swift in Sources */,
+				3589AE5549E1699CE9FE5FC2 /* PanelTests.swift in Sources */,
+				1B379917377A216ED9026075 /* ProfileTests.swift in Sources */,
+				0B4BB35A6E90BC25416F59DA /* SnapshotTests.swift in Sources */,
+				DC0CD70A3BE02D556C57A03B /* StorageCompatibilityTests.swift in Sources */,
+				ECAC7621505375067743095E /* VehicleControlsTests.swift in Sources */,
+				51A49B7E69E273B930B4B6B1 /* VehicleImageTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D578B0288094CF132168D585 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A66663C5628B177D41F3B039 /* AccountDetails.swift in Sources */,
+				0322C35E8AEF9C20316C7607 /* AccountProfile.swift in Sources */,
+				B6730A86684F35443A1F1F67 /* AppIdentifiers.swift in Sources */,
+				E7D82C9775FDBE570D5B9376 /* CommandCatalog.swift in Sources */,
+				CA0010D75278FBCF539840E6 /* CommandGraphics.swift in Sources */,
+				CD7458A98EE59A246007A084 /* CommandOptions.swift in Sources */,
+				E0E63F3562346AAAAD476BFF /* CommandPickers.swift in Sources */,
+				9D8FF36C2CB47618AA5057EC /* CommandSchedule.swift in Sources */,
+				A0BFBB0AEB25D195C03492F8 /* ConsumptionDetails.swift in Sources */,
+				A2E4E04AF56003BD9BCCE594 /* ControlsView.swift in Sources */,
+				CB64668A13E205CE3962C701 /* EnumValues.swift in Sources */,
+				5E25A1B3C729FE27CFA0EEBE /* GarageStore.swift in Sources */,
+				3B94E757B95EFDBBE1E11E15 /* HistoryView.swift in Sources */,
+				E7E389FBFD497D1DAE5AA5D9 /* ImageCache.swift in Sources */,
+				30A899E708B97C2D2E54B263 /* JSONValue.swift in Sources */,
+				06289744025F711774F35914 /* Language.swift in Sources */,
+				D7F20574874CF3E2701F403F /* LanguagePicker.swift in Sources */,
+				89F9D97FFD9D7426A56D7617 /* LevelColor.swift in Sources */,
+				E11BE7D621EEF0DD8B4969D3 /* MeasurementUnit.swift in Sources */,
+				89E741233C40EB28CAE12C14 /* MercedesID.swift in Sources */,
+				4C9DC9EA96FDDFB24CDAAADA /* MercedesKeychain.swift in Sources */,
+				884B92386DC19A670D044CEE /* MercedesService.swift in Sources */,
+				234B6CB4BB5163297BF53194 /* MercedesSignIn.swift in Sources */,
+				96EDA32EC54B01EEFEFB61F1 /* MercheApp.swift in Sources */,
+				7DE3F76F01568A518560242D /* Models.swift in Sources */,
+				DBB60731B50F1B847D75A2EE /* Openings.swift in Sources */,
+				BFCFD7DC8C2B1853674762FA /* Panel.swift in Sources */,
+				EDC15090F59769AAE85DA369 /* RequestLog.swift in Sources */,
+				A730C15E2A74F79311AB6087 /* Response418.swift in Sources */,
+				96C3AFE45D9CA09CB78CE9CB /* ServiceSnapshot.swift in Sources */,
+				B0FF7A90A90501C9B76EADD1 /* SettingsView.swift in Sources */,
+				B45D224FBE58C30520FACA3B /* SignalContentView.swift in Sources */,
+				4EE6815128F6EB1735988714 /* SignalExplorer.swift in Sources */,
+				88422341725154D03B27C57B /* SignalPresentation.swift in Sources */,
+				7E56F586C79DD530C7371B48 /* Telemetry.swift in Sources */,
+				DBAC51BD87B55FCDE127F6F0 /* TelemetryCardView.swift in Sources */,
+				26FB3419C7C229C5BFEE3731 /* TelemetryCards.swift in Sources */,
+				AE39EF41E69245580E528149 /* TelemetryDuration.swift in Sources */,
+				CF5CAB29B404BFA2C5F217B6 /* TelemetryHistory.swift in Sources */,
+				29790AE59DF91815216B05D1 /* TelemetryPanel.swift in Sources */,
+				C34DCD19B3AD32F5406CA540 /* TelemetryTime.swift in Sources */,
+				9AB70687E3A15A5D85306072 /* TopViewImage.m in Sources */,
+				60998903F9AB3C62A867260E /* VehicleBattery.swift in Sources */,
+				E579F1300C1AB7E4C766C31A /* VehicleCards.swift in Sources */,
+				E1FBFB53D27E9242F42CA13E /* VehicleCommand.swift in Sources */,
+				5770F4817308F9D55FD05B31 /* VehicleControls.swift in Sources */,
+				D33AC87FD90CF5D5B6B30159 /* VehicleDetails.swift in Sources */,
+				ED5EF73C0435BEEF67907765 /* VehicleFamily.swift in Sources */,
+				CE63385624603A4A48C25D3D /* VehicleHeader.swift in Sources */,
+				0B5625309BD01581E9A98577 /* VehicleImage.swift in Sources */,
+				073B9076DAE46D9047DF5EDD /* VehicleMap.swift in Sources */,
+				17223A84C91676A930E4B1BB /* ZoneTemperatures.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5CC0388B32BC79C82C5D95E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 39AA47A9A942D63FFC0F760D /* Merche */;
+			targetProxy = AA59BE4F7A9CCE874F74B3DF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A796300E005FBA42832B60EC /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D5ABA987BF2189419086BB41 /* ca */,
+				23B2B57C697D7AE04FD38485 /* de */,
+				52E66DF9CBFB2BD554BFF5D6 /* en */,
+				CB282D294C13FDB69DC18CD5 /* es */,
+				8C2BDD7F4B94BC22726F2597 /* fr */,
+				36F3FAF104C2F9890D2DE3AB /* pt */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		6A3E87255E64411A410840BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = es;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6DD67802585A58484C120B43 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.merche.pruebas;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Merche.app/Contents/MacOS/Merche";
+			};
+			name = Debug;
+		};
+		92A27379C9B3E4A16E859993 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_STANDALONE_ICON_BEHAVIOR = all;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 76;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Merche/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Merche;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.merche;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Merche/TopViewImage.h;
+			};
+			name = Debug;
+		};
+		B40B99042D781F8B2C474588 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = es;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C3A0BDF14C1F20553364CEED /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_STANDALONE_ICON_BEHAVIOR = all;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 76;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Merche/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Merche;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.merche;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Merche/TopViewImage.h;
+			};
+			name = Release;
+		};
+		EA6B709A8402E04B7973896B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.merche.pruebas;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Merche.app/Contents/MacOS/Merche";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		231324045A65DAEC62F79603 /* Build configuration list for PBXNativeTarget "Merche" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				92A27379C9B3E4A16E859993 /* Debug */,
+				C3A0BDF14C1F20553364CEED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C90A0968EDBDD9D3A5E176B /* Build configuration list for PBXProject "Merche" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A3E87255E64411A410840BD /* Debug */,
+				B40B99042D781F8B2C474588 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AC96D2E4F7056BB9D0C17A35 /* Build configuration list for PBXNativeTarget "Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DD67802585A58484C120B43 /* Debug */,
+				EA6B709A8402E04B7973896B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8B499B3A0266360E30F54C72 /* Project object */;
+}

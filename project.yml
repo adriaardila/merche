@@ -1,0 +1,71 @@
+name: Merche
+options:
+  developmentLanguage: es
+  deploymentTarget:
+    macOS: '14.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MACOSX_DEPLOYMENT_TARGET: '14.0'
+    CODE_SIGN_IDENTITY: '-'
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_LANGUAGE: es
+targets:
+  Merche:
+    type: application
+    platform: macOS
+    info:
+      path: Merche/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    sources:
+      - Merche
+    dependencies:
+      - sdk: libarchive.tbd
+      - sdk: libsqlite3.tbd
+    postBuildScripts:
+      - name: Update bundle timestamp when the app icon changes
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppIcon.icns
+        outputFiles:
+          - $(DERIVED_FILE_DIR)/AppIcon.stamp
+        script: |
+          set -e
+          touch "$TARGET_BUILD_DIR/$WRAPPER_NAME"
+          touch "$SCRIPT_OUTPUT_FILE_0"
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_STANDALONE_ICON_BEHAVIOR: all
+        PRODUCT_BUNDLE_IDENTIFIER: com.merche
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Merche
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
+        MARKETING_VERSION: 0.2.0
+        CURRENT_PROJECT_VERSION: 76
+        SWIFT_OBJC_BRIDGING_HEADER: Merche/TopViewImage.h
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        ENABLE_USER_SELECTED_FILES: readonly
+  Tests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: Merche
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.merche.pruebas
+schemes:
+  Merche:
+    build:
+      targets:
+        Merche: all
+    test:
+      targets: [Tests]
+      # Run UI assertions in Spanish regardless of the saved language preference.
+      language: es
+      commandLineArguments:
+        "-idioma automatico": true

@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "garage": {
+    "assignedVehicles": [
+      {
+        "vin": "DEMO-G",
+        "carline": "Clase G",
+        "licensePlate": "G · DEMO",
+        "isOwner": true
+      },
+      {
+        "vin": "DEMO-EQE",
+        "carline": "EQE 350+",
+        "licensePlate": "EQ · DEMO",
+        "isOwner": true
+      }
+    ],
+    "fleets": []
+  },
+  "consumptionByVehicle": {
+    "DEMO-G": {
+      "liquid": {
+        "unit": "l/100km",
+        "individual": {
+          "avg": 11.4,
+          "consumptionType": "SINCE_RESET"
+        },
+        "group": {
+          "avg": 12.1,
+          "min": 9.2,
+          "max": 14.6
+        }
+      }
+    },
+    "DEMO-EQE": {
+      "electric": {
+        "unit": "kWh/100km",
+        "individual": {
+          "avg": 16.8,
+          "consumptionType": "SINCE_RESET"
+        },
+        "group": {
+          "min": 12.1,
+          "avg": 17.2,
+          "max": 22.6
+        }
+      }
+    }
+  },
+  "statusByVehicle": {
+    "DEMO-G": {
+      "fin_or_vin": "DEMO-G",
+      "full_update": true,
+      "position_lat": {
+        "value": 40.4154,
+        "metadata": { "timestamp": { "seconds": 1796987100 }, "status": "VALUE_SET" }
+      },
+      "position_long": {
+        "value": -3.7074,
+        "metadata": { "timestamp": { "seconds": 1796987100 }, "status": "VALUE_SET" }
+      },
+      "position_heading": {
+        "value": 62,
+        "metadata": { "timestamp": { "seconds": 1796987100 }, "status": "VALUE_SET" }
+      },
+      "odo": {
+        "value": 32870,
+        "unit": "KILOMETERS",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "window_status_overall": {
+        "value": "CLOSED"
+      },
+      "vehicle_health_status": {
+        "value": "GREEN"
+      },
+      "warningbrakefluid": {
+        "value": false
+      },
+      "tirepressure_front_left": {
+        "value": 2.4,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tirepressure_front_right": {
+        "value": 2.4,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tirepressure_rear_left": {
+        "value": 2.5,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tirepressure_rear_right": {
+        "value": 2.5,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tanklevelpercent": {
+        "value": 61,
+        "unit": "PERCENT",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "rangeliquid": {
+        "value": 481,
+        "unit": "KILOMETERS",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      }
+    },
+    "DEMO-EQE": {
+      "fin_or_vin": "DEMO-EQE",
+      "full_update": true,
+      "odo": {
+        "value": 18405,
+        "unit": "KILOMETERS",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "window_status_overall": {
+        "value": "CLOSED"
+      },
+      "vehicle_health_status": {
+        "value": "GREEN"
+      },
+      "warningbrakefluid": {
+        "value": false
+      },
+      "tirepressure_front_left": {
+        "value": 2.4,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tirepressure_front_right": {
+        "value": 2.4,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tirepressure_rear_left": {
+        "value": 2.5,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "tirepressure_rear_right": {
+        "value": 2.5,
+        "unit": "BAR",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "soc": {
+        "value": 72,
+        "unit": "PERCENT",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      },
+      "rangeelectric": {
+        "value": 356,
+        "unit": "KILOMETERS",
+        "metadata": {
+          "timestamp": {
+            "seconds": 1796987100,
+            "nanos": 0
+          },
+          "status": "VALUE_SET"
+        }
+      }
+    }
+  },
+  "vepByVehicle": {
+    "DEMO-EQE": {
+      "demoChargingProfile": {
+        "string_value": "Carga doméstica",
+        "changed": true
+      }
+    }
+  }
+}
