@@ -50,7 +50,7 @@ jobs:
         run: |
           apt-get update -q
           apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
-            libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev dbus gnome-keyring
+            libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev dbus gnome-keyring libsecret-tools
 
       - name: Check generated image resources
         run: |
@@ -67,7 +67,12 @@ jobs:
         env:
           LANGUAGE: es
           LANG: es_ES.UTF-8
+        # Unlocking with a password creates the login keyring that libsecret stores into.
         run: |
           dbus-run-session -- sh -c '
-            printf "" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+            set -e
+            printf "ci-keyring" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+            printf "check" | secret-tool store --label="CI keyring check" merche ci
+            test "$(secret-tool lookup merche ci)" = check
+            secret-tool clear merche ci
             swift test'
