@@ -475,6 +475,47 @@ final class LinuxTests: XCTestCase {
         g_object_unref(UnsafeMutableRawPointer(service))
     }
 
+    /// Closing File → Local telemetry history while it reads the database must not leave
+    /// the read to update the destroyed window. It used to keep the archive alive and log
+    /// GTK criticals from its destroyed content box.
+    @MainActor
+    func testClosingTheArchiveDuringItsReadLeavesItsWidgetsAlone() async throws {
+        try GTKTestSupport.start()
+        let suite = "com.merche.pruebas." + UUID().uuidString
+        let directory = FileManager.default.temporaryDirectory.appending(path: suite)
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        let store = GarageStore(directory: directory, defaults: defaults)
+        var finishRead: CheckedContinuation<[HistoryVehicle], Error>?
+        weak var archive: TelemetryArchiveWindow?
+        let window: Widget = try {
+            let opened = TelemetryArchiveWindow(store: store, parent: nil) {
+                try await withCheckedThrowingContinuation { finishRead = $0 }
+            }
+            opened.present()
+            archive = opened
+            return try XCTUnwrap(opened.window)
+        }()
+        for _ in 0..<100 where finishRead == nil {
+            GTKTestSupport.drain()
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        let read = try XCTUnwrap(finishRead, "The archive didn't start reading")
+        gtk_window_destroy(cast(window))
+        GTKTestSupport.drain()
+        let criticals = GTKTestSupport.criticals
+        read.resume(returning: [])
+        for _ in 0..<20 {
+            GTKTestSupport.drain()
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        XCTAssertEqual(GTKTestSupport.criticals, criticals, "GTK logged criticals")
+        XCTAssertNil(archive, "The closed window should release the archive")
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

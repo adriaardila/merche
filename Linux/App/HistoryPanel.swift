@@ -42,28 +42,32 @@ enum HistoryPanel {
     /// Opens the local telemetry history window, which works offline.
     static func presentArchive(main: MainWindow) {
         // The window keeps the archive alive once it's presented.
-        let archive = TelemetryArchiveWindow(main: main)
+        let archive = TelemetryArchiveWindow(store: main.store, parent: main.window)
         archive.present()
     }
 }
 
 /// File → Local telemetry history, like TelemetryArchive on macOS.
 @MainActor
-private final class TelemetryArchiveWindow {
-    private let window: Widget
+final class TelemetryArchiveWindow {
+    let window: Widget
     private let content = UI.vbox(spacing: 16)
     private let store: GarageStore
     private let initialVehicle: String?
+    private let load: () async throws -> [HistoryVehicle]
 
-    init(main: MainWindow) {
-        store = main.store
-        initialVehicle = main.store.selected
+    /// `load` reads the vehicles with saved telemetry; tests replace it to control when it finishes.
+    init(store: GarageStore, parent: Widget?, load: (() async throws -> [HistoryVehicle])? = nil) {
+        self.store = store
+        let history = store.telemetryHistory
+        self.load = load ?? { try await history.vehicles() }
+        initialVehicle = store.selected
         window = adw_window_new()!
         gtk_window_set_title(cast(window), tr("Histórico local de telemetría"))
         gtk_window_set_default_size(cast(window), 760, 580)
         gtk_widget_set_size_request(window, 620, 450)
         gtk_window_set_modal(cast(window), 1)
-        gtk_window_set_transient_for(cast(window), cast(main.window))
+        if let parent { gtk_window_set_transient_for(cast(window), cast(parent)) }
         let toolbar = adw_toolbar_view_new()!
         adw_toolbar_view_add_top_bar(cast(toolbar), adw_header_bar_new())
         UI.margins(content, 22)
@@ -83,12 +87,15 @@ private final class TelemetryArchiveWindow {
         gtk_widget_set_vexpand(spinner, 1)
         UI.append(content, spinner)
         gtk_window_present(cast(window))
+        // Don't keep the archive alive across the read: if the window closes meanwhile,
+        // GTK has destroyed its widgets, and the result has nowhere to go.
+        let load = load
         Task { [weak self] in
-            guard let self else { return }
             do {
-                self.show(try await self.store.telemetryHistory.vehicles())
+                let vehicles = try await load()
+                self?.show(vehicles)
             } catch {
-                self.message(error.localizedDescription, nil)
+                self?.message(error.localizedDescription, nil)
             }
         }
     }
