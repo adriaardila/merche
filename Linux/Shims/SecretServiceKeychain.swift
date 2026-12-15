@@ -42,7 +42,7 @@ extension MercedesKeychain {
         for item in existing where item["session"] != attributes["session"] {
             var old = query
             old["session"] = item["session"]
-            try SecretStorage.clear(old)
+            try clear(old)
         }
     }
 
@@ -60,12 +60,24 @@ extension MercedesKeychain {
     func delete(sessionID: UUID? = nil) throws {
         var attributes = query
         if let sessionID { attributes["session"] = sessionID.uuidString }
+        try clear(attributes)
+    }
+
+    /// The Secret Service deletes only unlocked items, and leaves those in a locked collection
+    /// without an error. Check that none remain, so sign-out never pretends to succeed.
+    private func clear(_ attributes: [String: String]) throws {
         try SecretStorage.clear(attributes)
+        guard try SecretStorage.search(attributes).isEmpty else { throw KeyringLocked() }
     }
 
     private func encode(_ session: SavedSession) throws -> String {
         String(decoding: try JSONEncoder().encode(session), as: UTF8.self)
     }
+}
+
+/// A session stayed in the keyring because its collection is locked.
+struct KeyringLocked: LocalizedError {
+    var errorDescription: String? { tr("El llavero está bloqueado. Desbloquéalo y vuelve a intentarlo.") }
 }
 
 /// Thin wrapper over libsecret's synchronous API, or an in-memory store for the demo.

@@ -308,6 +308,7 @@
 "El canal del vehículo está desconectado. Pulsa Actualizar para volver a conectarlo." = "Der Fahrzeugkanal ist getrennt. Klicke auf „Aktualisieren“, um die Verbindung wiederherzustellen.";
 "El histórico se crea al recibir lecturas de Mercedes me." = "Der Verlauf beginnt mit den ersten Messwerten von Mercedes me.";
 "El identificador del vehículo no es válido para esta consulta." = "Ungültige Fahrzeugkennung für diese Abfrage.";
+"El llavero está bloqueado. Desbloquéalo y vuelve a intentarlo." = "Der Schlüsselbund ist gesperrt. Entsperre ihn und versuche es erneut.";
 "El mando o sus condiciones han cambiado. Pulsa Actualizar para volver a consultar los mandos." = "Die Funktion oder ihre Voraussetzungen haben sich geändert. Klicke auf „Aktualisieren“, um die Steuerung neu zu laden.";
 "El servicio devolvió datos con un formato inesperado." = "Der Dienst hat Daten in einem unerwarteten Format zurückgegeben.";
 "El servicio rechazó las credenciales de acceso." = "Der Dienst hat die Anmeldedaten abgelehnt.";

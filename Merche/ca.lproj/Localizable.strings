@@ -308,6 +308,7 @@
 "El canal del vehículo está desconectado. Pulsa Actualizar para volver a conectarlo." = "El canal del vehicle està desconnectat. Prem Actualitza per tornar-lo a connectar.";
 "El histórico se crea al recibir lecturas de Mercedes me." = "L’historial es crea en rebre lectures de Mercedes me.";
 "El identificador del vehículo no es válido para esta consulta." = "L’identificador del vehicle no és vàlid per a aquesta consulta.";
+"El llavero está bloqueado. Desbloquéalo y vuelve a intentarlo." = "El clauer està bloquejat. Desbloqueja'l i torna-ho a provar.";
 "El mando o sus condiciones han cambiado. Pulsa Actualizar para volver a consultar los mandos." = "El comandament o les condicions han canviat. Prem Actualitza per tornar a consultar els comandaments.";
 "El servicio devolvió datos con un formato inesperado." = "El servei ha retornat dades amb un format inesperat.";
 "El servicio rechazó las credenciales de acceso." = "El servei ha rebutjat les credencials d’accés.";

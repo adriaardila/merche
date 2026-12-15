@@ -1,5 +1,6 @@
 #if os(Linux)
 import CAdwaita
+import CSecret
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
@@ -399,6 +400,79 @@ final class LinuxTests: XCTestCase {
         let map = try XCTUnwrap(VehicleMapView.widget(vehicle: vehicle, location: location, silhouette: nil))
         g_object_ref_sink(UnsafeMutableRawPointer(map))
         g_object_unref(UnsafeMutableRawPointer(map))
+    }
+
+    /// Signing out while the keyring is locked must report it and keep the account, not
+    /// leave the session behind silently. It locks a keyring, so it runs in its own D-Bus
+    /// session with its own GNOME Keyring and a scratch home: never the desktop's.
+    func testSignOutReportsALockedKeyring() throws {
+        let tools = ["dbus-run-session", "gnome-keyring-daemon"].map { tool in
+            ["/usr/bin", "/bin"].contains { FileManager.default.isExecutableFile(atPath: "\($0)/\(tool)") }
+        }
+        guard !tools.contains(false) else {
+            if ProcessInfo.processInfo.environment["CI"] != nil { return XCTFail("CI needs dbus and gnome-keyring") }
+            throw XCTSkip("Needs dbus-run-session and gnome-keyring-daemon")
+        }
+        let folder = FileManager.default.temporaryDirectory.appending(path: "merche-llavero-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        var environment = ["PATH": "/usr/bin:/bin", "LANGUAGE": "es", "LANG": "C.UTF-8",
+                           "MERCHE_KEYRING_STEP": "1", "MERCHE_KEYRING_PASSWORD": "prueba-" + UUID().uuidString]
+        for (name, path) in [("HOME", "home"), ("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"),
+                             ("XDG_CACHE_HOME", "cache"), ("XDG_RUNTIME_DIR", "run")] {
+            let url = folder.appending(path: path)
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+            environment[name] = url.path
+        }
+        let binary = try FileManager.default.destinationOfSymbolicLink(atPath: "/proc/self/exe")
+        let child = Process()
+        child.executableURL = URL(filePath: "/usr/bin/env")
+        child.arguments = ["dbus-run-session", "--", "sh", "-c",
+                           #"printf %s "$MERCHE_KEYRING_PASSWORD" | gnome-keyring-daemon --unlock --components=secrets >/dev/null && exec "$0" "$1""#,
+                           binary, "MercheTests.LinuxTests/testLockedKeyringInChildProcess"]
+        child.environment = environment
+        let output = Pipe()
+        child.standardOutput = output
+        child.standardError = output
+        try child.run()
+        let text = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        child.waitUntilExit()
+        XCTAssertEqual(child.terminationStatus, 0, text)
+        XCTAssertTrue(text.contains("Executed 1 test, with 0 failures"), text)
+    }
+
+    /// The private keyring part of testSignOutReportsALockedKeyring. It does nothing in a normal test run.
+    @MainActor
+    func testLockedKeyringInChildProcess() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["MERCHE_KEYRING_STEP"] != nil else { return }
+        let suite = "com.merche.pruebas." + UUID().uuidString
+        let keychain = MercedesKeychain(service: suite)
+        let saved = SavedSession(clientID: "cliente", sessionID: UUID(),
+                                 tokens: .init(access_token: "sintetico", token_type: "Bearer", expires_in: 3600, refresh_token: nil),
+                                 expiresAt: .distantFuture)
+        try keychain.forAccount("cuenta").save(saved)
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        let store = GarageStore(directory: FileManager.default.temporaryDirectory.appending(path: suite), defaults: defaults)
+        store.prepareAccount("cuenta")
+
+        // Lock the default collection, as after a screen lock or a timeout.
+        var error: UnsafeMutablePointer<GError>?
+        let service = try XCTUnwrap(secret_service_get_sync(SECRET_SERVICE_NONE, nil, &error))
+        let collection = try XCTUnwrap(secret_collection_for_alias_sync(service, "default", SECRET_COLLECTION_NONE, nil, &error))
+        let objects = g_list_append(nil, UnsafeMutableRawPointer(collection))
+        XCTAssertNotEqual(secret_service_lock_sync(service, objects, nil, nil, &error), 0)
+        XCTAssertNil(error)
+        XCTAssertNotEqual(secret_collection_get_locked(collection), 0)
+
+        let access = MercedesSignIn(keychain: keychain)
+        access.signOut(in: store, account: "cuenta")
+        XCTAssertEqual(store.warning, KeyringLocked().localizedDescription)
+        XCTAssertEqual(store.accounts.map(\.id), ["cuenta"])
+        XCTAssertEqual(try keychain.accounts(), ["cuenta"])
+
+        g_list_free(objects)
+        g_object_unref(UnsafeMutableRawPointer(collection))
+        g_object_unref(UnsafeMutableRawPointer(service))
     }
 
     func testSHA256MatchesKnownDigest() {
