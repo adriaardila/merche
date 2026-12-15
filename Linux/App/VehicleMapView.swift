@@ -11,7 +11,24 @@ enum VehicleMapView {
     private static var states: [String: MapState] = [:]
     private static var stylesLoaded = false
 
+    /// The largest latitude Web Mercator tiles cover.
+    static let maximumLatitude = 85.051_128_78
+
+    /// Web Mercator pixel coordinates at `zoom`, or nil outside the range the tiles cover.
+    static func project(latitude: Double, longitude: Double, zoom: Int) -> (x: Double, y: Double)? {
+        guard latitude.isFinite, longitude.isFinite, abs(latitude) <= maximumLatitude, abs(longitude) <= 180 else { return nil }
+        let scale = MapTiles.size * pow(2, Double(zoom))
+        let radians = latitude * .pi / 180
+        let x = (longitude + 180) / 360 * scale
+        let y = (1 - log(tan(radians) + 1 / cos(radians)) / .pi) / 2 * scale
+        guard x.isFinite, y.isFinite else { return nil }
+        return (x, y)
+    }
+
+    /// The map, or nil for a location outside Web Mercator's range (beyond about ±85.05°),
+    /// where the Summary page shows the coordinates as text instead.
     static func widget(vehicle: Vehicle, location: VehicleLocation, silhouette: Data?) -> Widget? {
+        guard project(latitude: location.latitude, longitude: location.longitude, zoom: 0) != nil else { return nil }
         if !stylesLoaded {
             stylesLoaded = true
             UI.loadStyles("""
@@ -174,18 +191,10 @@ private final class MapCanvas {
         gtk_widget_queue_draw(area)
     }
 
-    /// Web Mercator pixel coordinates at `zoom`.
-    private func world(_ zoom: Int) -> (x: Double, y: Double) {
-        let scale = MapTiles.size * pow(2, Double(zoom))
-        let latitude = location.latitude * .pi / 180
-        let x = (location.longitude + 180) / 360 * scale
-        let y = (1 - log(tan(latitude) + 1 / cos(latitude)) / .pi) / 2 * scale
-        return (x, y)
-    }
-
     private func draw(_ cr: OpaquePointer, width: Double, height: Double) {
         let zoom = state.zoom
-        let vehicle = world(zoom)
+        // VehicleMapView.widget shows no map for locations the tiles don't cover.
+        guard let vehicle = VehicleMapView.project(latitude: location.latitude, longitude: location.longitude, zoom: zoom) else { return }
         let left = vehicle.x + state.offset.x - width / 2, top = vehicle.y + state.offset.y - height / 2
         let tiles = Int(pow(2, Double(zoom)))
 

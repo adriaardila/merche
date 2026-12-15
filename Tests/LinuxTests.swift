@@ -355,6 +355,38 @@ final class LinuxTests: XCTestCase {
         GTKTestSupport.drain()
     }
 
+    /// Web Mercator tiles stop at about ±85.05°. Beyond, such as at the poles, the map must
+    /// not be drawn, and the Summary page shows the coordinates as text instead.
+    @MainActor
+    func testMapSkipsLocationsOutsideWebMercator() throws {
+        func reading(_ value: Double) -> JSONValue {
+            .map(["value": .decimal(value), "metadata": .map(["status": .string("VALUE_SET"), "timestamp": .map(["seconds": .int(10)])])])
+        }
+        let vehicle = try JSONDecoder().decode(Vehicle.self, from: Data(#"{"vin":"PRUEBA","carline":"EQE 350+"}"#.utf8))
+        for latitude in [90.0, -90.0, 85.1] {
+            let pole = try XCTUnwrap(VehicleLocation(latitude: reading(latitude), longitude: reading(12)))
+            XCTAssertNil(VehicleMapView.project(latitude: pole.latitude, longitude: pole.longitude, zoom: 18), "\(latitude)")
+            XCTAssertNil(VehicleMapView.widget(vehicle: vehicle, location: pole, silhouette: nil), "\(latitude)")
+        }
+        XCTAssertNil(VehicleMapView.project(latitude: .nan, longitude: 0, zoom: 3))
+
+        let centre = try XCTUnwrap(VehicleMapView.project(latitude: 0, longitude: 0, zoom: 0))
+        XCTAssertEqual(centre.x, 128, accuracy: 0.001)
+        XCTAssertEqual(centre.y, 128, accuracy: 0.001)
+        // An ordinary location in Madrid, at the default zoom of 18.
+        let madrid = try XCTUnwrap(VehicleMapView.project(latitude: 40.4168, longitude: -3.7038, zoom: 18))
+        XCTAssertEqual(Int(madrid.x / 256), 128_374)
+        XCTAssertEqual(Int(madrid.y / 256), 98_844)
+        XCTAssertNotNil(VehicleMapView.project(latitude: VehicleMapView.maximumLatitude, longitude: 180, zoom: 19))
+
+        // The ordinary location gets a map. Building it needs GTK.
+        try GTKTestSupport.start()
+        let location = try XCTUnwrap(VehicleLocation(latitude: reading(40.4168), longitude: reading(-3.7038)))
+        let map = try XCTUnwrap(VehicleMapView.widget(vehicle: vehicle, location: location, silhouette: nil))
+        g_object_ref_sink(UnsafeMutableRawPointer(map))
+        g_object_unref(UnsafeMutableRawPointer(map))
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
