@@ -510,25 +510,28 @@ final class MercedesService {
                         pendingItems: @escaping @MainActor () -> Data,
                         result: @escaping @MainActor (CommandResult) -> Void,
                         receive: @escaping @MainActor (StatusEvent) -> Void) async throws {
-        let socket = SoupChannel(request: req, maximumMessageSize: 4 * 1024 * 1024, pingInterval: MercedesTiming.ping)
+        let ping = ChannelTiming.ping
+        let socket = SoupChannel(request: req, maximumMessageSize: 4 * 1024 * 1024, pingInterval: ping)
         let id = await log.start(.channel, req)
-        // Close the channel if pings go unanswered for two intervals.
-        let heartbeat = Task {
-            var answered = socket.pongs
-            while !Task.isCancelled {
-                do { try await Task.sleep(for: MercedesTiming.ping * 2) } catch { return }
-                let now = socket.pongs
-                if now == answered { return socket.close(failure: URLError(.timedOut)) }
-                answered = now
-            }
-        }
+        var heartbeat: Task<Void, Never>?
         defer {
-            heartbeat.cancel()
+            heartbeat?.cancel()
             socket.close()
         }
         do {
             try await withTaskCancellationHandler {
-                try await socket.open()
+                try await socket.open(timeout: ChannelTiming.handshake)
+                // Once open, close the channel if pings go unanswered for two intervals.
+                // libsoup sends the first ping one interval after the handshake.
+                heartbeat = Task {
+                    var answered = socket.pongs
+                    while !Task.isCancelled {
+                        do { try await Task.sleep(for: ping * 2) } catch { return }
+                        let now = socket.pongs
+                        if now == answered { return socket.close(failure: URLError(.timedOut)) }
+                        answered = now
+                    }
+                }
                 await log.update(id, tr("Canal abierto"), response: socket.response, sent: req)
                 await channel { data in try await socket.send(data) }
                 while !Task.isCancelled {

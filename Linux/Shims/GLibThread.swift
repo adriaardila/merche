@@ -9,7 +9,7 @@ final class GLibThread: @unchecked Sendable {
 
     let context: OpaquePointer
 
-    private init(name: String) {
+    init(name: String) {
         nonisolated(unsafe) let context = g_main_context_new()!
         self.context = context
         let thread = Thread {
@@ -89,14 +89,14 @@ func onSignal(_ instance: OpaquePointer?, _ signal: String, _ action: @escaping 
     connect(instance, signal, action as Function, thunk: unsafeBitCast(thunk, to: GCallback.self))
 }
 
-/// SoupWebsocketConnection::message: the frame type and its GBytes.
-func onWebSocketMessage(_ instance: OpaquePointer?, _ action: @escaping (Int32, Data) -> Void) {
-    typealias Function = (Int32, Data) -> Void
+/// SoupWebsocketConnection::message: the type and the bytes of a complete message, after
+/// libsoup joins its fragments. The buffer is valid only during the call.
+func onWebSocketMessage(_ instance: OpaquePointer?, _ action: @escaping (Int32, UnsafeRawBufferPointer) -> Void) {
+    typealias Function = (Int32, UnsafeRawBufferPointer) -> Void
     let thunk: @convention(c) (OpaquePointer?, Int32, OpaquePointer?, UnsafeMutableRawPointer?) -> Void = { _, type, bytes, data in
         var size: gsize = 0
         let start = g_bytes_get_data(bytes, &size)
-        let message = start.map { Data(bytes: $0, count: Int(size)) } ?? Data()
-        (signalHandler(data) as Function)(type, message)
+        (signalHandler(data) as Function)(type, UnsafeRawBufferPointer(start: start, count: start == nil ? 0 : Int(size)))
     }
     connect(instance, "message", action as Function, thunk: unsafeBitCast(thunk, to: GCallback.self))
 }

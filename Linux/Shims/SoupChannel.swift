@@ -11,13 +11,14 @@ import FoundationNetworking
 ///
 /// The libsoup objects live on `GLibThread.shared`. Like the macOS channel, the
 /// connection sends the request's headers, refuses redirects and limits messages to
-/// `maximumMessageSize`. libsoup sends a ping every `pingInterval` seconds, and
-/// `checkHeartbeat` closes a channel whose pings go unanswered.
+/// `maximumMessageSize`, counting a fragmented message as a whole. libsoup sends a ping
+/// every `pingInterval` seconds; the caller closes a channel whose pings go unanswered.
 final class SoupChannel: @unchecked Sendable {
     private struct Shared {
         var response: HTTPURLResponse?
         var pongs = 0
         var failure: Error?
+        var opened = false
     }
 
     private let request: URLRequest
@@ -63,12 +64,22 @@ final class SoupChannel: @unchecked Sendable {
         }
     }
 
-    /// Opens the connection. A handshake answered with 400–599 throws `AppError.http`.
-    func open() async throws {
+    /// Opens the connection. A handshake answered with 400–599 throws `AppError.http`, and
+    /// one that takes longer than `timeout` throws `URLError(.timedOut)`, so the caller retries.
+    func open(timeout: Duration) async throws {
+        let timer = Task { [weak self] in
+            do { try await Task.sleep(for: timeout) } catch { return }
+            guard let self, !self.shared.withLock({ $0.opened }) else { return }
+            self.close(failure: URLError(.timedOut))
+        }
+        defer { timer.cancel() }
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             worker.run { self.start(continuation) }
         }
     }
+
+    /// Why the channel is closing: what `close(failure:)` recorded, or a cancellation.
+    private var closingFailure: Error { shared.withLock { $0.failure } ?? CancellationError() }
 
     /// The next binary message. Throws once the channel closes.
     func receive() async throws -> Data {
@@ -110,7 +121,7 @@ final class SoupChannel: @unchecked Sendable {
     // MARK: - Worker thread
 
     private func start(_ continuation: CheckedContinuation<Void, Error>) {
-        guard !closing else { return continuation.resume(throwing: CancellationError()) }
+        guard !closing else { return continuation.resume(throwing: closingFailure) }
         guard let url = request.url, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
             return continuation.resume(throwing: URLError(.badURL))
         }
@@ -170,15 +181,21 @@ final class SoupChannel: @unchecked Sendable {
         }
         guard let connection else {
             let text = takeErrorMessage(error) ?? tr("No se pudo abrir el canal.")
-            if closing { return continuation.resume(throwing: CancellationError()) }
+            if closing { return continuation.resume(throwing: closingFailure) }
             if (400...599).contains(status) { return continuation.resume(throwing: AppError.http(status)) }
             return continuation.resume(throwing: URLError(.cannotConnectToHost, userInfo: [NSLocalizedDescriptionKey: text]))
         }
         self.connection = connection
         soup_websocket_connection_set_max_incoming_payload_size(connection, guint64(maximumMessageSize))
         soup_websocket_connection_set_keepalive_interval(connection, pingInterval)
-        onWebSocketMessage(connection) { [weak self] type, data in
-            if type == Int32(SOUP_WEBSOCKET_DATA_BINARY.rawValue) { self?.sink.yield(data) }
+        // libsoup limits each frame. Limit the whole message too, before copying it.
+        let limit = maximumMessageSize
+        onWebSocketMessage(connection) { [weak self] type, bytes in
+            guard let self, type == Int32(SOUP_WEBSOCKET_DATA_BINARY.rawValue) else { return }
+            guard bytes.count <= limit else {
+                return self.close(failure: URLError(.dataLengthExceedsMaximum))
+            }
+            self.sink.yield(Data(bytes))
         }
         onSignal(connection, "pong") { [weak self] _ in self?.shared.withLock { $0.pongs += 1 } }
         onSignal(connection, "error") { [weak self] error in
@@ -190,8 +207,9 @@ final class SoupChannel: @unchecked Sendable {
         onSignal(connection, "closed") { [weak self] in self?.finish() }
         if closing {
             soup_websocket_connection_close(connection, 1001, nil)
-            return continuation.resume(throwing: CancellationError())
+            return continuation.resume(throwing: closingFailure)
         }
+        shared.withLock { $0.opened = true }
         continuation.resume()
     }
 
@@ -207,5 +225,15 @@ final class SoupChannel: @unchecked Sendable {
 enum ChannelTLS {
     /// A PEM file of certificates that replaces the system's trusted authorities.
     nonisolated(unsafe) static var trustedCertificateFile: String?
+}
+#endif
+
+#if os(Linux)
+/// The live channel's timing on Linux. Tests shorten it.
+enum ChannelTiming {
+    /// How often libsoup pings the server.
+    nonisolated(unsafe) static var ping = MercedesTiming.ping
+    /// How long the handshake may take, like a request's default timeout on macOS.
+    nonisolated(unsafe) static var handshake: Duration = .seconds(60)
 }
 #endif
