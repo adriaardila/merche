@@ -118,6 +118,7 @@ private final class SettingsDialog {
                      access.objectWillChange.observe { [weak self] in MainActor.assumeIsolated { self?.scheduleAccounts() } }]
         on(dialog, "closed") { [weak self] in
             self?.observers = []
+            self?.store.savePreferences()
             closed()
         }
         adw_dialog_present(cast(dialog), main.window)

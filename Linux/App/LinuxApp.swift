@@ -62,6 +62,13 @@ public enum LinuxApp {
             }
         }
         on(app, "shutdown") { main?.shutdown() }
+        // Quit normally on SIGTERM, SIGINT and SIGHUP, such as at logout, so shutdown saves preferences.
+        for signal in [SIGTERM, SIGINT, SIGHUP] {
+            g_unix_signal_add(signal, { app in
+                g_application_quit(app?.assumingMemoryBound(to: GApplication.self))
+                return 1 // G_SOURCE_CONTINUE
+            }, UnsafeMutableRawPointer(app))
+        }
         return g_application_run(cast(app), 0, nil)
     }
 

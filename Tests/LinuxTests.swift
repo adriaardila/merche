@@ -205,6 +205,63 @@ final class LinuxTests: XCTestCase {
         XCTAssertEqual(GTKTestSupport.criticals, criticals, "GTK logged criticals")
     }
 
+    /// The imported snapshot opens again at the next launch, and stays closed once closed.
+    /// Each step runs in its own process, as separate launches of the app would.
+    func testSnapshotChoiceSurvivesRelaunch() throws {
+        let suite = "com.merche.pruebas." + UUID().uuidString
+        let folder = FileManager.default.temporaryDirectory.appending(path: suite)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let plist = folder.appending(path: "config/\(suite).plist")
+        for step in ["import", "reopen", "closed"] {
+            let child = Process()
+            child.executableURL = URL(filePath: "/proc/self/exe")
+            child.arguments = ["MercheTests.LinuxTests/testPreferencesInChildProcess"]
+            var environment = ProcessInfo.processInfo.environment
+            environment["MERCHE_PREFERENCES_STEP"] = step
+            environment["MERCHE_PREFERENCES_DIR"] = folder.path
+            environment["MERCHE_PREFERENCES_SUITE"] = suite
+            environment["XDG_CONFIG_HOME"] = folder.appending(path: "config").path
+            child.environment = environment
+            let output = Pipe()
+            child.standardOutput = output
+            child.standardError = output
+            try child.run()
+            let text = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+            child.waitUntilExit()
+            XCTAssertEqual(child.terminationStatus, 0, "\(step):\n\(text)")
+            XCTAssertTrue(text.contains("Executed 1 test, with 0 failures"), "\(step):\n\(text)")
+            let saved = (try? Data(contentsOf: plist)).flatMap {
+                try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String: Any]
+            }
+            // The second launch closes the snapshot, so only the first leaves it saved.
+            XCTAssertEqual(saved?["ultimaImportacion"] as? String, step == "import" ? "Sample Garage.json" : nil, step)
+        }
+    }
+
+    /// One launch of testSnapshotChoiceSurvivesRelaunch. It does nothing in a normal test run.
+    @MainActor
+    func testPreferencesInChildProcess() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let step = environment["MERCHE_PREFERENCES_STEP"], let folder = environment["MERCHE_PREFERENCES_DIR"],
+              let suite = environment["MERCHE_PREFERENCES_SUITE"] else { return }
+        MercedesKeychain.useMemoryStorage()
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        let store = GarageStore(directory: URL(filePath: folder).appending(path: "datos"), defaults: defaults)
+        switch step {
+        case "import":
+            XCTAssertEqual(store.source, .empty)
+            try store.openSnapshot(try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json")))
+        case "reopen":
+            XCTAssertEqual(store.source, .file("Sample Garage.json"))
+            XCTAssertFalse(store.garage.vehicles.isEmpty)
+            store.closeSnapshot(access: MercedesSignIn(keychain: MercedesKeychain(service: suite)))
+            XCTAssertEqual(store.source, .empty)
+        default:
+            XCTAssertEqual(store.source, .empty)
+            XCTAssertTrue(store.garage.vehicles.isEmpty)
+        }
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

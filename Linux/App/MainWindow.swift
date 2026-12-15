@@ -226,7 +226,7 @@ final class MainWindow {
 
     func importSnapshot(_ url: URL) {
         do {
-            try store.importSnapshot(url)
+            try store.openSnapshot(url)
         } catch {
             toast(error.localizedDescription)
         }
@@ -237,7 +237,7 @@ final class MainWindow {
         if DemoService.isActive {
             Task { await DemoService.closeFile(access: access) }
         } else {
-            access.closeFile(in: store)
+            store.closeSnapshot(access: access)
         }
     }
 
@@ -301,6 +301,7 @@ final class MainWindow {
         vehicleTasks?.tasks.forEach { $0.cancel() }
         SnapshotStore.waitForWrites()
         store.telemetryHistory.waitForWrites()
+        store.savePreferences()
         DemoService.finish()
     }
 
