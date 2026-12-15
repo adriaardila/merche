@@ -237,7 +237,7 @@ xcodebuild -project Merche.xcodeproj -scheme Merche \
   -parallel-testing-enabled NO test
 ```
 
-On Linux, `LANGUAGE=es swift test` runs the tests that don't depend on SwiftUI. The keychain tests need an unlocked Secret Service.
+On Linux, `LANGUAGE=es swift test` runs the tests that don't depend on SwiftUI. The keychain tests need an unlocked Secret Service, and the tests that build GTK widgets need a display; without one they're skipped, unless `MERCHE_REQUIRE_DISPLAY` is set, as on CI.
 
 The shared test scheme runs UI assertions in Spanish. To regenerate the Xcode project and `Info.plist` after changing [project.yml](project.yml), run `xcodegen generate` with XcodeGen installed.
 
