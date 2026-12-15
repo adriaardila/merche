@@ -31,7 +31,6 @@ public enum LinuxApp {
             if let main { return gtk_window_present(cast(main.window)) }
             UI.loadStyles(styles)
             Assets.installIcons()
-            SettingsWindow.applyAppearance()
             let window = MainWindow(application: app)
             main = window
             addActions(app, window)

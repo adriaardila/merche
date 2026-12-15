@@ -13,9 +13,19 @@ final class MainWindow {
     /// With MERCHE_DEMO, its sessions stay in memory: see DemoService.makeStore.
     let access = MercedesSignIn()
 
+    /// The preferences of the open store: the demo's own with MERCHE_DEMO, otherwise the user's.
+    private(set) static var preferences = UserDefaults.standard
+
     /// Mirrors macOS's debug mode: the Advanced setting, or MERCHE_DEBUG.
-    static var debug: Bool {
-        ProcessInfo.processInfo.environment["MERCHE_DEBUG"] != nil || UserDefaults.standard.bool(forKey: "modoDepuracion")
+    static var debug: Bool { debugging(in: preferences) }
+
+    static func debugging(in defaults: UserDefaults) -> Bool {
+        ProcessInfo.processInfo.environment["MERCHE_DEBUG"] != nil || defaults.bool(forKey: "modoDepuracion")
+    }
+
+    /// Whether the sidebar names each vehicle's account, as the General setting chooses.
+    static func showsAccount(in defaults: UserDefaults) -> Bool {
+        defaults.object(forKey: "mostrarCuenta") as? Bool ?? true
     }
 
     private let toasts: Widget
@@ -49,6 +59,8 @@ final class MainWindow {
     private var vehicleTasks: (key: String, tasks: [Task<Void, Never>])?
 
     init(application: UnsafeMutablePointer<AdwApplication>) {
+        Self.preferences = store.defaults
+        SettingsWindow.applyAppearance(store.defaults)
         window = adw_application_window_new(cast(application))!
         gtk_window_set_title(cast(window), "Merche")
         gtk_window_set_default_size(cast(window), 1140, 770)
@@ -401,7 +413,7 @@ final class MainWindow {
 
     private func renderSidebar() {
         let vehicles = store.garage.vehicles
-        let showAccount = UserDefaults.standard.object(forKey: "mostrarCuenta") as? Bool ?? true
+        let showAccount = Self.showsAccount(in: store.defaults)
         let listing = vehicles.map { [$0.id, $0.licensePlate ?? $0.name, showAccount ? store.account(for: $0.id)?.name ?? "" : ""].joined(separator: "|") }
         updatingSelection = true
         defer { updatingSelection = false }

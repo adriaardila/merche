@@ -84,7 +84,12 @@ enum Language: String, CaseIterable {
 // on other queues. Switching languages preserves the windows and the session.
 @Observable
 final class LanguagePreferences {
+    #if os(Linux)
+    // The Linux demo replaces it with one that keeps its choice in the demo's preferences.
+    nonisolated(unsafe) static var shared = LanguagePreferences()
+    #else
     static let shared = LanguagePreferences()
+    #endif
     private let defaults: UserDefaults
     private let key: String
     private let language: OSAllocatedUnfairLock<Language>

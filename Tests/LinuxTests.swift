@@ -516,6 +516,77 @@ final class LinuxTests: XCTestCase {
         XCTAssertNil(archive, "The closed window should release the archive")
     }
 
+    /// The demo keeps its settings to itself: its language, debug mode and account names
+    /// work while it runs, and the next normal launch still has the user's choices.
+    /// Each launch is its own process, with a scratch preferences folder.
+    func testDemoKeepsItsPreferencesToItself() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "merche-ajustes-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let config = folder.appending(path: "config")
+        func savedLanguages() -> [String] {
+            let files = (try? FileManager.default.contentsOfDirectory(at: config, includingPropertiesForKeys: nil)) ?? []
+            return files.compactMap { file in
+                (try? Data(contentsOf: file)).flatMap { try? PropertyListSerialization.propertyList(from: $0, format: nil) as? [String: Any] }?["idioma"] as? String
+            }
+        }
+        for step in ["normal", "demo", "again"] {
+            let child = Process()
+            child.executableURL = URL(filePath: "/proc/self/exe")
+            child.arguments = ["MercheTests.LinuxTests/testDemoPreferencesInChildProcess"]
+            var environment = ProcessInfo.processInfo.environment
+            environment["MERCHE_DEBUG"] = nil
+            environment["MERCHE_DEMO_PREFERENCES_STEP"] = step
+            environment["MERCHE_DEMO_PREFERENCES_DIR"] = folder.path
+            environment["XDG_CONFIG_HOME"] = config.path
+            child.environment = environment
+            let output = Pipe()
+            child.standardOutput = output
+            child.standardError = output
+            try child.run()
+            let text = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+            child.waitUntilExit()
+            XCTAssertEqual(child.terminationStatus, 0, "\(step):\n\(text)")
+            XCTAssertTrue(text.contains("Executed 1 test, with 0 failures"), "\(step):\n\(text)")
+            // Only the user's French choice reaches the disk.
+            XCTAssertEqual(savedLanguages(), ["fr"], step)
+        }
+    }
+
+    /// One launch of testDemoKeepsItsPreferencesToItself. It does nothing in a normal test run.
+    @MainActor
+    func testDemoPreferencesInChildProcess() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let step = environment["MERCHE_DEMO_PREFERENCES_STEP"], let folder = environment["MERCHE_DEMO_PREFERENCES_DIR"] else { return }
+        let store = GarageStore(directory: URL(filePath: folder).appending(path: "datos"), defaults: .standard)
+        switch step {
+        case "normal":
+            LanguagePreferences.shared.selection = .fr
+            store.savePreferences()
+        case "demo":
+            XCTAssertEqual(LanguagePreferences.shared.selection, .fr)
+            let demo = try XCTUnwrap(DemoService.makeStore(enabled: true))
+            defer { MercedesKeychain.useMemoryStorage(false) }
+            XCTAssertNil(LanguagePreferences.shared.selection, "The demo starts with its own preferences")
+            // As the language picker and the Settings switches do.
+            LanguagePreferences.shared.selection = .de
+            XCTAssertEqual(Language.current, .de)
+            demo.defaults.set(true, forKey: "modoDepuracion")
+            demo.defaults.set(false, forKey: "mostrarCuenta")
+            XCTAssertTrue(MainWindow.debugging(in: demo.defaults))
+            XCTAssertFalse(MainWindow.showsAccount(in: demo.defaults))
+            XCTAssertFalse(MainWindow.debugging(in: .standard))
+            XCTAssertTrue(MainWindow.showsAccount(in: .standard))
+            // MainWindow.shutdown.
+            demo.savePreferences()
+            DemoService.finish()
+            XCTAssertEqual(LanguagePreferences.shared.selection, .fr)
+        default:
+            XCTAssertEqual(LanguagePreferences.shared.selection, .fr)
+            XCTAssertFalse(MainWindow.debugging(in: .standard))
+            XCTAssertTrue(MainWindow.showsAccount(in: .standard))
+        }
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

@@ -21,9 +21,9 @@ enum SettingsWindow {
     }
 
     /// Applies the saved theme and accent at startup.
-    static func applyAppearance() {
-        SettingsTheme(rawValue: UserDefaults.standard.string(forKey: "tema") ?? "")?.apply()
-        SettingsAccent(rawValue: UserDefaults.standard.string(forKey: "acento") ?? "")?.apply()
+    static func applyAppearance(_ defaults: UserDefaults) {
+        SettingsTheme(rawValue: defaults.string(forKey: "tema") ?? "")?.apply()
+        SettingsAccent(rawValue: defaults.string(forKey: "acento") ?? "")?.apply()
     }
 }
 
@@ -94,8 +94,8 @@ private final class SettingsDialog {
     private var observers: [ObservationToken] = []
     private var renderPending = false
     // Advanced: the identifiers being edited and the saved ones.
-    private var app = AppIdentifiers.read(from: .standard)
-    private var stored = AppIdentifiers.read(from: .standard)
+    private lazy var app = AppIdentifiers.read(from: defaults)
+    private lazy var stored = AppIdentifiers.read(from: defaults)
     private var advancedFooter: Widget?
     private var advancedButtons: (restore: Widget, discard: Widget, save: Widget)?
     private var entries: [(WritableKeyPath<AppIdentifiers, String>, Widget)] = []

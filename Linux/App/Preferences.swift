@@ -19,10 +19,12 @@ extension GarageStore {
         savePreferences()
     }
 
-    /// Writes this store's and the app's preferences to disk. The demo's are discarded.
+    /// Writes this store's and the app's preferences to disk. The demo saves nothing: its
+    /// preferences are discarded, and the user's stay as they were before the demo.
     func savePreferences() {
+        guard !DemoService.isActive else { return }
         UserDefaults.standard.synchronize()
-        if defaults !== UserDefaults.standard, !DemoService.isActive { defaults.synchronize() }
+        if defaults !== UserDefaults.standard { defaults.synchronize() }
     }
 }
 #endif

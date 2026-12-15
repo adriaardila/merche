@@ -24,6 +24,7 @@ enum DemoService {
     private static var store: GarageStore?
     private static var suite: String?
     private static var directory: URL?
+    private static var regularLanguage: LanguagePreferences?
     private static var observation: ObservationToken?
 
     /// With MERCHE_DEMO, a GarageStore whose services use the simulated transport; otherwise nil.
@@ -42,6 +43,9 @@ enum DemoService {
         Self.store = store
         Self.suite = suite
         Self.directory = directory
+        // Settings and the language picker write to the demo's preferences, not the user's.
+        regularLanguage = LanguagePreferences.shared
+        LanguagePreferences.shared = LanguagePreferences(defaults: defaults)
         return store
     }
 
@@ -58,6 +62,8 @@ enum DemoService {
         guard let store else { return }
         if let suite { store.defaults.removePersistentDomain(forName: suite) }
         if let directory { try? FileManager.default.removeItem(at: directory) }
+        if let regularLanguage { LanguagePreferences.shared = regularLanguage }
+        regularLanguage = nil
         Self.store = nil
     }
 
