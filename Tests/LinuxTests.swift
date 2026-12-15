@@ -157,10 +157,11 @@ final class LinuxTests: XCTestCase {
         XCTAssertEqual(store.accounts.map(\.id), ["demo-personal"])
         XCTAssertEqual(MercedesKeychain.secretServiceCalls, calls)
 
-        // The simulated transport answers every request and refuses real hosts.
+        // The simulated transport answers every request and refuses hosts outside the demo.
+        // An .invalid host proves it without reaching Mercedes me if this ever regresses.
         let session = DemoService.session()
         do {
-            _ = try await session.data(from: URL(string: "https://bff.emea-prod.mobilesdk.mercedes-benz.com/v2/vehicles")!)
+            _ = try await session.data(from: URL(string: "https://garaje.invalid/v2/vehicles")!)
             XCTFail("The demo transport let a request through")
         } catch let error as URLError {
             XCTAssertEqual(error.code, .cannotConnectToHost)
@@ -315,8 +316,9 @@ final class LinuxTests: XCTestCase {
         XCTAssertTrue(files.contains("telemetria.sqlite-wal"), "\(files)")
     }
 
-    /// A signal received after the Telemetry page opens becomes selectable in the history,
-    /// and the full catalogue offers every signal, while the chosen period stays.
+    /// A signal received after the Telemetry page opens must reach the history panel's
+    /// filter without switching vehicles, and the full catalogue must lift the filter, while
+    /// the chosen period stays. The page used to keep its first panel and filter.
     @MainActor
     func testHistoryFollowsNewSignalsAndTheCatalogue() async throws {
         try GTKTestSupport.start()
@@ -327,30 +329,38 @@ final class LinuxTests: XCTestCase {
         }
         await DemoService.connectAccounts()
         let vehicle = try XCTUnwrap(store.garage.vehicles.first { $0.identifiers.contains("DEMO-EQE") })
-        func received() -> Set<String>? {
-            let rows = SignalRow.create(typedReadings: store.data.statusByVehicle[vehicle.id] ?? [:],
-                                        vep: store.data.vepByVehicle?[vehicle.id] ?? [:], selection: .presentKeys)
-            return HistoryPanel.filter(VehicleCards(vehicle: vehicle, fields: rows, consumption: nil).rows, catalog: false)
-        }
-        let first = try XCTUnwrap(received())
-        XCTAssertNotNil(HistoryPanel.widget(store: store, vehicle: vehicle, receivedSignals: first))
+        store.selected = vehicle.id
+        let page = TelemetryPage()
+        g_object_ref_sink(UnsafeMutableRawPointer(page.widget))
+        defer { g_object_unref(UnsafeMutableRawPointer(page.widget)) }
+        page.store = store
+
+        page.render(vehicle)
+        let first = try XCTUnwrap(page.historyContent?.signals)
+        let firstPanel = try XCTUnwrap(page.history)
         let state = HistoryPanel.state(store: store, vehicle: vehicle.id)
         XCTAssertEqual(state.receivedSignals, first)
         state.range = .week
 
+        // A delta with a signal the EQE hadn't sent.
         let reading = try JSONDecoder().decode(JSONValue.self, from: Data(#"""
             {"value":61,"unit":"PERCENT","metadata":{"timestamp":{"seconds":1765000000,"nanos":0},"status":"VALUE_SET"}}
             """#.utf8))
         let change = StatusChange(identifier: "DEMO-EQE", full: false, readings: ["tanklevelpercent": reading])
         store.receive(StatusEvent(branch: .typed, sequence: nil, changes: [change]), account: "demo-personal")
-        let second = try XCTUnwrap(received())
+        page.render(vehicle)
+        let second = try XCTUnwrap(page.historyContent?.signals)
         XCTAssertTrue(second.isStrictSuperset(of: first), "\(second.subtracting(first))")
-        XCTAssertNotNil(HistoryPanel.widget(store: store, vehicle: vehicle, receivedSignals: second))
+        XCTAssertNotEqual(page.history, firstPanel)
         XCTAssertEqual(state.receivedSignals, second)
         XCTAssertEqual(state.range, .week)
 
-        XCTAssertNil(HistoryPanel.filter([], catalog: true))
-        XCTAssertNotNil(HistoryPanel.widget(store: store, vehicle: vehicle, receivedSignals: nil))
+        // The full catalogue offers every signal, as on macOS.
+        gtk_drop_down_set_selected(cast(page.selection), 1)
+        page.render(vehicle)
+        XCTAssertEqual(page.historyContent?.vehicle, vehicle.id)
+        XCTAssertNil(page.historyContent?.signals ?? nil)
+        XCTAssertNotNil(page.history)
         XCTAssertNil(state.receivedSignals)
         XCTAssertEqual(state.range, .week)
         GTKTestSupport.drain()

@@ -7,18 +7,21 @@ import Foundation
 @MainActor
 final class TelemetryPage {
     let widget: Widget
-    weak var main: MainWindow?
+    weak var main: MainWindow? { didSet { store = main?.store } }
+    /// The garage it shows. MainWindow sets it with `main`; tests set it alone.
+    weak var store: GarageStore?
     private let sections = UI.vbox(spacing: 16)
     private let grid = UI.vbox(spacing: 10)
     private let count: Widget
     private let search: Widget
-    private let selection: Widget
+    /// Received signals or the full catalogue.
+    let selection: Widget
     private var allStatuses = false
     private var comparison: String?
-    private var history: Widget?
+    private(set) var history: Widget?
     /// The vehicle and the signals the history panel offers. A new signal or the full
     /// catalogue rebuilds the panel, which keeps the chosen period.
-    private var historyContent: (vehicle: String, signals: Set<String>?)?
+    private(set) var historyContent: (vehicle: String, signals: Set<String>?)?
 
     init() {
         count = UI.label("", ["merche-mint", "monospace", "caption"], wrap: false)
@@ -74,13 +77,12 @@ final class TelemetryPage {
     }
 
     private func rerender() {
-        guard let vehicle = main?.store.vehicle else { return }
+        guard let vehicle = store?.vehicle else { return }
         render(vehicle)
     }
 
     func render(_ v: Vehicle) {
-        guard let main else { return }
-        let store = main.store
+        guard let store else { return }
         let typed = store.data.statusByVehicle[v.id] ?? [:], vep = store.data.vepByVehicle?[v.id] ?? [:]
         let fields = SignalRow.create(typedReadings: typed, vep: vep, selection: catalog ? .catalog : .presentKeys)
         let cards = VehicleCards(vehicle: v, fields: fields, consumption: store.data.consumptionByVehicle[v.id])
@@ -89,8 +91,8 @@ final class TelemetryPage {
             text.isEmpty || [row.key, row.title, row.kind ?? "", tr(row.branch), CardItem.find(row).map { tr($0.group.rawValue) } ?? ""]
                 .contains { $0.range(of: text, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
         }
-        let open: @MainActor (SignalRow) -> Void = { [weak main] row in
-            if let main { SignalDetailDialog.present(main: main, row: row) }
+        let open: @MainActor (SignalRow) -> Void = { [weak self] row in
+            if let main = self?.main { SignalDetailDialog.present(main: main, row: row) }
         }
         let points: (SignalRow) -> [GarageStore.Point] = { row in
             store.series(vehicle: v.id, branch: row.branch == "VEP" ? .vep : .typed, key: row.key)
