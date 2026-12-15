@@ -53,7 +53,7 @@ jobs:
           apt-get update -q
           apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
             libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libadwaita-1-dev libwebkitgtk-6.0-dev \
-            dbus gnome-keyring libsecret-tools
+            dbus gnome-keyring libsecret-tools xvfb xauth
 
       - name: Check generated image resources
         run: |
@@ -67,9 +67,13 @@ jobs:
       - name: Test
         # The tests expect Spanish, like the Xcode scheme. The keychain tests need a
         # Secret Service, so run them in a private D-Bus session with an unlocked keyring.
+        # The GTK tests run on a virtual X display, and fail rather than skip without one.
         env:
           LANGUAGE: es
           LANG: es_ES.UTF-8
+          GDK_BACKEND: x11
+          GSK_RENDERER: cairo
+          MERCHE_REQUIRE_DISPLAY: "1"
         # Unlocking with a password creates the login keyring that libsecret stores into.
         run: |
           dbus-run-session -- sh -c '
@@ -78,4 +82,4 @@ jobs:
             printf "check" | secret-tool store --label="CI keyring check" merche ci
             test "$(secret-tool lookup merche ci)" = check
             secret-tool clear merche ci
-            swift test'
+            xvfb-run -a swift test'

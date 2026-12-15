@@ -15,11 +15,12 @@ final class ControlsForm {
     private let account: String?
     private let uncertain: Bool
     private let schedule: CommandSchedule?
-    private weak var main: MainWindow?
+    private weak var store: GarageStore?
     private let onClose: () -> Void
 
     private let dialog: Widget
     private let dynamic = UI.vbox(spacing: 12)
+    /// Stays in the permanent layout below the fields, so a rebuild never frees it.
     private let inputErrorLabel = UI.label("", ["dim-label"])
     private let pinHint = UI.label(tr("El PIN debe tener cuatro cifras."), ["caption", "dim-label"])
     private var pinEntry: Widget?
@@ -62,9 +63,9 @@ final class ControlsForm {
             && contract.supportsPIN(contract.requiresPIN ? pin : nil) && inputError == nil
     }
 
-    init(main: MainWindow, vehicle: Vehicle, account: String?, control: CommandDefinition, contract: CommandContract,
+    init(store: GarageStore, parent: Widget?, vehicle: Vehicle, account: String?, control: CommandDefinition, contract: CommandContract,
          capability: CommandCapability, revision: UUID, uncertain: Bool, schedule: CommandSchedule?, onClose: @escaping () -> Void) {
-        self.main = main
+        self.store = store
         self.vehicle = vehicle
         self.account = account
         self.control = control
@@ -80,8 +81,18 @@ final class ControlsForm {
         adw_dialog_set_child(cast(dialog), layout())
         on(dialog, "closed") { [weak self] in self?.finish() }
         rebuild()
-        adw_dialog_present(cast(dialog), main.window)
+        adw_dialog_present(cast(dialog), parent)
         if isUpdate { fetchUpdates() }
+    }
+
+    /// The dialog and its validation message, for tests.
+    var widget: Widget { dialog }
+    var validationLabel: Widget { inputErrorLabel }
+
+    /// Chooses a value for a field of the first entry, as its picker does.
+    func choose(_ fieldID: String, _ value: String) {
+        guard let row = rows.first, let field = contract.offered(capability).first(where: { $0.0.id == fieldID })?.0 else { return }
+        set(row, field, value, rebuild: true)
     }
 
     func close() {
@@ -108,7 +119,8 @@ final class ControlsForm {
         UI.append(box, UI.label([vehicle.name, vehicle.licensePlate ?? vehicle.id, account].compactMap { $0 }.joined(separator: " · "),
                                 ["heading"]))
         for text in warnings() { UI.append(box, UI.label(text, [])) }
-        UI.append(box, dynamic)
+        gtk_widget_set_visible(inputErrorLabel, 0)
+        UI.append(box, dynamic, inputErrorLabel)
 
         if fullProfile {
             let toggle = gtk_check_button_new_with_label(tr("Sustituir el perfil semanal completo por estas entradas"))!
@@ -185,7 +197,7 @@ final class ControlsForm {
     // MARK: - State
 
     private func fetchUpdates() {
-        guard let center = main?.store.controls else { return }
+        guard let center = store?.controls else { return }
         let id = vehicle.id, revision = revision, control = control.id
         Task { @MainActor [weak self] in
             do {
@@ -202,7 +214,8 @@ final class ControlsForm {
     private func refresh() {
         guard !closed else { return }
         for refresher in refreshers { refresher() }
-        let error = inputError
+        // Validation applies only while the form shows fields.
+        let error = waiting || options?.isEmpty == true || contract.offered(capability).isEmpty ? nil : inputError
         gtk_label_set_text(cast(inputErrorLabel), error ?? "")
         gtk_widget_set_visible(inputErrorLabel, error != nil && data.contains { !$0.isEmpty } ? 1 : 0)
         gtk_widget_set_visible(pinHint, !pin.isEmpty && !contract.supportsPIN(pin) && pin.count >= 4 ? 1 : 0)
@@ -236,7 +249,7 @@ final class ControlsForm {
     }
 
     private func send() {
-        guard !closed, ready, let center = main?.store.controls else { return }
+        guard !closed, ready, let center = store?.controls else { return }
         let value = contract.requiresPIN ? pin : nil
         pin = ""
         if let pinEntry { gtk_editable_set_text(cast(pinEntry), "") }
@@ -273,7 +286,7 @@ final class ControlsForm {
                 gtk_scrolled_window_set_max_content_height(cast(scroll), 300)
                 gtk_scrolled_window_set_propagate_natural_height(cast(scroll), 1)
                 gtk_scrolled_window_set_child(cast(scroll), form(fields))
-                UI.append(dynamic, scroll, inputErrorLabel)
+                UI.append(dynamic, scroll)
             }
         }
         refresh()

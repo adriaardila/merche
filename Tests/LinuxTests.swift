@@ -1,4 +1,5 @@
 #if os(Linux)
+import CAdwaita
 import XCTest
 @testable import Merche
 
@@ -165,6 +166,45 @@ final class LinuxTests: XCTestCase {
         }
     }
 
+    /// Choosing departure in the preconditioning form rebuilds its fields. The validation
+    /// message must survive each rebuild: it used to be freed with the old fields and then
+    /// updated, which logged GTK criticals.
+    @MainActor
+    func testCommandFormKeepsItsValidationAcrossRebuilds() throws {
+        try GTKTestSupport.start()
+        let id = "ZEV_PRECONDITIONING_START"
+        let control = try XCTUnwrap(CommandDefinition.all.first { $0.id == id })
+        let contract = try XCTUnwrap(CommandContract.contracts[id])
+        let capability = try JSONDecoder().decode(CommandCapability.self, from: Data(#"""
+            {"commandName":"ZEV_PRECONDITIONING_START","isAvailable":true,"parameters":[
+             {"parameterName":"TYPE","allowedEnums":["NOW","DEPARTURE"]},
+             {"parameterName":"DEPARTURE_TIME","minValue":0,"maxValue":1439,"steps":15}]}
+            """#.utf8))
+        let vehicle = try JSONDecoder().decode(Vehicle.self, from: Data(#"{"vin":"PRUEBA","carline":"EQE 350+"}"#.utf8))
+        let suite = "com.merche.pruebas." + UUID().uuidString
+        let directory = FileManager.default.temporaryDirectory.appending(path: suite)
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer {
+            defaults.removePersistentDomain(forName: suite)
+            try? FileManager.default.removeItem(at: directory)
+        }
+        let store = GarageStore(directory: directory, defaults: defaults)
+        let form = ControlsForm(store: store, parent: nil, vehicle: vehicle, account: nil, control: control, contract: contract,
+                                capability: capability, revision: UUID(), uncertain: false, schedule: nil) {}
+        defer { form.close() }
+        GTKTestSupport.drain()
+        let criticals = GTKTestSupport.criticals
+        for value in ["DEPARTURE", "NOW", "DEPARTURE", "NOW", "DEPARTURE"] {
+            form.choose("TYPE", value)
+            GTKTestSupport.drain()
+            let label = form.validationLabel
+            XCTAssertTrue(gtk_widget_is_ancestor(label, form.widget) != 0, value)
+            // Departure needs a time, so validation shows until one is chosen.
+            XCTAssertEqual(gtk_widget_get_visible(label) != 0, value == "DEPARTURE", value)
+        }
+        XCTAssertEqual(GTKTestSupport.criticals, criticals, "GTK logged criticals")
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
@@ -182,5 +222,39 @@ final class LinuxTests: XCTestCase {
         model.value = 3
         XCTAssertEqual(notified, 2)
     }
+}
+
+/// Starts GTK for tests that build widgets, and counts the criticals GLib logs.
+/// Without a display the tests are skipped, unless MERCHE_REQUIRE_DISPLAY is set, as on CI.
+@MainActor
+enum GTKTestSupport {
+    nonisolated(unsafe) static var criticals = 0
+    private static var started: Bool?
+
+    static func start() throws {
+        if started == nil {
+            // Accessibility registration fails without a desktop session and logs criticals.
+            setenv("GTK_A11Y", "none", 0)
+            started = gtk_init_check() != 0
+            if started == true {
+                adw_init()
+                g_log_set_writer_func({ level, fields, count, _ in
+                    if level.rawValue & (1 << 3) != 0 { GTKTestSupport.criticals += 1 } // G_LOG_LEVEL_CRITICAL
+                    return g_log_writer_default(level, fields, count, nil)
+                }, nil, nil)
+            }
+        }
+        guard started == true else {
+            if ProcessInfo.processInfo.environment["MERCHE_REQUIRE_DISPLAY"] != nil { throw GTKUnavailable() }
+            throw XCTSkip("GTK needs a display")
+        }
+    }
+
+    /// Runs pending idle callbacks, such as a scheduled rebuild.
+    static func drain() {
+        while g_main_context_iteration(nil, 0) != 0 {}
+    }
+
+    struct GTKUnavailable: Error {}
 }
 #endif

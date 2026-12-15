@@ -201,7 +201,7 @@ final class ControlsPage {
             // The Summary page's quick actions don't offer received schedules, as on macOS.
             let schedule = compact ? nil : CommandSchedule(vehicle: v.id, data: main.store.data, capability: capability)
             let account = main.store.account(for: v.id)?.name
-            form = ControlsForm(main: main, vehicle: v, account: account, control: control, contract: contract,
+            form = ControlsForm(store: main.store, parent: main.window, vehicle: v, account: account, control: control, contract: contract,
                                 capability: capability, revision: revision, uncertain: uncertain, schedule: schedule) { [weak self] in
                 self?.form = nil
             }
