@@ -262,6 +262,58 @@ final class LinuxTests: XCTestCase {
         }
     }
 
+    /// Snapshots and the telemetry history stay private even with a permissive umask: in an
+    /// existing folder, after a second atomic import and for SQLite's journal files.
+    @MainActor
+    func testDataFilesArePrivate() throws {
+        let previous = umask(0o022)
+        defer { umask(previous) }
+        let manager = FileManager.default
+        func mode(_ url: URL) throws -> Int {
+            try XCTUnwrap(manager.attributesOfItem(atPath: url.path)[.posixPermissions] as? Int)
+        }
+        let suite = "com.merche.pruebas." + UUID().uuidString
+        let base = manager.temporaryDirectory.appending(path: suite)
+        defer { try? manager.removeItem(at: base) }
+        // A data folder left readable by an earlier version, and no cache folder yet.
+        let share = base.appending(path: "share"), data = share.appending(path: "Merche")
+        try manager.createDirectory(at: data.appending(path: "Instantaneas"), withIntermediateDirectories: true)
+        try Data("{}".utf8).write(to: data.appending(path: "Instantaneas/cuenta.json"))
+        XCTAssertEqual(try mode(data), 0o755)
+        XCTAssertEqual(try mode(data.appending(path: "Instantaneas/cuenta.json")), 0o644)
+        let cache = base.appending(path: "cache/Merche")
+
+        try PrivateFiles.protect(data: data, cache: cache)
+        XCTAssertEqual(try mode(data), 0o700)
+        XCTAssertEqual(try mode(data.appending(path: "Instantaneas")), 0o700)
+        XCTAssertEqual(try mode(data.appending(path: "Instantaneas/cuenta.json")), 0o600)
+        XCTAssertEqual(try mode(cache), 0o700)
+        // The folders above keep their permissions.
+        XCTAssertEqual(try mode(share), 0o755)
+        XCTAssertEqual(try mode(base.appending(path: "cache")), 0o755)
+
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = GarageStore(directory: data, defaults: defaults)
+        let file = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
+        for _ in 0..<2 {
+            try store.importSnapshot(file)
+            XCTAssertEqual(try mode(data.appending(path: "garaje.json")), 0o600)
+        }
+        let reading = HistoryEntry(vehicle: "PRUEBA", name: "Prueba", branch: "VEP", key: "soc", unitSymbol: "%",
+                                   value: .int(80), number: 80, segment: UUID())
+        store.telemetryHistory.save([reading], at: .now) { XCTFail("\($0)") }
+        store.telemetryHistory.waitForWrites()
+        var files: [String] = []
+        for case let item as URL in try XCTUnwrap(manager.enumerator(at: data, includingPropertiesForKeys: [.isDirectoryKey])) {
+            let directory = try item.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true
+            XCTAssertEqual(try mode(item), directory ? 0o700 : 0o600, item.lastPathComponent)
+            files.append(item.lastPathComponent)
+        }
+        XCTAssertTrue(files.contains("telemetria.sqlite"), "\(files)")
+        XCTAssertTrue(files.contains("telemetria.sqlite-wal"), "\(files)")
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

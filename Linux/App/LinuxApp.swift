@@ -15,6 +15,13 @@ import Foundation
 /// `MERCHE_SIGNIN_URL` opens the sign-in window at a test page and prints the callback URL it catches.
 public enum LinuxApp {
     @MainActor public static func run(arguments: [String] = CommandLine.arguments) -> Int32 {
+        // Before anything writes snapshots, history or cached tiles.
+        do {
+            try PrivateFiles.protect(data: URL.applicationSupportDirectory.appending(path: "Merche"),
+                                     cache: URL.cachesDirectory.appending(path: "Merche"))
+        } catch {
+            FileHandle.standardError.write(Data("Merche: \(error.localizedDescription)\n".utf8))
+        }
         MainQueue.attachToGLib()
         let app = adw_application_new("com.merche.Merche", GApplicationFlags(rawValue: 1 << 5))! // G_APPLICATION_NON_UNIQUE
         let file = arguments.dropFirst().first.map { URL(filePath: $0) }
