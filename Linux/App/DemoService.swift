@@ -67,13 +67,15 @@ enum DemoService {
         observation = store.objectWillChange.observe {
             MainActor.assumeIsolated { onIdle { attachChannel() } }
         }
+        // The vehicles arrive after launch, so choose MERCHE_VEHICLE as the remembered vehicle,
+        // which the store selects when the accounts connect. Selecting it afterwards would cancel
+        // the first vehicle's downloads as they complete, which can deadlock Linux Foundation.
+        if let wanted = ProcessInfo.processInfo.environment["MERCHE_VEHICLE"],
+           let vin = DemoData.vehicles.keys.first(where: { $0 == wanted || DemoData.plate($0) == wanted }) {
+            store.defaults.set([vin], forKey: "ultimoVehiculoSeleccionado")
+        }
         Task { @MainActor in
             if let failure = await connectAccounts() { main.toast(failure) }
-            // The vehicles arrive after launch, so apply MERCHE_VEHICLE here as well.
-            let wanted = ProcessInfo.processInfo.environment["MERCHE_VEHICLE"]
-            if let match = store.garage.vehicles.first(where: { $0.licensePlate == wanted || $0.identifiers.contains(wanted ?? "") }) {
-                store.selected = match.id
-            }
             await demonstrate(main: main)
         }
     }
@@ -180,6 +182,10 @@ private enum DemoData {
         "DEMO-EQE": #"{"vin":"DEMO-EQE","carline":"EQE 350+","licensePlate":"EQ · DEMO","isOwner":true,"salesRelatedInformation":{"baumuster":{"baumusterDescription":"EQE 350+","baumuster":"029501"},"line":{"description":"AMG Line"},"paint":{"description":"Plata high-tech"},"upholstery":{"description":"Cuero negro"}}}"#,
         "DEMO-C": #"{"vin":"DEMO-C","carline":"C 300 e","licensePlate":"C · DEMO","isOwner":false,"salesRelatedInformation":{"baumuster":{"baumusterDescription":"C 300 e","baumuster":"2060541"},"line":{"description":"Avantgarde"},"paint":{"description":"Gris grafito"},"upholstery":{"description":"Símil cuero negro"}}}"#,
     ]
+
+    static func plate(_ vin: String) -> String? {
+        vehicles[vin].flatMap { try? JSONDecoder().decode([String: JSONValue].self, from: Data($0.utf8)) }?["licensePlate"]?.text
+    }
 
     static func garage(_ account: String) -> String? {
         guard let account = accounts.first(where: { $0.id == account }) else { return nil }
