@@ -53,7 +53,7 @@ jobs:
           apt-get update -q
           apt-get install -yq --no-install-recommends pkg-config libsqlite3-dev libssl-dev \
             libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libadwaita-1-dev libwebkitgtk-6.0-dev \
-            dbus gnome-keyring libsecret-tools xvfb xauth
+            libsoup-3.0-dev glib-networking openssl dbus gnome-keyring libsecret-tools xvfb xauth
 
       - name: Check generated image resources
         run: |

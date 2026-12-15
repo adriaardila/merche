@@ -37,6 +37,9 @@ let package = Package(
                        providers: [.yum(["libadwaita-devel"]), .apt(["libadwaita-1-dev"])]),
         .systemLibrary(name: "CWebKit", path: "Linux/CWebKit", pkgConfig: "webkitgtk-6.0",
                        providers: [.yum(["webkitgtk6.0-devel"]), .apt(["libwebkitgtk-6.0-dev"])]),
+        // The live channel's WebSocket: Ubuntu's libcurl, which Foundation uses, has no WebSocket support.
+        .systemLibrary(name: "CSoup", path: "Linux/CSoup", pkgConfig: "libsoup-3.0",
+                       providers: [.yum(["libsoup3-devel"]), .apt(["libsoup-3.0-dev"])]),
         .systemLibrary(name: "CGdkPixbuf", path: "Linux/CGdkPixbuf", pkgConfig: "gdk-pixbuf-2.0",
                        providers: [.yum(["gdk-pixbuf2-devel"]), .apt(["libgdk-pixbuf-2.0-dev"])]),
         .target(
@@ -47,6 +50,7 @@ let package = Package(
                 .target(name: "CSecret", condition: .when(platforms: [.linux])),
                 .target(name: "CGdkPixbuf", condition: .when(platforms: [.linux])),
                 .target(name: "CArchive", condition: .when(platforms: [.linux])),
+                .target(name: "CSoup", condition: .when(platforms: [.linux])),
                 .target(name: "CAdwaita", condition: .when(platforms: [.linux])),
                 .target(name: "CWebKit", condition: .when(platforms: [.linux])),
             ],
@@ -69,7 +73,7 @@ let package = Package(
             name: "MercheTests",
             dependencies: ["Merche"],
             path: "Tests",
-            sources: ["AccountTests.swift", "GarageTests.swift", "LinuxTests.swift", "HistoryTests.swift", "IdentityTests.swift", "ProfileTests.swift",
+            sources: ["AccountTests.swift", "GarageTests.swift", "LinuxTests.swift", "HistoryTests.swift", "IdentityTests.swift", "LinuxChannelTests.swift", "ProfileTests.swift",
                       "SnapshotTests.swift", "StorageCompatibilityTests.swift"],
             resources: [.copy("Sample Garage.json"), .copy("telemetry.pb")]
         ),

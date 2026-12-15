@@ -29,3 +29,11 @@ final class ChannelRelay: RedirectBlocker, URLSessionWebSocketDelegate, @uncheck
     }
 }
 #endif
+
+#if os(Linux)
+/// Tests trust their own certificate for the loopback channel server.
+enum ChannelTLS {
+    /// A PEM file of certificates that replaces the system's trusted authorities.
+    nonisolated(unsafe) static var trustedCertificateFile: String?
+}
+#endif
