@@ -1,5 +1,6 @@
 #if os(Linux)
 import CAdwaita
+import Foundation
 import XCTest
 @testable import Merche
 

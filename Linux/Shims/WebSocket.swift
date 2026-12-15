@@ -1,5 +1,8 @@
 #if os(Linux)
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 // On Apple platforms these delegate methods are optional. Linux Foundation
 // declares them as requirements, so provide the same do-nothing defaults.

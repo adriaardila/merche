@@ -1,6 +1,10 @@
 #if canImport(SwiftUI)
 import SwiftUI
 #endif
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 

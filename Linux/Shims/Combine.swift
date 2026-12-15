@@ -1,4 +1,5 @@
 #if !canImport(Combine)
+import Foundation
 // The shared state classes only use ObservableObject, @Published and
 // objectWillChange.send(). Linux has no Combine, so this provides that subset.
 // The Linux interface subscribes with `objectWillChange.observe` and redraws.

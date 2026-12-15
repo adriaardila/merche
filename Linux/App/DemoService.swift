@@ -1,6 +1,9 @@
 #if os(Linux)
 import CAdwaita
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// A simulated Mercedes me connection for MERCHE_DEMO=1, so the Controls page and other
 /// live-only screens can be tried and screenshotted without an account, like the simulated

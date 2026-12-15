@@ -11,6 +11,9 @@ import CryptoKit
 import Security
 #endif
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 enum IdentityError: LocalizedError {
     case clientID, callback, rejected, unsupportedPermission, exchangeRequest, expired, browser, random, keychain, refresh

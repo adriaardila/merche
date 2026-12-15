@@ -1,6 +1,9 @@
 #if os(Linux)
 import CAdwaita
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// OpenStreetMap tiles for the vehicle map. Following the OSM tile usage policy, it
 /// identifies the app in the User-Agent, downloads only the tiles a visible map needs,
