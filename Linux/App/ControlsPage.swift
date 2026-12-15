@@ -60,10 +60,7 @@ final class ControlsPage {
                                                    description: tr("Pulsa Actualizar para volver a conectar con Mercedes me.")))
             }
         } else {
-            let close = UI.button(tr("Cerrar archivo y volver a Mercedes me"), ["pill"]) { [weak main] in
-                guard let main else { return }
-                main.access.closeFile(in: main.store)
-            }
+            let close = UI.button(tr("Cerrar archivo y volver a Mercedes me"), ["pill"]) { [weak main] in main?.closeFile() }
             gtk_widget_set_halign(close, GTK_ALIGN_CENTER)
             UI.append(content, Self.emptyState(tr("Archivo de solo lectura"), child: close))
         }

@@ -388,10 +388,7 @@ private final class SettingsDialog {
         }
         var suffixes = [rename, details]
         if !account.isConnecting && (account.failure != nil || account.channelError != nil) {
-            suffixes.append(UI.button(tr("Reintentar")) { [weak self] in
-                guard let self else { return }
-                Task { await self.access.recover(id, in: self.store) }
-            })
+            suffixes.append(UI.button(tr("Reintentar")) { [weak self] in self?.main.reconnect(id) })
         }
         suffixes.append(UI.button(tr("Cerrar sesión…")) { [weak self] in self?.main.confirmSignOut(id, name: name) })
         for (index, suffix) in suffixes.enumerated() {

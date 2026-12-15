@@ -119,6 +119,52 @@ final class LinuxTests: XCTestCase {
         }
     }
 
+    /// MERCHE_DEMO must not reach the keyring or Mercedes me: not when opening account
+    /// details, not when signing out, and not when importing and closing a snapshot,
+    /// which returns to the simulated garage instead of restoring saved accounts.
+    @MainActor
+    func testDemoStaysAwayFromTheKeyringAndMercedesMe() async throws {
+        let calls = MercedesKeychain.secretServiceCalls
+        let store = try XCTUnwrap(DemoService.makeStore(enabled: true))
+        defer {
+            DemoService.finish()
+            MercedesKeychain.useMemoryStorage(false)
+        }
+        XCTAssertTrue(DemoService.isActive)
+        let access = MercedesSignIn()
+        let failure = await DemoService.connectAccounts()
+        XCTAssertNil(failure)
+        XCTAssertEqual(store.source, .service)
+        let demo = Set(store.garage.vehicles.map(\.id))
+        XCTAssertEqual(demo.count, 3)
+
+        // Account details ask whether the session is saved.
+        XCTAssertEqual(access.saved("demo-personal"), false)
+        XCTAssertNil(access.restore(in: store))
+
+        let file = try XCTUnwrap(Bundle.fixtures.url(forResource: "Sample Garage", withExtension: "json"))
+        try store.importSnapshot(file)
+        guard case .file = store.source else { return XCTFail("\(store.source)") }
+        await DemoService.closeFile(access: access)
+        XCTAssertEqual(store.source, .service)
+        XCTAssertEqual(Set(store.garage.vehicles.map(\.id)), demo)
+        XCTAssertEqual(Set(store.accounts.map(\.id)), ["demo-personal", "demo-trabajo"])
+
+        access.signOut(in: store, account: "demo-trabajo")
+        XCTAssertNil(store.warning)
+        XCTAssertEqual(store.accounts.map(\.id), ["demo-personal"])
+        XCTAssertEqual(MercedesKeychain.secretServiceCalls, calls)
+
+        // The simulated transport answers every request and refuses real hosts.
+        let session = DemoService.session()
+        do {
+            _ = try await session.data(from: URL(string: "https://bff.emea-prod.mobilesdk.mercedes-benz.com/v2/vehicles")!)
+            XCTFail("The demo transport let a request through")
+        } catch let error as URLError {
+            XCTAssertEqual(error.code, .cannotConnectToHost)
+        }
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

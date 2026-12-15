@@ -10,6 +10,7 @@ final class MainWindow {
     let window: Widget
     /// The simulated store with MERCHE_DEMO, otherwise the real one.
     let store = DemoService.makeStore() ?? GarageStore()
+    /// With MERCHE_DEMO, its sessions stay in memory: see DemoService.makeStore.
     let access = MercedesSignIn()
 
     /// Mirrors macOS's debug mode: the Advanced setting, or MERCHE_DEBUG.
@@ -231,7 +232,25 @@ final class MainWindow {
         }
     }
 
-    func closeFile() { access.closeFile(in: store) }
+    /// Closes an imported snapshot and returns to Mercedes me, or to the simulated garage.
+    func closeFile() {
+        if DemoService.isActive {
+            Task { await DemoService.closeFile(access: access) }
+        } else {
+            access.closeFile(in: store)
+        }
+    }
+
+    /// Connects the saved accounts again, or the simulated ones.
+    func reconnect(_ id: String? = nil) {
+        if DemoService.isActive {
+            Task { await DemoService.connectAccounts() }
+        } else if let id {
+            Task { await access.recover(id, in: store) }
+        } else {
+            access.restore(in: store)
+        }
+    }
 
     /// Asks before signing out of the selected vehicle's account, as macOS does.
     func signOut() {
@@ -256,6 +275,8 @@ final class MainWindow {
     }
 
     func signIn() {
+        // The demo never opens Mercedes me.
+        guard !DemoService.isActive else { return toast(tr("En el modo de demostración no se puede entrar con Mercedes me.")) }
         MercedesBrowser.present = { [weak self] request in
             try await SignInWindow.present(request, parent: self?.window)
         }
@@ -280,6 +301,7 @@ final class MainWindow {
         vehicleTasks?.tasks.forEach { $0.cancel() }
         SnapshotStore.waitForWrites()
         store.telemetryHistory.waitForWrites()
+        DemoService.finish()
     }
 
     func toast(_ text: String) {
@@ -565,8 +587,7 @@ final class MainWindow {
                 UI.append(content, UI.button(tr("Cancelar"), ["pill"]) { [weak self] in self?.access.cancel() })
             } else if access.canRestore {
                 UI.append(content, UI.button(tr("Reintentar conexión"), ["pill", "suggested-action"]) { [weak self] in
-                    guard let self else { return }
-                    self.access.restore(in: self.store)
+                    self?.reconnect()
                 })
             } else {
                 UI.append(content, UI.button(tr("Entrar con Mercedes me"), ["pill", "suggested-action"]) { [weak self] in self?.signIn() })

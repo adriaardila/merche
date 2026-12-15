@@ -13,27 +13,49 @@ import Foundation
 /// commands step by step. Nothing leaves this computer.
 @MainActor
 enum DemoService {
-    static var isEnabled: Bool { ProcessInfo.processInfo.environment["MERCHE_DEMO"] != nil }
+    nonisolated static var isEnabled: Bool { ProcessInfo.processInfo.environment["MERCHE_DEMO"] != nil }
+
+    /// Whether the window uses the simulated store.
+    static var isActive: Bool { store != nil }
 
     private static var store: GarageStore?
+    private static var suite: String?
+    private static var directory: URL?
     private static var observation: ObservationToken?
 
     /// With MERCHE_DEMO, a GarageStore whose services use the simulated transport; otherwise nil.
-    static func makeStore() -> GarageStore? {
-        guard isEnabled else { return nil }
+    /// It also keeps sessions in memory, so the demo never reaches the user's keyring.
+    static func makeStore(enabled: Bool = isEnabled) -> GarageStore? {
+        guard enabled else { return nil }
+        MercedesKeychain.useMemoryStorage()
         // Keep the demo's snapshots, history and preferences apart from the user's data.
         let directory = FileManager.default.temporaryDirectory.appending(path: "merche-demo-" + UUID().uuidString)
         let suite = "com.merche.demo." + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let images = directory.appending(path: "Imagenes")
         let store = GarageStore(directory: directory, defaults: defaults) { connection, log in
-            let options = URLSessionConfiguration.ephemeral
-            options.protocolClasses = [DemoTransport.self]
-            options.httpShouldSetCookies = false
-            return MercedesService(connection, session: URLSession(configuration: options), log: log, imageDirectory: images)
+            MercedesService(connection, session: session(), log: log, imageDirectory: images)
         }
         Self.store = store
+        Self.suite = suite
+        Self.directory = directory
         return store
+    }
+
+    /// The simulated transport. It answers every request, so nothing reaches Mercedes me.
+    static func session() -> URLSession {
+        let options = URLSessionConfiguration.ephemeral
+        options.protocolClasses = [DemoTransport.self]
+        options.httpShouldSetCookies = false
+        return URLSession(configuration: options)
+    }
+
+    /// Removes the demo's files and preferences when the app quits.
+    static func finish() {
+        guard let store else { return }
+        if let suite { store.defaults.removePersistentDomain(forName: suite) }
+        if let directory { try? FileManager.default.removeItem(at: directory) }
+        Self.store = nil
     }
 
     /// Connects the simulated accounts after the window appears.
@@ -43,34 +65,50 @@ enum DemoService {
             MainActor.assumeIsolated { onIdle { attachChannel() } }
         }
         Task { @MainActor in
-            for account in DemoData.accounts {
-                do {
-                    let connection = try Connection(base: "https://\(account.id).demo.invalid", consumption: "", events: nil,
-                                                    country: "ES", sessionID: UUID(), access: { "demo" })
-                    try await store.connect(connection, account: account.id)
-                    store.renameAccount(account.id, name: account.name)
-                    for vin in account.vehicles {
-                        guard let readings = DemoData.readings(vin) else { continue }
-                        let change = StatusChange(identifier: vin, full: true, readings: readings)
-                        store.receive(StatusEvent(branch: .typed, sequence: nil, changes: [change]), account: account.id)
-                    }
-                    if let vep = DemoData.vep(account.vehicles) {
-                        store.receive(StatusEvent(branch: .vep, sequence: nil, changes: vep), account: account.id)
-                    }
-                } catch {
-                    main.toast(error.localizedDescription)
-                }
-            }
+            if let failure = await connectAccounts() { main.toast(failure) }
             // The vehicles arrive after launch, so apply MERCHE_VEHICLE here as well.
             let wanted = ProcessInfo.processInfo.environment["MERCHE_VEHICLE"]
             if let match = store.garage.vehicles.first(where: { $0.licensePlate == wanted || $0.identifiers.contains(wanted ?? "") }) {
                 store.selected = match.id
-            } else if store.selected == nil {
-                store.selected = store.garage.vehicles.first?.id
             }
-            attachChannel()
             await demonstrate(main: main)
         }
+    }
+
+    /// Connects the simulated accounts and sends their readings. Returns the first error.
+    @discardableResult
+    static func connectAccounts() async -> String? {
+        guard let store else { return nil }
+        var failure: String?
+        for account in DemoData.accounts {
+            do {
+                let connection = try Connection(base: "https://\(account.id).demo.invalid", consumption: "", events: nil,
+                                                country: "ES", sessionID: UUID(), access: { "demo" })
+                try await store.connect(connection, account: account.id)
+                store.renameAccount(account.id, name: account.name)
+                for vin in account.vehicles {
+                    guard let readings = DemoData.readings(vin) else { continue }
+                    let change = StatusChange(identifier: vin, full: true, readings: readings)
+                    store.receive(StatusEvent(branch: .typed, sequence: nil, changes: [change]), account: account.id)
+                }
+                if let vep = DemoData.vep(account.vehicles) {
+                    store.receive(StatusEvent(branch: .vep, sequence: nil, changes: vep), account: account.id)
+                }
+            } catch {
+                failure = failure ?? error.localizedDescription
+            }
+        }
+        if store.selected == nil { store.selected = store.garage.vehicles.first?.id }
+        attachChannel()
+        return failure
+    }
+
+    /// Closes an imported snapshot and returns to the simulated garage instead of
+    /// restoring real accounts.
+    static func closeFile(access: MercedesSignIn) async {
+        guard let store, case .file = store.source else { return }
+        access.closeFile(in: store)
+        await connectAccounts()
     }
 
     /// Developer checks: MERCHE_DEMO_FORM=<command> opens that command's form and
@@ -340,11 +378,15 @@ private enum DemoData {
 
 /// Serves DemoData for the demo's MercedesService sessions.
 private final class DemoTransport: URLProtocol {
-    override class func canInit(with request: URLRequest) -> Bool { request.url?.host?.hasSuffix(".demo.invalid") == true }
+    // Claim every request, so one for another host fails here instead of reaching it.
+    override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
-        guard let url = request.url else { return }
+        guard let url = request.url, url.host?.hasSuffix(".demo.invalid") == true else {
+            client?.urlProtocol(self, didFailWithError: URLError(.cannotConnectToHost))
+            return
+        }
         let (code, body) = DemoData.respond(host: url.host ?? "", path: url.path)
         var status = code
         var data = Data(body.utf8)

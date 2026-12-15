@@ -328,6 +328,7 @@
 "En carga" = "Charging";
 "En casa" = "At home";
 "En curso" = "In progress";
+"En el modo de demostración no se puede entrar con Mercedes me." = "You can't sign in to Mercedes me in demo mode.";
 "En el trabajo" = "At work";
 "En los vehículos compartidos, elige la cuenta junto a la matrícula." = "For shared vehicles, choose the account next to the registration number.";
 "En marcha" = "Running";
