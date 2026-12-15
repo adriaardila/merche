@@ -262,6 +262,11 @@ final class ControlsForm {
 
     private func rebuild() {
         guard !closed else { return }
+        // Move keyboard focus off the fields before destroying them. With GTK 4.14 and
+        // libadwaita 1.5, the dialog can otherwise keep a destroyed field as its focus.
+        if let root = gtk_widget_get_root(dynamic), let focus = gtk_root_get_focus(root), gtk_widget_is_ancestor(focus, dynamic) != 0 {
+            gtk_root_set_focus(root, nil)
+        }
         UI.clear(dynamic)
         refreshers = []
         if waiting {
