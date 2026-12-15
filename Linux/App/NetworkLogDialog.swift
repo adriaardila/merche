@@ -1,6 +1,9 @@
 #if os(Linux)
 import CAdwaita
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// The network calls of an account, like RequestHistory in Merche/RequestLog.swift.
 /// With several logs (the last sign-in attempt and each account), a dropdown chooses

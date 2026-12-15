@@ -1,6 +1,9 @@
 #if os(Linux)
 import CAdwaita
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import XCTest
 @testable import Merche
 

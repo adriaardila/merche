@@ -153,9 +153,8 @@ private enum SecretStorage {
         try check(error)
         defer { g_list_free_full(list, g_object_unref) }
         var items: [[String: String]] = []
-        var node = list
-        while let current = node {
-            if let item = current.pointee.data, let found = secret_retrievable_get_attributes(OpaquePointer(item)) {
+        for index in 0..<g_list_length(list) {
+            if let item = g_list_nth_data(list, index), let found = secret_retrievable_get_attributes(OpaquePointer(item)) {
                 var values: [String: String] = [:]
                 for name in ["service", "account", "session", "created"] {
                     if let value = g_hash_table_lookup(found, name) {
@@ -165,7 +164,6 @@ private enum SecretStorage {
                 g_hash_table_unref(found)
                 items.append(values)
             }
-            node = current.pointee.next
         }
         return items
     }
@@ -194,7 +192,7 @@ private enum SecretStorage {
                                               nil, &error)
         try check(error)
         defer { g_list_free_full(list, g_object_unref) }
-        guard let item = list?.pointee.data else { return false }
+        guard let item = g_list_nth_data(list, 0) else { return false }
         afterLookup?()
         let value = secret_value_new(secret, -1, "text/plain")
         defer { secret_value_unref(UnsafeMutableRawPointer(value)) }
