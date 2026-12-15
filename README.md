@@ -59,11 +59,13 @@ A GTK 4 and libadwaita version for Linux shares the app's models, networking and
 Install Swift 6.3 or later from [swift.org](https://www.swift.org/install/linux/) and the development packages. On Fedora:
 
 ```sh
-sudo dnf install libadwaita-devel webkitgtk6.0-devel libsecret-devel gdk-pixbuf2-devel \
-  libarchive-devel sqlite-devel openssl-devel libcurl-devel libuuid-devel libstdc++-static
+sudo dnf install libadwaita-devel webkitgtk6.0-devel libsoup3-devel glib-networking libsecret-devel \
+  gdk-pixbuf2-devel libarchive-devel sqlite-devel openssl-devel libcurl-devel libuuid-devel libstdc++-static
 ```
 
-On Ubuntu 24.04 or Debian, install `libadwaita-1-dev libwebkitgtk-6.0-dev libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libsqlite3-dev libssl-dev`.
+On Ubuntu 24.04 or Debian, install `libadwaita-1-dev libwebkitgtk-6.0-dev libsoup-3.0-dev glib-networking libsecret-1-dev libgdk-pixbuf-2.0-dev libarchive-dev libsqlite3-dev libssl-dev`.
+
+The live channel for telemetry and remote controls uses libsoup, because some distributions' libcurl, such as Ubuntu 24.04's, has no WebSocket support. glib-networking provides its TLS.
 
 Build and open the app from the repository root. Pass a snapshot to open it directly.
 
