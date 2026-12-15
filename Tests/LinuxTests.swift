@@ -75,6 +75,50 @@ final class LinuxTests: XCTestCase {
         XCTAssertNotNil(locale.range(of: "^[a-z]{2,3}-[A-Z]{2}$", options: .regularExpression), locale)
     }
 
+    /// A token refresh that finds the session just before sign-out deletes it must not
+    /// store it again. The hook pauses the refresh between its lookup and its write.
+    @MainActor
+    func testRefreshDuringSignOutDoesNotRestoreTheSession() throws {
+        for memory in [false, true] {
+            MercedesKeychain.useMemoryStorage(memory)
+            defer { MercedesKeychain.useMemoryStorage(false) }
+            let suite = "com.merche.pruebas." + UUID().uuidString
+            let keychain = MercedesKeychain(service: suite).forAccount("cuenta")
+            let directory = FileManager.default.temporaryDirectory.appending(path: suite)
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+            defer {
+                try? keychain.delete()
+                defaults.removePersistentDomain(forName: suite)
+                try? FileManager.default.removeItem(at: directory)
+            }
+            let saved = SavedSession(clientID: "cliente", sessionID: UUID(),
+                                     tokens: .init(access_token: "anterior", token_type: "Bearer", expires_in: 3600, refresh_token: "r"),
+                                     expiresAt: .distantFuture)
+            try keychain.save(saved)
+            var refreshed = saved
+            refreshed.tokens = .init(access_token: "renovado", token_type: "Bearer", expires_in: 3600, refresh_token: "r")
+
+            // Without sign-out, the refresh replaces the stored tokens.
+            try keychain.update(refreshed)
+            XCTAssertEqual(try keychain.read()?.tokens.access_token, "renovado")
+
+            let store = GarageStore(directory: directory, defaults: defaults)
+            var signedOut = false
+            MercedesKeychain.afterUpdateLookup = {
+                MainActor.assumeIsolated {
+                    MercedesSignIn(keychain: MercedesKeychain(service: suite)).signOut(in: store, account: "cuenta")
+                    signedOut = true
+                }
+            }
+            defer { MercedesKeychain.afterUpdateLookup = nil }
+            XCTAssertThrowsError(try keychain.update(refreshed)) { XCTAssertTrue($0 is CancellationError, "\($0)") }
+            XCTAssertTrue(signedOut)
+            XCTAssertNil(store.warning)
+            XCTAssertNil(try keychain.read())
+            XCTAssertEqual(try MercedesKeychain(service: suite).accounts(), [])
+        }
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
