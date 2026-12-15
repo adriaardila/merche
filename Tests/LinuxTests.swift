@@ -314,6 +314,47 @@ final class LinuxTests: XCTestCase {
         XCTAssertTrue(files.contains("telemetria.sqlite-wal"), "\(files)")
     }
 
+    /// A signal received after the Telemetry page opens becomes selectable in the history,
+    /// and the full catalogue offers every signal, while the chosen period stays.
+    @MainActor
+    func testHistoryFollowsNewSignalsAndTheCatalogue() async throws {
+        try GTKTestSupport.start()
+        let store = try XCTUnwrap(DemoService.makeStore(enabled: true))
+        defer {
+            DemoService.finish()
+            MercedesKeychain.useMemoryStorage(false)
+        }
+        await DemoService.connectAccounts()
+        let vehicle = try XCTUnwrap(store.garage.vehicles.first { $0.identifiers.contains("DEMO-EQE") })
+        func received() -> Set<String>? {
+            let rows = SignalRow.create(typedReadings: store.data.statusByVehicle[vehicle.id] ?? [:],
+                                        vep: store.data.vepByVehicle?[vehicle.id] ?? [:], selection: .presentKeys)
+            return HistoryPanel.filter(VehicleCards(vehicle: vehicle, fields: rows, consumption: nil).rows, catalog: false)
+        }
+        let first = try XCTUnwrap(received())
+        XCTAssertNotNil(HistoryPanel.widget(store: store, vehicle: vehicle, receivedSignals: first))
+        let state = HistoryPanel.state(store: store, vehicle: vehicle.id)
+        XCTAssertEqual(state.receivedSignals, first)
+        state.range = .week
+
+        let reading = try JSONDecoder().decode(JSONValue.self, from: Data(#"""
+            {"value":61,"unit":"PERCENT","metadata":{"timestamp":{"seconds":1765000000,"nanos":0},"status":"VALUE_SET"}}
+            """#.utf8))
+        let change = StatusChange(identifier: "DEMO-EQE", full: false, readings: ["tanklevelpercent": reading])
+        store.receive(StatusEvent(branch: .typed, sequence: nil, changes: [change]), account: "demo-personal")
+        let second = try XCTUnwrap(received())
+        XCTAssertTrue(second.isStrictSuperset(of: first), "\(second.subtracting(first))")
+        XCTAssertNotNil(HistoryPanel.widget(store: store, vehicle: vehicle, receivedSignals: second))
+        XCTAssertEqual(state.receivedSignals, second)
+        XCTAssertEqual(state.range, .week)
+
+        XCTAssertNil(HistoryPanel.filter([], catalog: true))
+        XCTAssertNotNil(HistoryPanel.widget(store: store, vehicle: vehicle, receivedSignals: nil))
+        XCTAssertNil(state.receivedSignals)
+        XCTAssertEqual(state.range, .week)
+        GTKTestSupport.drain()
+    }
+
     func testSHA256MatchesKnownDigest() {
         let digest = SHA256.hash(data: Data("abc".utf8)).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

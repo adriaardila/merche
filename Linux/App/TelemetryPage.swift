@@ -16,7 +16,9 @@ final class TelemetryPage {
     private var allStatuses = false
     private var comparison: String?
     private var history: Widget?
-    private var historyVehicle: String?
+    /// The vehicle and the signals the history panel offers. A new signal or the full
+    /// catalogue rebuilds the panel, which keeps the chosen period.
+    private var historyContent: (vehicle: String, signals: Set<String>?)?
 
     init() {
         count = UI.label("", ["merche-mint", "monospace", "caption"], wrap: false)
@@ -62,8 +64,13 @@ final class TelemetryPage {
     func vehicleChanged() {
         allStatuses = false
         comparison = nil
+        dropHistory()
+    }
+
+    private func dropHistory() {
+        if let history { g_object_unref(UnsafeMutableRawPointer(history)) }
         history = nil
-        historyVehicle = nil
+        historyContent = nil
     }
 
     private func rerender() {
@@ -89,13 +96,16 @@ final class TelemetryPage {
             store.series(vehicle: v.id, branch: row.branch == "VEP" ? .vep : .typed, key: row.key)
         }
 
-        // The history panel keeps its own state, so it's created once per vehicle.
-        if historyVehicle != v.id || history == nil {
-            history = HistoryPanel.widget(main: main, vehicle: v).map { panel in
+        // The history panel keeps its choices in HistoryPanel, so rebuild it only when
+        // the vehicle or the signals it offers change.
+        let signals = HistoryPanel.filter(cards.rows, catalog: catalog)
+        if history == nil || historyContent?.vehicle != v.id || historyContent?.signals != signals {
+            dropHistory()
+            history = HistoryPanel.widget(store: store, vehicle: v, receivedSignals: signals).map { panel in
                 g_object_ref_sink(UnsafeMutableRawPointer(panel))
                 return panel
             }
-            historyVehicle = v.id
+            historyContent = (v.id, signals)
         }
         UI.clear(sections)
         UI.append(sections, sourceLine(store, vehicle: v))

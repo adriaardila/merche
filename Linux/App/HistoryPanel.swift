@@ -10,24 +10,33 @@ enum HistoryPanel {
     /// the Telemetry page can rebuild the panel without resetting it.
     private static var states: [String: HistoryState] = [:]
 
+    /// The signals the Telemetry page's history offers, as on macOS: those received, or
+    /// any signal (nil) for the full catalogue.
+    static func filter(_ received: [SignalRow], catalog: Bool) -> Set<String>? {
+        catalog ? nil : Set(received.map(\.id))
+    }
+
     /// The history panel for the Telemetry page. Like macOS, it shows only for a
-    /// Mercedes me connection with received readings.
-    static func widget(main: MainWindow, vehicle: Vehicle) -> Widget? {
-        let store = main.store
-        guard store.source == .service else { return nil }
+    /// Mercedes me connection, with received readings or the full catalogue.
+    /// `receivedSignals` limits the signals it offers; nil offers them all.
+    static func widget(store: GarageStore, vehicle: Vehicle, receivedSignals: Set<String>?) -> Widget? {
+        guard store.source == .service, receivedSignals?.isEmpty != true else { return nil }
         let rows = SignalRow.create(typedReadings: store.data.statusByVehicle[vehicle.id] ?? [:],
                                     vep: store.data.vepByVehicle?[vehicle.id] ?? [:], selection: .presentKeys)
         let cards = VehicleCards(vehicle: vehicle, fields: rows, consumption: store.data.consumptionByVehicle[vehicle.id])
-        guard !cards.rows.isEmpty else { return nil }
-        let key = store.session.uuidString + "|" + vehicle.id
-        let state = states[key] ?? HistoryState()
-        if states[key] == nil {
-            // Forget panels from earlier connections to this vehicle.
-            states = states.filter { !$0.key.hasSuffix("|" + vehicle.id) }
-            states[key] = state
-        }
-        return HistoryController(store: store, vehicle: vehicle.id, state: state, initialKey: cards.initialHistoryKey,
-                                 receivedSignals: Set(cards.rows.map(\.id)), showTitle: true).widget
+        return HistoryController(store: store, vehicle: vehicle.id, state: state(store: store, vehicle: vehicle.id),
+                                 initialKey: cards.initialHistoryKey, receivedSignals: receivedSignals, showTitle: true).widget
+    }
+
+    /// The panel's choices for the current connection to `vehicle`.
+    static func state(store: GarageStore, vehicle: String) -> HistoryState {
+        let key = store.session.uuidString + "|" + vehicle
+        if let state = states[key] { return state }
+        // Forget panels from earlier connections to this vehicle.
+        states = states.filter { !$0.key.hasSuffix("|" + vehicle) }
+        let state = HistoryState()
+        states[key] = state
+        return state
     }
 
     /// Opens the local telemetry history window, which works offline.
